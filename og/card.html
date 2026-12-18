@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; background: #050505; color: #f4f4f4; overflow: hidden; font-family: "Atkinson Hyperlegible Next", sans-serif; }
+  .card { position: relative; width: 1200px; height: 630px; display: none; }
+  .card.on { display: block; }
+  .face { position: absolute; right: 0; top: 0; width: 516px; height: 630px; object-fit: none; object-position: 0 0; }
+  .face--dim { filter: saturate(.9) brightness(.85); }
+  .shade { position: absolute; right: 0; top: 0; width: 520px; height: 630px; background: #050505; opacity: .0; }
+  .edge { position: absolute; left: 680px; top: 0; width: 4px; height: 630px; background: #ff3b2f; }
+  .txt { position: absolute; left: 64px; top: 56px; width: 590px; height: 518px; display: flex; flex-direction: column; }
+  .kick { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; background: #ff3b2f; color: #000; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .04em; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #000; }
+  h1 { margin-top: 28px; font: 900 112px/.84 "Big Shoulders Display", sans-serif; text-transform: uppercase; }
+  h1 .r { color: #ff3b2f; }
+  h2 { margin-top: 26px; font: 800 38px/1.12 "Atkinson Hyperlegible Next", sans-serif; }
+  .url { margin-top: auto; font: 700 24px/1 "JetBrains Mono", monospace; color: #c9c9c9; }
+  .url b { color: #f4f4f4; }
+  .stats { margin-top: 26px; display: grid; gap: 14px; }
+  .stats div { display: flex; align-items: baseline; gap: 16px; font: 800 30px/1 "Atkinson Hyperlegible Next"; color: #c9c9c9; }
+  .stats b { min-width: 170px; font: 900 76px/.8 "Big Shoulders Display"; color: #f4f4f4; }
+  .stats div:first-child b { color: #ff3b2f; }
+  .term { margin-top: 30px; border: 2px solid #333; background: #000; }
+  .term__bar { display: flex; gap: 8px; padding: 12px 14px; border-bottom: 2px solid #262626; }
+  .term__bar i { width: 13px; height: 13px; border-radius: 50%; background: #333; }
+  .term pre { padding: 24px 24px 28px; font: 700 36px/1.35 "JetBrains Mono", monospace; white-space: pre-wrap; color: #f4f4f4; }
+  .term pre span { color: #ff3b2f; }
+  .cur { display: inline-block; width: 18px; height: 32px; background: #ff3b2f; vertical-align: -5px; }
+  .stamp { position: absolute; right: 40px; bottom: 40px; padding: 10px 16px; border: 4px solid #ff3b2f; color: #ff3b2f; background: #050505; font: 900 44px/1 "Big Shoulders Display"; text-transform: uppercase; transform: rotate(-6deg); }
+</style>
+</head>
+<body>
+
+<!-- A: the face and the one-line story -->
+<section class="card" id="a">
+  <div class="face" style="background:url(src/hchAxhGURCY.jpg) 0 -40px / auto 860px no-repeat"></div>
+  <div class="edge"></div>
+  <div class="txt">
+    <span class="kick"><i class="dot"></i> THE FULL SAGA · DEC 8 TO 18</span>
+    <h1>Make no<br><span class="r">mistakes.</span></h1>
+    <h2>xQc yelled at AI agents for 11 days. Every clip and reaction, on one page.</h2>
+    <p class="url"><b>makenomistakes</b>.atharvashah.com</p>
+  </div>
+</section>
+
+<!-- B: the receipts -->
+<section class="card" id="b">
+  <div class="face" style="background:url(src/70QWf607Aig.jpg) 0 -40px / auto 860px no-repeat"></div>
+  <div class="edge"></div>
+  <div class="txt">
+    <span class="kick"><i class="dot"></i> XQC'S VIBE CODING ARC</span>
+    <div class="stats">
+      <div><b>$8K</b> on AI credits</div>
+      <div><b>53</b> agents at once</div>
+      <div><b>2</b> days of PC crashes</div>
+      <div><b>0</b> mistakes allowed</div>
+    </div>
+    <p class="url"><b>makenomistakes</b>.atharvashah.com</p>
+  </div>
+</section>
+
+<!-- C: the prompt -->
+<section class="card" id="c">
+  <div class="face face--dim" style="background:url(src/8H6lWUq6MPY.jpg) 0 -40px / auto 860px no-repeat"></div>
+  <div class="edge"></div>
+  <div class="txt">
+    <span class="kick"><i class="dot"></i> THE PROMPT THAT STARTED IT</span>
+    <div class="term"><div class="term__bar"><i></i><i></i><i></i></div><pre><span>xqc &gt;</span> I want you to make
+a Roblox game and
+MAKE NO MISTAKES.<i class="cur"></i></pre></div>
+    <h2 style="font-size:32px">Watch every clip from the saga.</h2>
+    <p class="url" style="margin-top:22px"><b>makenomistakes</b>.atharvashah.com</p>
+  </div>
+</section>
+
+<!-- D: the poteto trial -->
+<section class="card" id="d">
+  <div class="face" style="background:url(src/cDvkGrQkSs4.jpg) -40px -170px / auto 900px no-repeat"></div>
+  <div class="edge"></div>
+  <div class="stamp">xQc wins</div>
+  <div class="txt">
+    <span class="kick"><i class="dot"></i> THE PEOPLE v. POTETO</span>
+    <h1 style="font-size:96px">"Learn more<br><span class="r">words."</span></h1>
+    <h2>An xAI engineer told xQc how to prompt. The internet put it on trial.</h2>
+    <p class="url"><b>makenomistakes</b>.atharvashah.com</p>
+  </div>
+</section>
+
+<script>
+  const id = location.hash.slice(1) || "a";
+  document.getElementById(id).classList.add("on");
+</script>
+</body>
+</html>

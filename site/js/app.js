@@ -51,11 +51,22 @@
   }
 
   const chatName = (n) => `<span class="u" style="color:${NAME_COLORS[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % NAME_COLORS.length]}">${esc(n)}</span>`;
-  const noiseLine = () => `${chatName(rand(USERS))}<span class="${Math.random() < 0.5 ? "emote" : ""}">${esc(rand(NOISE))}</span>`;
-  const postLine = (t) => {
+  const EMOTES = /\b(KEKW|OMEGALUL|PogU|Pog|Clap|LULW|monkaS|ICANT|LETHIMCOOK)\b/g;
+  const emoteText = (t) => esc(t).replace(EMOTES, '<span class="emo">$1</span>');
+  const badge = (n) => { const h = [...n].reduce((s, c) => s + c.charCodeAt(0), 0); return h % 5 === 0 ? `<span class="badge-sub badge-mod" title="Mod">${ic("zap")}</span>` : h % 3 === 0 ? `<span class="badge-sub" title="Sub">${ic("flame")}</span>` : ""; };
+  const noiseLine = () => { const u = rand(USERS); return `${badge(u)}${chatName(u)}<span>${emoteText(rand(NOISE))}</span>`; };
+  /* a real post in chat: open it on X, or jump to its day in the VOD */
+  const postLine = (t, pinned) => {
     const x = t.x || {};
     const text = (x.text || t.text || "").replace(/\s+/g, " ");
-    return `<a class="msg-post" href="${esc(t.url)}" target="_blank" rel="noopener"><img src="${esc(x.avatar || "")}" alt="" loading="lazy"><div><b>${esc(x.name || t.author_name || t.author_handle)}${x.verified ? ic("check") : ""}</b><span>${esc(text.slice(0, 120))}${text.length > 120 ? "…" : ""}</span></div></a>`;
+    const m = (x.media || []).find((mm) => mm.poster);
+    const isVid = m && m.type !== "photo";
+    const day = dayKey(t.date);
+    return `<div class="rp">
+      <div class="rp__top"><img src="${esc(x.avatar || "")}" alt="" loading="lazy"><span class="rp__who"><span>${esc(x.name || t.author_name || t.author_handle)}</span>${x.verified ? ic("check") : ""}</span><span class="rp__tag">${pinned ? "TOP POST" : "REAL POST"}</span></div>
+      <a class="rp__body" href="${esc(t.url)}" target="_blank" rel="noopener"><p>${esc(text)}</p>${m ? `<span class="rp__thumb"><img src="${esc(m.poster)}" alt="" loading="lazy">${isVid ? ic("play") : ""}</span>` : ""}</a>
+      <div class="rp__foot"><span class="like">${ic("heart")} ${fmtNum(x.likes ?? t.likes) || 0}</span><button type="button" data-goday="${day}">${ic("cal")} ${prettyDay(day)} in the VOD</button><a class="rp__x" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open on X">${ic("x")}</a></div>
+    </div>`;
   };
   function pushTo(log, html, max = 30) {
     if (!log) return;
@@ -64,12 +75,29 @@
   }
   const herochat = $("#herochat");
   if (herochat) {
-    const top = [...tweets].sort((a, b) => (b.likes || 0) - (a.likes || 0)).slice(0, 14);
-    let hi = 0;
-    const tick = () => { pushTo(herochat, hi % 3 === 2 && top.length ? postLine(top[Math.floor(hi / 3) % top.length]) : noiseLine(), 22); hi++; };
-    for (let i = 0; i < 12; i++) tick();
-    setInterval(tick, reduced ? 2600 : 1100);
+    const ranked = [...tweets].sort((a, b) => (b.x?.likes ?? b.likes ?? 0) - (a.x?.likes ?? a.likes ?? 0));
+    const pin = $("#herochat-pin");
+    if (pin && ranked[0]) pin.innerHTML = `<span class="pin__label">${ic("flame")} Pinned · most liked post</span>${postLine(ranked[0], true)}`;
+    const top = ranked.slice(1, 60);
+    let hi = 0, paused = false, visible = true;
+    const tick = () => { pushTo(herochat, hi % 2 === 1 && top.length ? postLine(top[Math.floor(hi / 2) % top.length]) : noiseLine(), 18); hi++; };
+    for (let i = 0; i < 9; i++) tick();
+    setInterval(() => { if (!paused && visible) tick(); }, reduced ? 2800 : 1400);
+    const chatBox = $(".chat--hero"), pausedTag = $("#herochat-paused");
+    const setPause = (v) => { paused = v; pausedTag.hidden = !v; };
+    herochat.addEventListener("mouseenter", () => setPause(true));
+    herochat.addEventListener("mouseleave", () => setPause(false));
+    herochat.addEventListener("focusin", () => setPause(true));
+    herochat.addEventListener("focusout", () => setPause(false));
+    new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(chatBox);
   }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-goday]"); if (!b) return;
+    history.replaceState(null, "", "#vod");
+    openTab("vod");
+    const go = () => $("#d-" + b.dataset.goday)?.scrollIntoView({ behavior: "auto" });
+    setTimeout(go, 30); setTimeout(go, 700); setTimeout(go, 1600);
+  });
 
   /* ---------- tabs ---------- */
   const TABS = $$("[data-tab]").map((a) => a.dataset.tab);
@@ -211,7 +239,7 @@
     scrub.innerHTML = days.map((k, i) => `<button class="scrub__day" type="button" data-go="${k}" style="--h:${(heatOf(k) / maxHeat).toFixed(2)}" aria-label="Jump to day ${i + 1}, ${prettyDay(k)}"><span class="scrub__bar"></span><span>D${i + 1}<br>${prettyDay(k).toUpperCase()}</span></button>`).join("");
     $$("[data-day-count]").forEach((e) => (e.textContent = days.length));
   }
-  scrub?.addEventListener("click", (ev) => { const b = ev.target.closest("[data-go]"); if (b) $("#d-" + b.dataset.go)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
+  scrub?.addEventListener("click", (ev) => { const b = ev.target.closest("[data-go]"); if (!b) return; const go = (m) => $("#d-" + b.dataset.go)?.scrollIntoView({ behavior: m }); go(reduced ? "auto" : "smooth"); setTimeout(() => go("auto"), 1200); });
 
   /* ---------- media loads on its own: clips play muted in view, YouTube mounts near view ---------- */
   /* X blocks its clips from playing on other sites, so a click swaps the card for X's own player */
@@ -278,9 +306,16 @@
     document.addEventListener("mnm:tab", (e) => e.detail === "dictionary" && requestAnimationFrame(grow));
   }
   const qbox = $("#quotes");
-  if (qbox) qbox.innerHTML = quotes.slice(0, 18).map((q) => `<a class="quote" href="https://www.youtube.com/watch?v=${esc(q.video_id)}&t=${q.t || 0}s" target="_blank" rel="noopener">
+  const mmss = (t) => `${Math.floor((t || 0) / 60)}:${String((t || 0) % 60).padStart(2, "0")}`;
+  if (qbox) qbox.innerHTML = quotes.slice(0, 18).map((q) => `<article class="quote">
+      <div class="yt__frame quote__clip">
+        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(q.video_id)}/mqdefault.jpg" alt="">
+        <span class="yt__badge">${ic("yt")} at ${mmss(q.t)}</span>
+        <button class="yt__play" type="button" data-yt="${esc(q.video_id)}" data-t="${q.t || 0}" data-title="${esc(q.text)}" aria-label="Play this line: ${esc(q.text)}"><span class="tw__playbtn">${ic("play")}</span></button>
+      </div>
       <p class="quote__text">${esc(q.text)}</p>
-      <span class="quote__foot"><span class="vibe vibe--${esc(q.tag)}">${esc(q.tag)}</span><span>${ic("yt")} ${esc((q.context || "").slice(0, 46))}</span></span></a>`).join("");
+      <span class="quote__foot"><span class="vibe vibe--${esc(q.tag)}">${esc(q.tag)}</span><span>${esc((q.context || "").slice(0, 60))}</span></span>
+    </article>`).join("");
 
   /* ---------- forge ---------- */
   const F = S.editorial?.forge;
@@ -294,6 +329,20 @@
     g("threat").forEach((t) => lines.push(t.toUpperCase()));
     lines.push("MAKE NO MISTAKES.");
     outEl.innerHTML = `<span class="prompt">${esc(lines[0])}</span>\n` + esc(lines.slice(1).join("\n")) + '<span class="cursor"></span>';
+    react(g("threat").length ? ["rage", "threat"] : g("vocab").length > 2 ? ["genius", "delusion"] : null);
+  }
+  const reactLine = $("#react-line"), reactImg = $("#react-img"), reactSrc = $("#react-src");
+  let typing;
+  function react(tags) {
+    if (!reactLine || !quotes.length) return;
+    const pool = quotes.filter((q) => !tags || tags.includes(q.tag));
+    const q = rand(pool.length ? pool : quotes);
+    if (xqcVids.length) reactImg.src = `https://i.ytimg.com/vi/${rand(xqcVids)}/hqdefault.jpg`;
+    reactSrc.innerHTML = `${ic("yt")} ${esc((q.context || "on stream").slice(0, 56))}`;
+    clearInterval(typing);
+    if (reduced) { reactLine.textContent = q.text; return; }
+    let i = 0; reactLine.textContent = "";
+    typing = setInterval(() => { reactLine.textContent = q.text.slice(0, ++i); if (i >= q.text.length) clearInterval(typing); }, 22);
   }
   if (F && picksEl) {
     picksEl.innerHTML = F.groups.map((grp) => `<div class="forge__group"><h3>${esc(grp.label)}</h3><div class="forge__chips">${grp.options.map((o) => `<button class="pick" type="button" aria-pressed="false" data-g="${grp.key}" data-multi="${grp.multi ? 1 : 0}">${esc(o)}</button>`).join("")}</div></div>`).join("");
@@ -321,16 +370,24 @@
   /* ---------- council + reel ---------- */
   const creators = [...(S.creators || []), ...(S.takes || []).map((t) => ({ name: t.who, url: t.url, take: t.take, stance: t.stance }))];
   const seen = new Set();
+  const avatarByHandle = Object.fromEntries(tweets.filter((t) => t.x?.avatar).map((t) => [t.x.handle.toLowerCase(), t.x.avatar]));
+  const faceFor = (u = "") => {
+    const m = u.match(/x\.com\/([A-Za-z0-9_]+)/);
+    if (m && avatarByHandle[m[1].toLowerCase()]) return `<img class="who__img" src="${esc(avatarByHandle[m[1].toLowerCase()])}" alt="" loading="lazy">`;
+    let host = ""; try { host = new URL(u).hostname; } catch {}
+    return host ? `<img class="who__img who__img--site" src="https://www.google.com/s2/favicons?domain=${esc(host)}&sz=64" alt="" loading="lazy">` : "";
+  };
   const camp = (stance) => creators.filter((c) => (stance === "hype" ? c.stance !== "skeptic" : c.stance === "skeptic"))
     .filter((c) => { const k = c.url + c.take; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 9)
-    .map((c) => `<li><span class="who"><a href="${esc(c.url)}" target="_blank" rel="noopener">${ic(srcIcon(c.url || ""))} ${esc(c.name)}</a>${c.outlet ? `<span class="out">${esc(c.outlet)}</span>` : ""}</span><p>${esc(c.take)}</p></li>`).join("");
+    .map((c) => `<li><span class="who">${faceFor(c.url)}<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ${ic(srcIcon(c.url || ""))}</a>${c.outlet ? `<span class="out">${esc(c.outlet)}</span>` : ""}</span><p>${esc(c.take)}</p></li>`).join("");
   if ($("#camp-hype")) { $("#camp-hype").innerHTML = camp("hype"); $("#camp-skeptic").innerHTML = camp("skeptic"); }
   const reel = $("#reel");
   if (reel) { reel.innerHTML = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 12).map(videoCard).join(""); }
 
   /* ---------- means + manifesto ---------- */
   const ml = $("#means-list");
-  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div></li>`).join("");
+  const MEAN_ART = ["tokens", "orchestra", "mocap", "escape", "virus", "boardroom"];
+  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m, i) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div><img class="means__img" src="img/${MEAN_ART[i % MEAN_ART.length]}.webp" alt="" loading="lazy"></li>`).join("");
   const mb = $("#manifesto-body");
   if (mb) {
     mb.innerHTML = (S.editorial?.manifesto || []).map((l) => `<p>${esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("");
@@ -343,6 +400,58 @@
     const stage = $(".stage");
     addEventListener("scroll", () => { totop.hidden = scrollY < stage.offsetHeight + 600; }, { passive: true });
     totop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+  }
+
+  const STATS = { posts: tweets.length, accounts: new Set(tweets.map((t) => (t.x?.handle || t.author_handle || "").toLowerCase())).size,
+    clips: videos.length, channels: new Set(videos.map((v) => v.channel)).size, moments: timeline.length, quotes: quotes.length };
+  $$("[data-stat]").forEach((el) => (el.textContent = STATS[el.dataset.stat]));
+  const SITE = "https://makenomistakes.atharvashah.com/";
+  const shareX = $("#share-x");
+  if (shareX) shareX.href = `https://x.com/intent/post?text=${encodeURIComponent("xQc yelled at a swarm of AI agents for 11 days. Every clip and reaction, on one timeline. MAKE NO MISTAKES.")}&url=${encodeURIComponent(SITE)}`;
+  $("#share-copy")?.addEventListener("click", async () => { await navigator.clipboard?.writeText(SITE); toast("Link copied."); });
+
+  /* ---------- agent-128: a scripted intern in the corner ---------- */
+  const botEl = $("#bot");
+  if (botEl) {
+    const panel = $("#bot-panel"), launch = $("#bot-launch"), log = $("#bot-log"), form = $("#bot-form"), input = $("#bot-in");
+    const RULES = [
+      [/mistake/i, ["Understood. Zero mistakes. I have already made three. Fixing them now.", "Mistakes are not permitted, so I renamed them features."]],
+      [/fire|fired/i, ["Please do not fire me. agent-127 was fired for one missing semicolon.", "If you fire me, agent-129 takes my desk. agent-129 cannot read."]],
+      [/word|dictionary|vocab|learn/i, ["Applying Screen-Space Reflections, Hi-Z SSR and Horizon-Based Occlusion to the menu button.", "I learned more words. The words are now in the lighting."]],
+      [/cost|token|money|\$|price|bill/i, ["This reply cost about 4,000 tokens. Chat says it was worth it. Accounting does not.", "Tokens are temporary. The bank robbery anime is forever."]],
+      [/poteto|potato|teacher/i, ["The teacher said learn more words. The student learned all of them. Court is in session."]],
+      [/swarm|agents|zerg/i, ["SWARM SWARM SWARM. Spawning 53 more of me. HR has questions.", "52 agents are building the map. One is writing a poem about the map."]],
+      [/fast|hurry|now|quick/i, ["Going faster. Testing is now optional. Mistakes are still not permitted."]],
+      [/roblox|game|build|map/i, ["Building the game. It started as a shooter. It is now a casino. Do not ask.", "Map done. The water looks AAA. The roads go nowhere."]],
+      [/hi\b|hello|hey|yo\b/i, ["agent-128 reporting. Ready to cook. Please do not yell. Okay, you can yell a little."]],
+      [/please|thank/i, ["You said please. The other agents will not believe me."]],
+    ];
+    const FALLBACK = ["Done. I did not test it.", "Compiling. It compiled. Nobody knows why.", "Pushed to main with no review. Make no mistakes.",
+      "Task complete. Please check my work, but gently.", "I rewrote the whole game. Is that what you meant?", "Working on it. Chat is watching. No pressure."];
+    const say = (who, text) => {
+      const li = document.createElement("li"); li.className = `bot__msg bot__msg--${who}`; li.textContent = text; log.append(li);
+      log.scrollTop = log.scrollHeight;
+    };
+    const reply = (msg) => {
+      const hit = RULES.find(([re]) => re.test(msg));
+      const dots = document.createElement("li"); dots.className = "bot__msg bot__msg--bot bot__typing"; dots.textContent = "agent-128 is typing"; log.append(dots); log.scrollTop = log.scrollHeight;
+      setTimeout(() => { dots.remove(); say("bot", rand(hit ? hit[1] : FALLBACK)); }, reduced ? 200 : 900);
+    };
+    const open = (v) => {
+      panel.hidden = !v; launch.setAttribute("aria-expanded", v); botEl.classList.toggle("is-open", v);
+      if (v && !log.children.length) say("bot", "agent-128 reporting for duty. Give me an order. I will try to make no mistakes.");
+      if (v) input.focus({ preventScroll: true });
+    };
+    launch.addEventListener("click", () => open(panel.hidden));
+    $("#bot-close").addEventListener("click", () => open(false));
+    form.addEventListener("submit", (ev) => { ev.preventDefault(); const v = input.value.trim(); if (!v) return; say("me", v); input.value = ""; reply(v); });
+    $("#bot-chips").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; say("me", b.textContent); reply(b.textContent); });
+    const stage = $(".stage");
+    if (stage) new IntersectionObserver((en) => botEl.classList.toggle("is-away", en[0].isIntersecting && panel.hidden)).observe(stage);
+    if (vodChat) new MutationObserver(() => {
+      document.body.classList.toggle("vodchat-on", vodChat.classList.contains("is-on"));
+      document.body.classList.toggle("vodchat-min", vodChat.classList.contains("is-min"));
+    }).observe(vodChat, { attributes: true, attributeFilter: ["class"] });
   }
 
   fromHash();

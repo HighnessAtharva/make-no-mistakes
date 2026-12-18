@@ -3,21 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make No Mistakes · The xQc Prompting Saga</title>
-<meta name="description" content="xQc yelled at hundreds of AI agents for 11 days and the internet lost its mind. Every moment, every clip, every reaction, on one timeline.">
+<title>xQc Vibe Coding Saga: Make No Mistakes, Every Clip and Reaction</title>
+<meta name="description" content="xQc spent 11 days yelling at Claude, Codex and Astra AI agents to build Roblox games. Every clip, X post and reaction from the make no mistakes saga, day by day.">
+<meta name="author" content="Atharva Shah">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://makenomistakes.atharvashah.com/">
-<meta property="og:title" content="MAKE NO MISTAKES · The xQc Prompting Saga">
-<meta property="og:description" content="11 days. Hundreds of AI agents. One generational prompter. Every clip and reaction on one timeline.">
+<meta property="og:site_name" content="Make No Mistakes">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://makenomistakes.atharvashah.com/">
+<meta property="og:title" content="xQc yelled at AI agents for 11 days. Here is every clip.">
+<meta property="og:description" content="The make no mistakes saga, day by day: 46 moments, 131 X posts and 40 clips. Play them all on one page.">
 <meta property="og:image" content="https://makenomistakes.atharvashah.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="xQc in shock beside the words Make No Mistakes">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="xQc yelled at AI agents for 11 days. Here is every clip.">
+<meta name="twitter:description" content="The make no mistakes saga, day by day. Play every clip and post on one page.">
 <meta name="twitter:image" content="https://makenomistakes.atharvashah.com/og.png">
+<meta name="twitter:image:alt" content="xQc in shock beside the words Make No Mistakes">
+<meta name="twitter:creator" content="@cultist_dev">
+<!--JSONLD-->
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff3b2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" as="image" href="img/hero-room.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -60,14 +72,20 @@
   </div>
   <aside class="chat chat--hero" aria-label="Top reactions">
     <div class="chat__head"><span><svg class="ic"><use href="#i-msg"/></svg> CHAT REPLAY</span><span class="chat__sub"><svg class="ic"><use href="#i-users"/></svg> real posts + fan chat</span></div>
-    <ol class="chat__log" id="herochat"></ol>
+    <div class="chat__pin" id="herochat-pin"></div>
+    <ol class="chat__log" id="herochat" aria-live="off"></ol>
+    <p class="chat__paused" id="herochat-paused" hidden><svg class="ic"><use href="#i-clock"/></svg> Chat paused while you read</p>
+    <div class="chat__bar">
+      <span class="chat__input"><svg class="ic"><use href="#i-msg"/></svg> Chat is in replay mode</span>
+      <a class="btn btn--hot chat__send" href="#forge" data-tab-link="forge"><svg class="ic"><use href="#i-term"/></svg> Write a prompt</a>
+    </div>
   </aside>
 </header>
 
 <section class="guide wrap" aria-labelledby="guide-h">
   <h2 id="guide-h" class="guide__h">Six Ways Into the Saga</h2>
   <div class="guide__grid">
-    <a class="tile" href="#vod" data-tab-link="vod"><span class="tile__ic"><svg class="ic"><use href="#i-film"/></svg></span><span class="tile__name">The VOD</span><span class="tile__line">11 days in order. 46 moments, 52 posts and 40 clips.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#vod" data-tab-link="vod"><span class="tile__ic"><svg class="ic"><use href="#i-film"/></svg></span><span class="tile__name">The VOD</span><span class="tile__line">11 days in order. <span data-stat="moments">46</span> moments, <span data-stat="posts">52</span> posts and <span data-stat="clips">40</span> clips.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#dictionary" data-tab-link="dictionary"><span class="tile__ic"><svg class="ic"><use href="#i-book"/></svg></span><span class="tile__name">Dictionary</span><span class="tile__line">The words he said most, and the lines chat clipped.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#shift" data-tab-link="shift"><span class="tile__ic"><svg class="ic"><use href="#i-pad"/></svg></span><span class="tile__name">Sweatshop</span><span class="tile__line">A 30 second game. Fire the broken agents.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#forge" data-tab-link="forge"><span class="tile__ic"><svg class="ic"><use href="#i-term"/></svg></span><span class="tile__name">Prompt Forge</span><span class="tile__line">Build your own xQc prompt and copy it.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
@@ -146,6 +164,10 @@
           <button class="btn btn--hot" id="forge-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg> Copy the prompt</button>
           <button class="btn btn--ghost" id="forge-roll" type="button"><svg class="ic"><use href="#i-shuffle"/></svg> Roll a random one</button>
         </div>
+        <div class="react" aria-live="polite">
+          <div class="react__cam"><img id="react-img" alt="xQc on stream" src=""><span class="player__camname">xQc reacts <svg class="ic"><use href="#i-check"/></svg></span><span class="react__live"><i class="dot"></i> REPLAY</span></div>
+          <div class="react__bubble"><span class="react__who">xQc</span><p id="react-line"></p><span class="react__src" id="react-src"></span></div>
+        </div>
       </div>
     </div>
       <div class="wrap nextup"><a class="nextup__link" href="#council" data-tab-link="council"><span>Next up</span><b>The Council</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
@@ -190,13 +212,53 @@
   </div>
 </div>
 <footer class="foot">
-  <div class="wrap foot__inner">
-    <a class="foot__big" href="poteto.html"><svg class="ic"><use href="#i-gavel"/></svg> Read the case against poteto <svg class="ic"><use href="#i-arrow"/></svg></a>
-    <p>A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.</p>
-    <p class="foot__made">Made by <a href="https://atharvashah.com" target="_blank" rel="noopener">Atharva Shah</a></p>
-    <p class="foot__links"><a href="https://atharvashah.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> atharvashah.com</a><a href="https://github.com/HighnessAtharva/make-no-mistakes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Source code</a></p>
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <p class="foot__mark"><span class="lt">MAKE NO</span><span class="lt lt--hot">MISTAKES.</span></p>
+        <p class="foot__about">The full record of xQc yelling at a swarm of AI agents for 11 days, and of the internet watching him do it.</p>
+        <p class="foot__made">Made by <a href="https://atharvashah.com" target="_blank" rel="noopener">Atharva Shah</a></p>
+      </div>
+      <nav class="foot__col" aria-label="Explore">
+        <h2 class="foot__h">Explore</h2>
+        <ul><li><a href="#vod" data-tab-link="vod">The VOD</a></li><li><a href="#dictionary" data-tab-link="dictionary">Dictionary</a></li><li><a href="#shift" data-tab-link="shift">Sweatshop game</a></li><li><a href="#forge" data-tab-link="forge">Prompt Forge</a></li><li><a href="#council" data-tab-link="council">The Council</a></li><li><a href="#manifesto" data-tab-link="manifesto">Manifesto</a></li><li><a href="poteto.html">poteto on trial</a></li></ul>
+      </nav>
+      <div class="foot__col">
+        <h2 class="foot__h">The Receipts</h2>
+        <ul class="foot__stats">
+          <li><svg class="ic"><use href="#i-x"/></svg> <b data-stat="posts">52</b> posts from <span data-stat="accounts">30</span> accounts</li>
+          <li><svg class="ic"><use href="#i-yt"/></svg> <b data-stat="clips">40</b> clips from <span data-stat="channels">25</span> channels</li>
+          <li><svg class="ic"><use href="#i-cal"/></svg> <b data-stat="moments">46</b> moments over <span data-day-count>11</span> days</li>
+          <li><svg class="ic"><use href="#i-play"/></svg> <b data-stat="quotes">40</b> quotes from the streams</li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <h2 class="foot__h">Pass It On</h2>
+        <div class="foot__share">
+          <a class="btn btn--hot" id="share-x" target="_blank" rel="noopener"><svg class="ic"><use href="#i-x"/></svg> Post this on X</a>
+          <button class="btn btn--ghost" id="share-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg> Copy the link</button>
+        </div>
+      </div>
+    </div>
+    <details class="foot__log"><summary>Read the whole saga as text</summary><!--SAGALOG--></details>
+    <div class="foot__base">
+      <p>A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.</p>
+      <p class="foot__links"><a href="https://atharvashah.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> atharvashah.com</a><a href="https://github.com/HighnessAtharva/make-no-mistakes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Source code</a></p>
+    </div>
   </div>
 </footer>
+
+<div class="bot" id="bot">
+  <section class="bot__panel" id="bot-panel" aria-label="Chat with agent-128" hidden>
+    <header class="bot__head"><span class="bot__face"><svg class="ic"><use href="#i-bot"/></svg></span><div><b>agent-128</b><span>A scripted intern. Not a real AI.</span></div><button class="bot__close" id="bot-close" type="button" aria-label="Close the chat"><svg class="ic"><use href="#i-down"/></svg></button></header>
+    <ol class="bot__log" id="bot-log"></ol>
+    <div class="bot__chips" id="bot-chips">
+      <button type="button">Make no mistakes</button><button type="button">You're fired</button><button type="button">Learn more words</button><button type="button">What did this cost?</button>
+    </div>
+    <form class="bot__form" id="bot-form"><input id="bot-in" type="text" maxlength="140" placeholder="Give agent-128 an order" aria-label="Your order" autocomplete="off"><button class="btn btn--hot" type="submit" aria-label="Send"><svg class="ic"><use href="#i-arrow"/></svg></button></form>
+  </section>
+  <button class="bot__launch" id="bot-launch" type="button" aria-expanded="false" aria-controls="bot-panel"><span class="bot__face"><svg class="ic"><use href="#i-bot"/></svg></span><span class="bot__label"><b>agent-128</b> is waiting for orders</span></button>
+</div>
 
 <button class="totop" id="totop" type="button" aria-label="Back to the top" hidden><svg class="ic"><use href="#i-down"/></svg></button>
 
