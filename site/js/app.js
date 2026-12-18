@@ -296,6 +296,62 @@
     new IntersectionObserver((en) => vodChat.classList.toggle("is-on", en[0].isIntersecting && !$("#vod").hidden), { rootMargin: "0px 0px -30% 0px" }).observe($("#feed"));
   }
 
+  /* ---------- soundboard ---------- */
+  const sbGrid = $("#sb-grid");
+  const SOUNDS = S.sounds || [];
+  if (sbGrid && SOUNDS.length) {
+    const CATS = { all: "All", rage: "Rage", swarm: "Swarm it", fired: "Fired", delusion: "Delusion", money: "Money", panic: "Panic", words: "Big words", misc: "Misc" };
+    const present = ["all", ...Object.keys(CATS).filter((c) => c !== "all" && SOUNDS.some((s) => s.cat === c))];
+    const catsEl = $("#sb-cats"), nowEl = $("#sb-now"), stack = $("#sb-stack");
+    let cat = "all";
+    const playing = new Set();
+    catsEl.innerHTML = present.map((c) => `<button type="button" class="sb__cat" data-cat="${c}" aria-pressed="${c === "all"}">${CATS[c]}</button>`).join("");
+    const draw = () => {
+      const list = SOUNDS.filter((s) => cat === "all" || s.cat === cat);
+      sbGrid.innerHTML = list.map((s, i) => `<div class="pad pad--${esc(s.cat)}" style="--dur:${s.dur}s">
+          <button class="pad__hit" type="button" data-sound="${esc(s.id)}" title="${esc(s.text)}">
+            ${i < 9 ? `<kbd>${i + 1}</kbd>` : ""}<span class="pad__label">${esc(s.label)}</span><span class="pad__bar"></span>
+          </button>
+          <a class="pad__src" href="https://www.youtube.com/watch?v=${esc(s.video)}&t=${s.t}s" target="_blank" rel="noopener" aria-label="Watch where this line comes from">${ic("yt")}</a>
+        </div>`).join("");
+    };
+    const stopAll = () => { playing.forEach((a) => { a.pause(); a.currentTime = 0; a.onended?.(); }); playing.clear(); };
+    const play = (id) => {
+      const s = SOUNDS.find((x) => x.id === id); if (!s) return;
+      if (!stack.checked) stopAll();
+      const pad = sbGrid.querySelector(`[data-sound="${CSS.escape(id)}"]`)?.closest(".pad");
+      const a = new Audio(`sounds/${id}.mp3`);
+      playing.add(a);
+      a.dataset.id = id;
+      a.onended = () => { playing.delete(a); if (pad && ![...playing].some((x) => x.dataset.id === id)) pad.classList.remove("is-on"); };
+      if (pad) { pad.classList.remove("is-on"); void pad.offsetWidth; pad.classList.add("is-on"); }
+      nowEl.innerHTML = `${ic("vol")} <b>${esc(s.label)}</b> <span>${esc(s.text)}</span>`;
+      a.play().catch(() => (nowEl.textContent = "Your browser blocked sound. Press again."));
+      window.mnmTrack?.("sound_play", { id });
+    };
+    draw();
+    catsEl.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-cat]"); if (!b) return;
+      cat = b.dataset.cat; $$(".sb__cat").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw();
+    });
+    sbGrid.addEventListener("click", (ev) => { const b = ev.target.closest("[data-sound]"); if (b) play(b.dataset.sound); });
+    $("#sb-stop").addEventListener("click", () => { stopAll(); $$(".pad.is-on").forEach((p) => p.classList.remove("is-on")); nowEl.innerHTML = `${ic("mute")} Silence. For now.`; });
+    $("#sb-random").addEventListener("click", () => { const vis = $$("[data-sound]", sbGrid); vis.length && play(rand(vis).dataset.sound); });
+    $("#sb-chaos").addEventListener("click", () => {
+      const vis = $$("[data-sound]", sbGrid); const was = stack.checked; stack.checked = true;
+      for (let i = 0; i < 5; i++) setTimeout(() => play(rand(vis).dataset.sound), i * 260);
+      setTimeout(() => (stack.checked = was), 1400);
+      document.body.classList.add("is-swarm"); setTimeout(() => document.body.classList.remove("is-swarm"), 1600);
+      window.mnmTrack?.("sound_chaos");
+    });
+    document.addEventListener("keydown", (ev) => {
+      if ($("#sounds").hidden || ev.metaKey || ev.ctrlKey || ev.altKey || /input|textarea/i.test(document.activeElement?.tagName || "")) return;
+      const n = Number(ev.key); if (!n) return;
+      const b = $$("[data-sound]", sbGrid)[n - 1]; if (b) { ev.preventDefault(); play(b.dataset.sound); }
+    });
+    document.addEventListener("mnm:tab", (ev) => { if (ev.detail !== "sounds") stopAll(); });
+  }
+
   /* ---------- dictionary ---------- */
   const board = $("#board");
   const phrases = S.editorial?.phrases || [];
@@ -404,7 +460,7 @@
   }
 
   const STATS = { posts: tweets.length, accounts: new Set(tweets.map((t) => (t.x?.handle || t.author_handle || "").toLowerCase())).size,
-    clips: videos.length, channels: new Set(videos.map((v) => v.channel)).size, moments: timeline.length, quotes: quotes.length };
+    sounds: SOUNDS.length, clips: videos.length, channels: new Set(videos.map((v) => v.channel)).size, moments: timeline.length, quotes: quotes.length };
   $$("[data-stat]").forEach((el) => (el.textContent = STATS[el.dataset.stat]));
   const SITE = "https://makenomistakes.atharvashah.com/";
   const shareX = $("#share-x");

@@ -50,6 +50,9 @@ if (existsSync(cachePath)) {
 // optional Instagram posts: [{ "url": "https://www.instagram.com/reel/CODE/", "date": "2026-12-10", "author": "handle" }]
 const igPath = join(root, "data", "instagram.json");
 saga.instagram = existsSync(igPath) ? JSON.parse(readFileSync(igPath, "utf8")) : [];
+// soundboard clips, written by scripts/cut_sounds.py
+const sbPath = join(root, "data", "sounds.json");
+saga.sounds = existsSync(sbPath) ? JSON.parse(readFileSync(sbPath, "utf8")) : [];
 
 saga.builtAt = new Date().toISOString();
 writeFileSync(join(root, "site", "js", "data.js"), `window.SAGA = ${JSON.stringify(saga)};\n`);

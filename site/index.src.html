@@ -73,9 +73,10 @@
 </header>
 
 <section class="guide wrap" aria-labelledby="guide-h">
-  <h2 id="guide-h" class="guide__h">Six Ways Into the Saga</h2>
+  <h2 id="guide-h" class="guide__h">Seven Ways Into the Saga</h2>
   <div class="guide__grid">
     <a class="tile" href="#vod" data-tab-link="vod"><span class="tile__ic"><svg class="ic"><use href="#i-film"/></svg></span><span class="tile__name">The VOD</span><span class="tile__line">11 days in order. <span data-stat="moments">46</span> moments, <span data-stat="posts">52</span> posts and <span data-stat="clips">40</span> clips.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#sounds" data-tab-link="sounds"><span class="tile__ic"><svg class="ic"><use href="#i-vol"/></svg></span><span class="tile__name">Soundboard</span><span class="tile__line"><span data-stat="sounds">60</span> real xQc clips. Press to scream.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#dictionary" data-tab-link="dictionary"><span class="tile__ic"><svg class="ic"><use href="#i-book"/></svg></span><span class="tile__name">Dictionary</span><span class="tile__line">The words he said most, and the lines chat clipped.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#shift" data-tab-link="shift"><span class="tile__ic"><svg class="ic"><use href="#i-pad"/></svg></span><span class="tile__name">Sweatshop</span><span class="tile__line">A 30 second game. Fire the broken agents.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     <a class="tile" href="#forge" data-tab-link="forge"><span class="tile__ic"><svg class="ic"><use href="#i-term"/></svg></span><span class="tile__name">Prompt Forge</span><span class="tile__line">Build your own xQc prompt and copy it.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
@@ -87,6 +88,7 @@
 <nav class="tabs" id="tabs" aria-label="Sections">
   <div class="tabs__inner" role="tablist">
     <a role="tab" href="#vod" data-tab="vod"><svg class="ic"><use href="#i-film"/></svg> The VOD</a>
+    <a role="tab" href="#sounds" data-tab="sounds"><svg class="ic"><use href="#i-vol"/></svg> Soundboard</a>
     <a role="tab" href="#dictionary" data-tab="dictionary"><svg class="ic"><use href="#i-book"/></svg> Dictionary</a>
     <a role="tab" href="#shift" data-tab="shift"><svg class="ic"><use href="#i-pad"/></svg> Sweatshop</a>
     <a role="tab" href="#forge" data-tab="forge"><svg class="ic"><use href="#i-term"/></svg> Prompt Forge</a>
@@ -111,9 +113,27 @@
         </div>
       </aside>
     </div>
-      <div class="wrap nextup"><a class="nextup__link" href="#dictionary" data-tab-link="dictionary"><span>Next up</span><b>Dictionary</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <div class="wrap nextup"><a class="nextup__link" href="#sounds" data-tab-link="sounds"><span>Next up</span><b>Soundboard</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
+  <section class="panel" id="sounds" data-panel="sounds" aria-labelledby="sb-h" hidden>
+    <div class="banner" data-word="LOUD"><img src="img/banner-sounds.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">Not safe for open offices</span><h2 id="sb-h" class="h2">The xQc Soundboard</h2><p class="lede">Real lines from the streams. Press a pad, or keys 1 to 9. Turn your sound on.</p></div></div>
+    <div class="wrap sb">
+      <div class="sb__bar">
+        <div class="sb__cats" id="sb-cats" role="toolbar" aria-label="Filter sounds"></div>
+        <div class="sb__tools">
+          <label class="sb__stack"><input type="checkbox" id="sb-stack"> Stack sounds</label>
+          <button class="btn btn--ghost" id="sb-random" type="button"><svg class="ic"><use href="#i-shuffle"/></svg> Random</button>
+          <button class="btn btn--hot" id="sb-chaos" type="button"><svg class="ic"><use href="#i-zap"/></svg> Chaos</button>
+          <button class="btn btn--ghost" id="sb-stop" type="button"><svg class="ic"><use href="#i-mute"/></svg> Stop</button>
+        </div>
+      </div>
+      <p class="sb__now" id="sb-now" aria-live="polite"><svg class="ic"><use href="#i-vol"/></svg> Press any pad. Sound is on.</p>
+      <div class="sb__grid" id="sb-grid"></div>
+      <p class="sb__note">Every clip is cut from the public stream VOD it links to. Clips belong to xQc.</p>
+    </div>
+    <div class="wrap nextup"><a class="nextup__link" href="#dictionary" data-tab-link="dictionary"><span>Next up</span><b>Dictionary</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </section>
   <section class="panel" id="dictionary" data-panel="dictionary" aria-labelledby="dict-h" hidden>
     <div class="banner" data-word="WORDS"><img src="img/banner-dictionary.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">Certified vocabulary</span><h2 id="dict-h" class="h2">The Dictionary of a Generational Prompter</h2><p class="lede">poteto told him to learn more words. He learned them. Counted from 15 stream transcripts.</p></div></div>
     <div class="wrap dict__layout">
