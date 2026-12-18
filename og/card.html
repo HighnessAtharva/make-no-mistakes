@@ -31,6 +31,18 @@
   .term pre span { color: #ff3b2f; }
   .cur { display: inline-block; width: 18px; height: 32px; background: #ff3b2f; vertical-align: -5px; }
   .stamp { position: absolute; right: 40px; bottom: 40px; padding: 10px 16px; border: 4px solid #ff3b2f; color: #ff3b2f; background: #050505; font: 900 44px/1 "Big Shoulders Display"; text-transform: uppercase; transform: rotate(-6deg); }
+  .lime { color: #c6ff3d; }
+  .kick--lime { background: #c6ff3d; }
+  .edge--lime { background: #c6ff3d; }
+  .pads { margin-top: 30px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 16px; }
+  .pad { position: relative; padding: 16px 16px 14px; border: 3px solid #000; border-radius: 14px; background: #161616; box-shadow: 0 8px 0 var(--c), 0 0 0 2px #2a2a2a; font: 900 30px/.95 "Big Shoulders Display"; text-transform: uppercase; color: #f4f4f4; }
+  .pad small { display: block; margin-bottom: 8px; font: 700 15px/1 "JetBrains Mono", monospace; color: var(--c); letter-spacing: .06em; }
+  .pad.on { background: var(--c); color: #000; }
+  .pad.on small { color: #000; }
+  .eq { position: absolute; left: 700px; bottom: 0; display: flex; align-items: flex-end; gap: 6px; height: 630px; z-index: 2; }
+  .eq i { width: 14px; background: #c6ff3d; border: 2px solid #000; }
+  .air { position: absolute; right: 40px; top: 40px; z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; background: #ff3b2f; color: #fff; border: 3px solid #000; font: 900 34px/1 "Big Shoulders Display"; transform: rotate(4deg); }
+  .air::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
 </style>
 </head>
 <body>
@@ -86,6 +98,24 @@ MAKE NO MISTAKES.<i class="cur"></i></pre></div>
     <span class="kick"><i class="dot"></i> THE PEOPLE v. POTETO</span>
     <h1 style="font-size:96px">"Learn more<br><span class="r">words."</span></h1>
     <h2>An xAI engineer told xQc how to prompt. The internet put it on trial.</h2>
+    <p class="url"><b>makenomistakes</b>.atharvashah.com</p>
+  </div>
+</section>
+
+<!-- E: the soundboard -->
+<section class="card" id="e">
+  <div class="face" style="background:url(src/0uW7fX9J38Y.jpg) 10px -40px / auto 700px no-repeat"></div>
+  <div class="edge edge--lime"></div>
+  <div class="air">ON AIR</div>
+  <div class="txt">
+    <span class="kick kick--lime"><i class="dot"></i> THE XQC SOUNDBOARD</span>
+    <h1 style="font-size:100px">65 clips.<br><span class="lime">Turn it up.</span></h1>
+    <div class="pads">
+      <div class="pad on" style="--c:#c6ff3d"><small>1 · MISC</small>Make no mistakes</div>
+      <div class="pad" style="--c:#ff3b2f"><small>2 · RAGE</small>You're fired!</div>
+      <div class="pad" style="--c:#ff5fa2"><small>3 · PANIC</small>Pause it! Pause it!</div>
+      <div class="pad" style="--c:#3df2ff"><small>4 · SWARM</small>Swarm it!</div>
+    </div>
     <p class="url"><b>makenomistakes</b>.atharvashah.com</p>
   </div>
 </section>
