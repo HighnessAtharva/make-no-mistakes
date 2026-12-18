@@ -635,3 +635,11 @@ body.is-swarm .tv__wall { opacity: .12; color: var(--red); }
   .forge__out .term.is-rage, .banner:hover .sticker { animation: none; }
   .forge__out.is-stamped::after { animation: none; }
 }
+
+/* ---------- calmer hero: one face, one title ---------- */
+.player__bg { filter: none; object-position: right center; inset: 0; width: 100%; height: 100%; }
+.player::after { background: none; }
+h1 { animation: none; }
+.player__title:hover { animation: rgb .35s steps(2) 2; }
+.foot__top { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+@media (max-width: 980px) { .player__bg { object-position: 80% center; } .player::after { background: rgba(0, 0, 0, .35); } }

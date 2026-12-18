@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" as="image" href="img/hero-wall.webp">
+<link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,11 +42,7 @@
 <header class="stage" id="top">
   <div class="stage__main">
     <div class="player">
-      <img class="player__bg" src="img/hero-wall.webp" alt="A wall of nine xQc stream thumbnails from the vibe coding saga" fetchpriority="high">
-      <div class="player__cam" id="cam" aria-label="xQc on stream">
-        <img id="cam-img" alt="xQc" src="">
-        <span class="player__camname">xQc <svg class="ic ic--check"><use href="#i-check"/></svg></span>
-      </div>
+      <img class="player__bg" src="img/hero.webp" alt="xQc covering his mouth in shock on stream" fetchpriority="high">
       <div class="player__live"><span class="badge-live"><i class="dot"></i> REPLAY</span><span class="badge-view"><svg class="ic"><use href="#i-eye"/></svg> 81,540</span></div>
       <h1 class="player__title"><span class="lt">MAKE NO</span><span class="lt lt--hot">MISTAKES.</span></h1>
       <p class="player__cc" id="cc" aria-live="off"></p>
@@ -56,13 +52,6 @@
       <div class="streaminfo__text">
         <p class="streaminfo__title">ASTRA MEGACOOKING TODAY <span>· 8 to 18 Dec 2026</span></p>
         <p class="streaminfo__lede">xQc opened a terminal, hired a swarm of AI agents and started yelling. Engineers from OpenAI and xAI joined his calls to coach him. Chat called him a generational prompter. This is the full VOD.</p>
-        <ul class="tags" aria-label="Tools on stream">
-          <li><svg class="ic"><use href="#i-term"/></svg> Claude Code</li>
-          <li><svg class="ic"><use href="#i-term"/></svg> Codex</li>
-          <li><svg class="ic"><use href="#i-bot"/></svg> Astra 6.3</li>
-          <li><svg class="ic"><use href="#i-pad"/></svg> Roblox · UE5</li>
-          <li><svg class="ic"><use href="#i-coins"/></svg> $8,215 reported spend</li>
-        </ul>
         <p class="credit"><svg class="ic"><use href="#i-link"/></svg> A fan archive made by <a href="https://atharvashah.com" target="_blank" rel="noopener">Atharva Shah</a></p>
       </div>
       <div class="streaminfo__cta">
@@ -109,7 +98,7 @@
 
 <main id="panels">
   <section class="panel" id="vod" data-panel="vod" aria-labelledby="vod-h">
-    <div class="banner" data-word="VOD"><img src="img/banner-vod.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">11 days. 0 breaks.</span><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Press play on any clip to watch it here, with sound.</p></div></div>
+    <div class="banner"><img src="img/banner-vod.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">11 days. 0 breaks.</span><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Press play on any clip to watch it here, with sound.</p></div></div>
     <nav class="scrub" aria-label="Jump to a day"><span class="scrub__hint"><svg class="ic"><use href="#i-cal"/></svg> Pick a day</span><div class="scrub__days" id="scrub"></div></nav>
     <div class="vod__grid wrap">
       <div class="feed" id="feed"></div>
@@ -227,15 +216,6 @@
         <h2 class="foot__h">Explore</h2>
         <ul><li><a href="#vod" data-tab-link="vod">The VOD</a></li><li><a href="#dictionary" data-tab-link="dictionary">Dictionary</a></li><li><a href="#shift" data-tab-link="shift">Sweatshop game</a></li><li><a href="#forge" data-tab-link="forge">Prompt Forge</a></li><li><a href="#council" data-tab-link="council">The Council</a></li><li><a href="#manifesto" data-tab-link="manifesto">Manifesto</a></li><li><a href="poteto.html">poteto on trial</a></li></ul>
       </nav>
-      <div class="foot__col">
-        <h2 class="foot__h">The Receipts</h2>
-        <ul class="foot__stats">
-          <li><svg class="ic"><use href="#i-x"/></svg> <b data-stat="posts">52</b> posts from <span data-stat="accounts">30</span> accounts</li>
-          <li><svg class="ic"><use href="#i-yt"/></svg> <b data-stat="clips">40</b> clips from <span data-stat="channels">25</span> channels</li>
-          <li><svg class="ic"><use href="#i-cal"/></svg> <b data-stat="moments">46</b> moments over <span data-day-count>11</span> days</li>
-          <li><svg class="ic"><use href="#i-play"/></svg> <b data-stat="quotes">40</b> quotes from the streams</li>
-        </ul>
-      </div>
       <div class="foot__col">
         <h2 class="foot__h">Pass It On</h2>
         <div class="foot__share">
