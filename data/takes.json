@@ -1,0 +1,80 @@
+[
+  {
+    "who": "Lauren Tan (@poteto), Grok Bot, SpaceX Super Intelligence",
+    "url": "https://x.com/poteto/status/2131297203998036158",
+    "take": "Two words on his Transformers clip: generational prompter.",
+    "stance": "hype"
+  },
+  {
+    "who": "ThePrimeagen",
+    "url": "https://x.com/ThePrimeagen/status/2131776124472737820",
+    "take": "Don't listen to anybody and just keep rage prompting.",
+    "stance": "hype"
+  },
+  {
+    "who": "Thibault Sottiaux, Codex lead, OpenAI",
+    "url": "https://x.com/thsottiaux/status/2132328102026199477",
+    "take": "Gave him the 128-subagent setting, then warned it will destroy your usage.",
+    "stance": "hype"
+  },
+  {
+    "who": "Gizmodo (AJ Dellinger)",
+    "url": "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426",
+    "take": "The domineering style makes you look like a tyrant, whatever the AI produces.",
+    "stance": "skeptic"
+  },
+  {
+    "who": "Teachsy",
+    "url": "https://teachsy.io/insights/xqc-vibe-coding/",
+    "take": "Evidence that rudeness helps is thin. His real skill is being direct and testing at once.",
+    "stance": "neutral"
+  },
+  {
+    "who": "mlllm.io (Sergey Kostenchuk)",
+    "url": "https://mlllm.io/articles/4079-streamer-xqc-spent-8-200-on-ai-agents-and-deleted-the-result-calling-it-viruses/",
+    "take": "The barrier to entry shifts, it does not disappear. Thousands in tokens and agent management still need skill and money.",
+    "stance": "skeptic"
+  },
+  {
+    "who": "Joma Tech",
+    "url": "https://x.com/jomatech/status/2132993375737684270",
+    "take": "The games are bad, which shows the hard part is knowing what makes a game fun.",
+    "stance": "skeptic"
+  },
+  {
+    "who": "Ben Dickson",
+    "url": "https://x.com/bendee983/status/2133207267449376943",
+    "take": "Rage prompting is a form of entertainment. Game quality is not the highlight.",
+    "stance": "neutral"
+  },
+  {
+    "who": "Decrypt (Jose Antonio Lanz)",
+    "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+    "take": "All you needed was a gaming mic, a credit card limit and unresolved anger. Prompt engineering is officially dead.",
+    "stance": "hype"
+  },
+  {
+    "who": "TechFlow (Xiao Bing)",
+    "url": "https://www.techflowpost.com/en-US/article/36189/xqc-ai-swarm-unlimited-gpt-6-3-astra-quota-human-touch",
+    "take": "Tools are amplifiers. An emotionless operator with unlimited tokens still mass-produces polished garbage.",
+    "stance": "hype"
+  },
+  {
+    "who": "CryptoSlate (Liam Wright)",
+    "url": "https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/",
+    "take": "A former Overwatch pro judging upgrades is more qualified on fun than many people who could write the code.",
+    "stance": "hype"
+  },
+  {
+    "who": "HasanAbi (as reported)",
+    "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+    "take": "The appeal is watching xQc yell at AI. xQc answered that if the mechanics are fun, people won't care.",
+    "stance": "skeptic"
+  },
+  {
+    "who": "Asmongold",
+    "url": "https://www.dexerto.com/twitch/asmongold-says-game-devs-are-dead-now-after-making-ai-game-of-hasan-shocking-dog-3436974/",
+    "take": "After building Roach Raid with Codex: so game devs are dead now, right?",
+    "stance": "hype"
+  }
+]

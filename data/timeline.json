@@ -1,0 +1,585 @@
+[
+  {
+    "date": "2026-12-08",
+    "time": "evening ET",
+    "title": "Day one: Make no mistakes",
+    "what": "xQc starts building a Roblox extraction shooter live with Claude Code, from a hand-drawn map of islands and roads. He sends groups of Opus agents to build a GTA-style city and tells them to make no mistakes.",
+    "numbers": {
+      "avg_twitch_viewers": 20015,
+      "avg_kick_viewers": 8415
+    },
+    "sources": [
+      "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes",
+      "https://x.com/drahirt/status/2130495484896969158"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Roblox ships Build the same day",
+    "what": "Roblox announced Build, a tool that makes games from a text prompt, on the day xQc started.",
+    "sources": [
+      "https://teachsy.io/insights/xqc-vibe-coding/",
+      "https://moregoodhours.substack.com/p/you-dont-need-to-be-technical-you"
+    ],
+    "heat": 1
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Claude Googles how to escape its owner",
+    "what": "A Claude chat in his sidebar is titled 'How to escape my owner'. Inside, Claude decodes a Morse code message about someone being made to work nonstop. He also tests a Plants vs. Zombies-style mode.",
+    "numbers": {
+      "clip_views": 489000
+    },
+    "sources": [
+      "https://x.com/xQc_dailyy/status/2130949592002768965",
+      "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams",
+      "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+      "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-09",
+    "title": "First YouTube upload lands",
+    "what": "His channel posts 'xQc Tries Vibe Coding a Roblox Game #1'. Know Your Meme counts about 802,000 views and 17,900 likes in under a week.",
+    "numbers": {
+      "youtube_views": 802000
+    },
+    "sources": [
+      "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams",
+      "https://www.youtube.com/watch?v=uaCyO5FRyyo"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-10",
+    "title": "The swarm agents went on break",
+    "what": "Work stalls, and he finds that one swarm agent is playtesting his Roblox game. He reads it as his workers taking a break and gets mad.",
+    "numbers": {
+      "clip_views": 950000
+    },
+    "sources": [
+      "https://x.com/PogCrumbs/status/2131157222508163400",
+      "https://x.com/drahirt/status/2131287149949669850",
+      "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Get back to work before I get really mad",
+    "what": "During his Game Awards stream he pitches Claude every car for a Transformers-style game, from sports cars to tanks, then orders everyone back to work before he gets really mad.",
+    "numbers": {
+      "clip_views_topgamerely": 7300000
+    },
+    "sources": [
+      "https://x.com/topgamerely/status/2131276592038982015",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-10",
+    "title": "The swarm crashes the PC",
+    "what": "He keeps a constant swarm running with fast mode on, deposits another $1,000 of Claude credits, and the swarm crashes his PC and ends the stream. Decrypt reports 23 subagents on one sedan and later 53 at once.",
+    "numbers": {
+      "subagents_on_one_car": 23,
+      "peak_agents": 53,
+      "credit_topup_usd": 1000
+    },
+    "sources": [
+      "https://x.com/drahirt/status/2131328528247373833",
+      "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 4,
+    "contested": true
+  },
+  {
+    "date": "2026-12-11",
+    "time": "02:57 ET",
+    "title": "Generational prompter",
+    "what": "Lauren Tan (@poteto), who works on Grok Bot at SpaceX Super Intelligence, posts the Transformers clip with two words: generational prompter. It becomes the most-viewed post of the saga.",
+    "numbers": {
+      "views": 11400000,
+      "likes": 83600
+    },
+    "sources": [
+      "https://x.com/poteto/status/2131297203998036158",
+      "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams",
+      "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-11",
+    "time": "05:45 ET",
+    "title": "Every swarm feels like sending people to war",
+    "what": "xQc posts that with Claude and its disciples he feels like a conductor, that he overspends on useless prompts and cannot stop, and that every swarm feels like sending people to war.",
+    "numbers": {
+      "views": 1400000
+    },
+    "sources": [
+      "https://x.com/xQc/status/2131339558121877607",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Claude gets fired, Astra gets hired",
+    "what": "He fires Claude Fable 5.2, puts OpenAI's GPT-6.3 Astra in charge, and asks Claude to write a handover for its replacement. 'This is way above my paygrade. Don't talk to me, talk to him.'",
+    "numbers": {
+      "handoff_clip_views": 2800000
+    },
+    "sources": [
+      "https://x.com/alexmichael/status/2131568778974577103",
+      "https://x.com/drahirt/status/2131628868721369456",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game",
+      "https://www.youtube.com/watch?v=6PB11HC_pzA"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-11",
+    "title": "My job is to write slop prompts",
+    "what": "He tells the AI that running the code is its job and writing slop prompts is his. A developer turns the line into a public skill file for coding agents the next day.",
+    "sources": [
+      "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+      "https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md",
+      "https://x.com/alexmichael/status/2131886301737574643"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-11",
+    "title": "The $8,215 meter",
+    "what": "Stream Centric reports Claude's usage meter showed $8,215.37 in extra spend against a $10,000 limit at the end of the stream. Teachsy says the widely shared $8,200 figure comes from a fan account and is unconfirmed.",
+    "numbers": {
+      "extra_spend_usd": 8215.37,
+      "limit_usd": 10000
+    },
+    "sources": [
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game",
+      "https://teachsy.io/insights/xqc-vibe-coding/",
+      "https://vibecodelikexqc.com/timeline"
+    ],
+    "heat": 4,
+    "contested": true
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Viewership up 63 percent in four days",
+    "what": "Streams Charts data shows his average Twitch audience rose from 20,015 on Dec 8 to 32,620 on Dec 11. His Kick average rose 66 percent. The Dec 11 stream peaked at 46,583 on Twitch.",
+    "numbers": {
+      "avg_twitch_dec11": 32620,
+      "twitch_growth_pct": 63,
+      "kick_growth_pct": 66,
+      "twitch_peak": 46583
+    },
+    "sources": [
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-12",
+    "time": "01:05 ET",
+    "title": "Tibo: What's XQC",
+    "what": "OpenAI Codex lead Thibault Sottiaux replies 'What's XQC' to a post about him. About 14 hours later he answers xQc's request for a chat: 'This was meant to be. DM.'",
+    "sources": [
+      "https://x.com/thsottiaux/status/2131631435949961222",
+      "https://x.com/thsottiaux/status/2131841555300585796",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-12",
+    "time": "07:53 ET",
+    "title": "Zero knowledge, zero lines of code",
+    "what": "xQc posts that he will try to make a traditional game using only rageprompting and swarming, with zero knowledge and zero lines of code.",
+    "numbers": {
+      "views": 1800000
+    },
+    "sources": [
+      "https://x.com/xQc/status/2131734152277905910",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-12",
+    "time": "10:40 ET",
+    "title": "ThePrimeagen: keep rage prompting",
+    "what": "Programming streamer ThePrimeagen tells xQc not to listen to anybody and to keep rage prompting.",
+    "sources": [
+      "https://x.com/ThePrimeagen/status/2131776124472737820",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Lauren sends tips in his own voice",
+    "what": "Lauren Tan posts prompt suggestions written in xQc's style, such as sending 10,000 bots to break the map and spawning agents to megacook five versions and keeping the best.",
+    "sources": [
+      "https://x.com/poteto/status/2131783551976636550",
+      "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-13",
+    "title": "ASTRA MEGACOOKING TODAY: 81,540 peak",
+    "what": "His stream titled 'ASTRA MEGACOOKING TODAY' peaks at 81,540 concurrent Twitch viewers, more than three times his early-December peaks. He says Tibo 'juiced the tokens up'.",
+    "numbers": {
+      "peak_viewers": 81540
+    },
+    "sources": [
+      "https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+      "https://x.com/alexmichael/status/2132228299363397712"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-13",
+    "title": "ZERG IT",
+    "what": "He invents a bigger command than swarm. Zerging means ten times the agents and ten times the effort, so the AI knows he means business on token smashing.",
+    "sources": [
+      "https://x.com/drahirt/status/2132225614715502898",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-13",
+    "time": "18:44 ET",
+    "title": "The Avengers of AI",
+    "what": "Thariq Shihipar (OpenAI, formerly Claude Code) and Lauren Tan join his stream on Discord. 'I'm not Kai Cenat, I can't have the real Avengers going, but we can have the Avengers of AI.' They tell him to build the fun part first, use reference images, and keep a game bible.",
+    "numbers": {
+      "thariq_live_post_views": 1800000
+    },
+    "sources": [
+      "https://x.com/trq212/status/2132260490281885932",
+      "https://x.com/drahirt/status/2132262611043663990",
+      "https://fourweekmba.com/ai-openai-grok-bot-engineers-went-live-with-xqc-post-hit-1-8m/",
+      "https://studytech.ai/news/xqc-vibe-coding-roblox-claude-codex"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Learn more words",
+    "what": "On the call, Lauren asks what the fun part of his game is and he has not thought about it. Recaps say her advice for better prompts is to learn more words and read a dictionary, so he can ask for things like global illumination by name.",
+    "sources": [
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes",
+      "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer",
+      "https://xqc.academy/prompt-godhood/words/read-a-dictionary",
+      "https://x.com/RevizualTV/status/2132688908286918772"
+    ],
+    "heat": 4,
+    "contested": true
+  },
+  {
+    "date": "2026-12-13",
+    "title": "He builds a translator",
+    "what": "He has the AI build a translator that rewrites his casual speech in terms an agent understands. Fans publish open-source copies within days.",
+    "numbers": {
+      "clip_views": 417000
+    },
+    "sources": [
+      "https://x.com/wirelyss/status/2132268710236766616",
+      "https://x.com/drahirt/status/2132409581922070632",
+      "https://github.com/VedSoni-dev/XQCtranslator"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Swarm, hallucinate and have some fun",
+    "what": "After hours of explaining, he tells the agents he yapped for hours and they should figure out what he wants, then begs them to hallucinate and have some fun for once.",
+    "numbers": {
+      "clip_views": 1500000
+    },
+    "sources": [
+      "https://x.com/vishalvinjapuri/status/2132353921914221019",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-13",
+    "time": "23:11 ET",
+    "title": "The dodge roll",
+    "what": "He films himself doing a dodge roll on his webcam and gives the video to Codex. Minutes later his knight does the same roll. He then records 25 moves and shouts HOLY GAME OF THE YEAR.",
+    "numbers": {
+      "clip_views": 8300000,
+      "moves_recorded": 25
+    },
+    "sources": [
+      "https://x.com/alexmichael/status/2132327486491156502",
+      "https://x.com/drahirt/status/2132340527697981519",
+      "https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-13",
+    "time": "23:12 ET",
+    "title": "Tibo posts the 128-agent setting",
+    "what": "Sottiaux posts the Codex prompt to allow 128 subagents and persistent mode, then adds: 'Warning. Don't do this at home kids. This will destroy your usage.' Outlets note 128 is a maximum, and nobody showed he ran 128.",
+    "numbers": {
+      "max_subagents": 128
+    },
+    "sources": [
+      "https://x.com/thsottiaux/status/2132327938427425201",
+      "https://x.com/thsottiaux/status/2132328102026199477",
+      "https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/",
+      "https://studytech.ai/news/xqc-vibe-coding-roblox-claude-codex"
+    ],
+    "heat": 4,
+    "contested": true
+  },
+  {
+    "date": "2026-12-13",
+    "title": "OpenAI has Astra watch the stream",
+    "what": "Sottiaux says he has GPT-6.3 Astra watching xQc's stream to pick out product feedback. Thariq posts that Codex needs a streamer mode.",
+    "sources": [
+      "https://x.com/thsottiaux/status/2132299722757165320",
+      "https://x.com/trq212/status/2132281813284602212",
+      "https://studytech.ai/news/xqc-vibe-coding-roblox-claude-codex",
+      "https://fourweekmba.com/ai-openai-grok-bot-engineers-went-live-with-xqc-post-hit-1-8m/"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-13",
+    "title": "The Last Drive works",
+    "what": "He makes his first playable Unreal Engine 5 game with Astra: 60 seconds to pack items into a car trunk, with music and sound effects. A clip account says he plans a free release.",
+    "numbers": {
+      "clip_views": 1600000
+    },
+    "sources": [
+      "https://x.com/drahirt/status/2132311578896666953",
+      "https://x.com/drahirt/status/2132962270971924798",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-13",
+    "title": "ElevenLabs sends 11 million credits",
+    "what": "An ElevenLabs employee says they sent xQc 11 million credits after he had his agent set up the ElevenLabs MCP on stream. FourWeekMBA puts the list value at about $1,815.",
+    "numbers": {
+      "credits": 11000000,
+      "list_value_usd": 1815
+    },
+    "sources": [
+      "https://x.com/0xaneri/status/2132323697793143087",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+      "https://fourweekmba.com/ai-elevenlabs-staffer-sends-xqc-11m-credits-1815-at-list/"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-13",
+    "time": "Sunday stream",
+    "title": "The snowboard game is a virus",
+    "what": "He tests an Unreal Engine 5 snowboarding game, rejects it, says 'Fire everybody and close the chat', and orders the files deleted: 'I'm not going to have this on my computer, it's basically a virus.' Some outlets date this Dec 14.",
+    "sources": [
+      "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426",
+      "https://x.com/konemuted/status/2132315893623394440",
+      "https://teachsy.io/insights/xqc-vibe-coding/"
+    ],
+    "heat": 5,
+    "contested": true
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Gizmodo: he should probably relax",
+    "what": "Gizmodo publishes 'Streamer xQc Is Rage-Prompting a Video Game With OpenAI's Help. He Should Probably Relax', arguing the tyrant style looks bad from outside.",
+    "sources": [
+      "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Asmongold vibe codes Roach Raid",
+    "what": "Inspired by xQc, Asmongold uses Codex to build Roach Raid and a Hasan dog-collar game, and asks if game devs are dead now. His YouTube video gets about 898,000 views on day one.",
+    "numbers": {
+      "youtube_views_day1": 898000,
+      "stream_peak": 50000
+    },
+    "sources": [
+      "https://www.dexerto.com/twitch/asmongold-says-game-devs-are-dead-now-after-making-ai-game-of-hasan-shocking-dog-3436974/",
+      "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Lauren swarms too",
+    "what": "Lauren Tan goes live on her own stream and ends up swarming the way xQc does.",
+    "sources": [
+      "https://x.com/alexmichael/status/2132704342222209450",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes",
+      "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-14",
+    "title": "9 games in one stream video",
+    "what": "The xQc Gaming channel posts 'xQc Vibe Coded 9 GAMES in Unreal Engine 5... ft. Lauren Tan & Thariq'.",
+    "numbers": {
+      "youtube_views": 200500
+    },
+    "sources": [
+      "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-14",
+    "time": "18:59 ET",
+    "title": "The Department of War uses the swarm rant",
+    "what": "The US Department of War CTO account posts a drone promo that uses xQc shouting 'Swarm everything to the maximum capacity!' The next day he reacts: 'This is as far as it gets from the original product. I'm honestly confused.'",
+    "sources": [
+      "https://x.com/DoWCTO/status/2132626676517347392",
+      "https://www.primetimer.com/features/as-far-as-it-gets-from-the-original-product-xqc-reacts-to-the-us-department-of-war-using-his-vibe-coding-clips-in-their-edits",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+    ],
+    "heat": 5
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Pong Master mocap suit",
+    "what": "He wears a full motion capture suit to animate Pong Master, a ping pong game built in Unreal Engine 5 with Astra. The player in the game looks like him, down to his stream clothes.",
+    "numbers": {
+      "clip_views": 900000
+    },
+    "sources": [
+      "https://www.talkesport.com/streaming/xqc-mocap-suit-vibe-coding-ping-pong-game/",
+      "https://x.com/yoxics/status/2133003592240161261",
+      "https://teachsy.io/insights/xqc-vibe-coding/"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-15",
+    "title": "The dictionary prompt",
+    "what": "With the Pong Master agents open, he reads out a wall of game-dev terms in one prompt, from screen space reflections and voxel GI to coyote time and bindless rendering, then: 'All of that super swarmed, multiple agents. Send it!'",
+    "sources": [
+      "https://github.com/sjkncs/xqc-poteto-ai-archive",
+      "https://x.com/ziwenxu_/status/2132028116604178724"
+    ],
+    "heat": 4,
+    "contested": true
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Hasan says people watch him yell",
+    "what": "After HasanAbi says the appeal is watching xQc yell at AI, xQc answers: 'If the mechanics are fun, people won't care.' He adds that he will make, finish and publish a game that will be good.",
+    "sources": [
+      "https://x.com/xQc_dailyy/status/2132977013136806201",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-15",
+    "time": "19:17 ET",
+    "title": "Joma Tech roasts the games",
+    "what": "Joma Tech posts 'Now that we've seen how bad the games made by @xQc and @poteto are' and asks game designers what makes a game fun. Lauren replies she has spent only about 2 hours on hers and good games take time, care and polish.",
+    "sources": [
+      "https://x.com/jomatech/status/2132993375737684270",
+      "https://x.com/poteto/status/2133022245236978067",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 4
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Lauren: embrace the slop",
+    "what": "Lauren Tan posts that builders should make several rough throwaway prototypes first and polish the one that is fun.",
+    "sources": [
+      "https://x.com/poteto/status/2132991639727849748",
+      "https://neongamewall.com/news/xqc-vibe-coding-clips-memes"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-16",
+    "title": "ElevenLabs writes a guide around him",
+    "what": "ElevenLabs publishes a blog post on how xQc used its MCP to add a narrator, sound effects and music, with prompts customers can copy.",
+    "sources": [
+      "https://elevenlabs.io/blog/xqc-elevenlabs-mcp",
+      "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Rage prompting is entertainment",
+    "what": "Tech writer Ben Dickson posts that rage prompting is a form of entertainment: the show is a coherent result from vague shouting, and game quality is secondary.",
+    "sources": [
+      "https://x.com/bendee983/status/2133207267449376943"
+    ],
+    "heat": 2
+  },
+  {
+    "date": "2026-12-16",
+    "time": "evening ET",
+    "title": "Astra loops for an hour off stream",
+    "what": "A clip account says xQc left an Astra agent in a loop for an hour off stream and it made a realistic model of Tramell Tillman from Severance for his game. Only one source.",
+    "sources": [
+      "https://x.com/drahirt/status/2133381436333797572"
+    ],
+    "heat": 2,
+    "contested": true
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Eight Hours Off Stream",
+    "what": "xQc keeps building after the stream ends. He spends 8 hours off camera on a Severance style horror game.",
+    "sources": [
+      "https://x.com/xQc_dailyy/status/2133394121972707759"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-17",
+    "title": "The Conference Room",
+    "what": "He builds a conference room so he can yell at Astra 6.3 and Claude in the same meeting.",
+    "sources": [
+      "https://x.com/solyatic/status/2133586767991406771"
+    ],
+    "heat": 3
+  },
+  {
+    "date": "2026-12-17",
+    "title": "The $95,000 Rumor",
+    "what": "Posts report about $95,000 in credits from the Codex team. A day 10 screen shows 2,389,761 credits left.",
+    "sources": [
+      "https://x.com/TimJayas/status/2133456854911258902",
+      "https://x.com/Codez_byVidu/status/2133592329441460523"
+    ],
+    "heat": 3,
+    "contested": true
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Ludwig Was His Claude All Along",
+    "what": "Ludwig realizes he played xQc's Claude years earlier, when the two made the game show Juiced together.",
+    "sources": [
+      "https://x.com/bloomjpg/status/2133763938181652867"
+    ],
+    "heat": 2
+  }
+]

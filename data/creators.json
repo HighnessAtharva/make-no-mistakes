@@ -1,0 +1,154 @@
+[
+  {
+    "name": "AJ Dellinger",
+    "outlet": "Gizmodo",
+    "url": "https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426",
+    "date": "2026-12-14",
+    "take": "The boss act makes him look like a tyrant, and current research says polite prompts work better.",
+    "stance": "skeptic"
+  },
+  {
+    "name": "Zackerie Fairfax",
+    "outlet": "Dexerto",
+    "url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+    "date": "2026-12-11",
+    "take": "First mainstream write-up: Rot Run, the agents on break, and the escape-my-owner chat.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Jose Antonio Lanz",
+    "outlet": "Decrypt",
+    "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+    "date": "2026-12-15",
+    "take": "Rage coding shows prompt engineering is dead: the job is now running a team of agents.",
+    "stance": "hype"
+  },
+  {
+    "name": "Liam 'Akiba' Wright",
+    "outlet": "CryptoSlate",
+    "url": "https://cryptoslate.com/openais-codex-chief-shows-xqc-how-to-put-up-to-128-ai-agents-to-work-on-his-game/",
+    "date": "2026-12-14",
+    "take": "Game-making became a spectator sport, and it is more fun because he cannot code.",
+    "stance": "hype"
+  },
+  {
+    "name": "Aarnesh Shrivastava",
+    "outlet": "Stream Centric",
+    "url": "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game",
+    "date": "2026-12-13",
+    "take": "Tracked the viewer jump (up 63 percent on Twitch) and the $8,215.37 meter reading.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Dragomir Stojkov",
+    "outlet": "Net Influencer",
+    "url": "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/",
+    "date": "2026-12-16",
+    "take": "AI labs moved fast to join the show, and their tools are the content even when they fail.",
+    "stance": "neutral"
+  },
+  {
+    "name": "StudyTech staff",
+    "outlet": "StudyTech",
+    "url": "https://studytech.ai/news/xqc-vibe-coding-roblox-claude-codex",
+    "date": "2026-12-15",
+    "take": "For OpenAI the stream doubled as a live usability test, with Astra watching for feedback.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Teachsy staff",
+    "outlet": "Teachsy",
+    "url": "https://teachsy.io/insights/xqc-vibe-coding/",
+    "date": "2026-12-16",
+    "take": "The rage is not the skill. He is direct, tests at once and says what he dislikes, which is good prompting at any volume.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Luis Chavez-Mattos",
+    "outlet": "MindStudio",
+    "url": "https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer",
+    "date": "2026-12-15",
+    "take": "Voice-first prompting and video feedback are the parts worth copying, and the hostility does no technical work.",
+    "stance": "hype"
+  },
+  {
+    "name": "Xiao Bing",
+    "outlet": "TechFlow (republished by KuCoin News)",
+    "url": "https://www.techflowpost.com/en-US/article/36189/xqc-ai-swarm-unlimited-gpt-6-3-astra-quota-human-touch",
+    "date": "2026-12-15",
+    "take": "What this AI generation lacks is human feel, and xQc's raw energy is the thing templates cannot fake.",
+    "stance": "hype"
+  },
+  {
+    "name": "Sergey Kostenchuk",
+    "outlet": "mlllm.io",
+    "url": "https://mlllm.io/articles/4079-streamer-xqc-spent-8-200-on-ai-agents-and-deleted-the-result-calling-it-viruses/",
+    "date": "2026-12-15",
+    "take": "The 128-agent claim has no latency, cost or quality data, and lab engineers on stream is PR, not validation.",
+    "stance": "skeptic"
+  },
+  {
+    "name": "Mateo Rios",
+    "outlet": "TalkEsport",
+    "url": "https://www.talkesport.com/streaming/xqc-mocap-suit-vibe-coding-ping-pong-game/",
+    "date": "2026-12-16",
+    "take": "The mocap suit shows how far he moved in days, but critics say prompting is not game design.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Gennaro Cuofano",
+    "outlet": "FourWeekMBA",
+    "url": "https://fourweekmba.com/ai-openai-grok-bot-engineers-went-live-with-xqc-post-hit-1-8m/",
+    "date": "2026-12-15",
+    "take": "AI lab engineers now compete for developers inside gaming streams, not just on benchmarks.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Ergini",
+    "outlet": "ergini.com",
+    "url": "https://ergini.com/blog/xqc-ai-setup",
+    "date": "2026-12-16",
+    "take": "Splits what is confirmed from what is not, and shows how to copy the setup for $0, $20 or real money.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Neon Gamewall",
+    "outlet": "neongamewall.com",
+    "url": "https://neongamewall.com/news/xqc-vibe-coding-clips-memes",
+    "date": "2026-12-15",
+    "take": "Day-by-day clip log with view counts, the games list and the pros' prompting tips.",
+    "stance": "hype"
+  },
+  {
+    "name": "Know Your Meme editors",
+    "outlet": "Know Your Meme",
+    "url": "https://knowyourmeme.com/memes/events/ai-video-game-vibe-coding-streams",
+    "date": "2026-12-15",
+    "take": "Logged the saga as a meme event, with slop criticism and the Asmongold spinoff.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Joma Tech",
+    "outlet": "X",
+    "url": "https://x.com/jomatech/status/2132993375737684270",
+    "date": "2026-12-15",
+    "take": "The games made by xQc and poteto are bad, so what do game designers know about fun that we miss?",
+    "stance": "skeptic"
+  },
+  {
+    "name": "Ben Dickson",
+    "outlet": "X",
+    "url": "https://x.com/bendee983/status/2133207267449376943",
+    "date": "2026-12-16",
+    "take": "Rage prompting is entertainment. The show is a coherent result from vague shouting, not the game.",
+    "stance": "neutral"
+  },
+  {
+    "name": "Kevin Lee",
+    "outlet": "X",
+    "url": "https://x.com/kevinlee_bingx/status/2132401203699188197",
+    "date": "2026-12-14",
+    "take": "What I learned from xQc's rage prompting: he never tried to be the engineer in the room.",
+    "stance": "hype"
+  }
+]

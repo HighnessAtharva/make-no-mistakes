@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make No Mistakes · The xQc Prompting Saga</title>
+<meta name="description" content="xQc yelled at hundreds of AI agents for 11 days and the internet lost its mind. Every moment, every clip, every reaction, on one timeline.">
+<meta property="og:title" content="MAKE NO MISTAKES · The xQc Prompting Saga">
+<meta property="og:description" content="11 days. Hundreds of AI agents. One generational prompter. Every clip and reaction on one timeline.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07091a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307091a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff4433'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#vod">Skip to the timeline</a>
+
+<div class="tally" role="marquee" aria-label="Live status">
+  <div class="tally__track">
+    <span><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span>AGENTS EMPLOYED: <b data-agents-total>128</b></span>
+    <span>MISTAKES PERMITTED: <b>0</b></span>
+    <span>AGENTS FIRED BY YOU: <b data-fired>0</b></span>
+    <span>VOCABULARY: EXPANDING</span>
+    <span><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span>AGENTS EMPLOYED: <b data-agents-total>128</b></span>
+    <span>MISTAKES PERMITTED: <b>0</b></span>
+    <span>AGENTS FIRED BY YOU: <b data-fired>0</b></span>
+    <span>VOCABULARY: EXPANDING</span>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="swarm" id="swarm" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <h1 class="hero__title"><span>MAKE</span> <span>NO</span> <span class="hot">MISTAKES.</span></h1>
+    <p class="hero__lede">In December 2026 xQc opened a terminal, hired a swarm of AI agents and started yelling. Engineers from OpenAI and xAI joined his calls to coach him. Chat called him a generational prompter. This is the full VOD.</p>
+    <div class="hero__actions">
+      <a class="btn btn--hot" href="#vod">Watch the saga</a>
+      <a class="btn" href="#shift">Run your own sweatshop</a>
+    </div>
+    <p class="hero__hint">Click any agent behind this text to fire it.</p>
+  </div>
+</header>
+
+<section class="vod" id="vod" aria-labelledby="vod-h">
+  <div class="wrap">
+    <h2 id="vod-h" class="sect-title">The VOD, Day by Day</h2>
+    <p class="sect-sub">Scroll it like a stream replay. The bar on top is the chat heat. The chat on the right reacts to whatever day you are on.</p>
+  </div>
+  <nav class="scrub" id="scrub" aria-label="Jump to a day"></nav>
+  <div class="vod__grid wrap">
+    <div class="feed" id="feed"><p class="loading">Loading the VOD…</p></div>
+    <aside class="chat" aria-label="Chat replay">
+      <div class="chat__head"><span><i class="dot"></i> CHAT REPLAY</span><span class="chat__viewers" id="viewers">peak 81,540</span><button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="true" aria-label="Show or hide chat">▾</button></div>
+      <ol class="chat__log" id="chatlog" aria-live="off"></ol>
+      <p class="chat__note">Chat noise is simulated. Quoted posts link to the real ones.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="dict" id="dictionary" aria-labelledby="dict-h">
+  <div class="wrap">
+    <h2 id="dict-h" class="sect-title">The Dictionary of a Generational Prompter</h2>
+    <p class="sect-sub">poteto told him to learn more words. He learned them. These are the lines chat would not stop clipping.</p>
+    <div class="dict__layout">
+      <ol class="board" id="board" aria-label="Most repeated phrases"></ol>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </div>
+</section>
+
+<section class="shift" id="shift" aria-labelledby="shift-h">
+  <div class="wrap">
+    <h2 id="shift-h" class="sect-title">Run a 30 Second Sweatshop Shift</h2>
+    <p class="sect-sub">Sixteen agents. Some are working. Some are hallucinating. Fire the bad ones before they ship. Do not fire the good ones.</p>
+    <div class="game">
+      <div class="game__hud">
+        <span>TIME <b id="g-time">30</b></span>
+        <span>SCORE <b id="g-score">0</b></span>
+        <span>STREAK <b id="g-streak">0</b></span>
+      </div>
+      <div class="game__grid" id="g-grid" aria-live="polite"></div>
+      <div class="game__over" id="g-over" hidden>
+        <p class="game__rank" id="g-rank"></p>
+        <p class="game__line" id="g-line"></p>
+        <div class="hero__actions">
+          <button class="btn btn--hot" id="g-again" type="button">Run another shift</button>
+          <a class="btn" id="g-share" target="_blank" rel="noopener">Post your score</a>
+        </div>
+      </div>
+      <button class="btn btn--hot game__start" id="g-start" type="button">Start the shift</button>
+    </div>
+  </div>
+</section>
+
+<section class="forge" id="forge" aria-labelledby="forge-h">
+  <div class="wrap">
+    <h2 id="forge-h" class="sect-title">Write a Prompt Like xQc</h2>
+    <p class="sect-sub">Pick a threat, pick the elite words, ship it to your own agents. No mistakes.</p>
+    <div class="forge__layout">
+      <div class="forge__picks" id="forge-picks"></div>
+      <div class="forge__out">
+        <pre class="terminal" id="forge-out" aria-live="polite"></pre>
+        <div class="hero__actions">
+          <button class="btn btn--hot" id="forge-copy" type="button">Copy the prompt</button>
+          <button class="btn" id="forge-roll" type="button">Roll a random one</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="council" id="council" aria-labelledby="council-h">
+  <div class="wrap">
+    <h2 id="council-h" class="sect-title">What the Internet Said</h2>
+    <p class="sect-sub">Writers, devs and outlets split into two camps. Pick yours.</p>
+    <div class="council__split">
+      <div class="camp camp--hype"><h3>Believers</h3><ul id="camp-hype"></ul></div>
+      <div class="camp camp--skeptic"><h3>Doubters</h3><ul id="camp-skeptic"></ul></div>
+    </div>
+    <h3 class="sub-h">Clips Worth Your Time</h3>
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<section class="means" id="means" aria-labelledby="means-h">
+  <div class="wrap">
+    <h2 id="means-h" class="sect-title">What This Saga Tells Us</h2>
+    <ol class="means__list" id="means-list"></ol>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto" aria-labelledby="man-h">
+  <div class="wrap">
+    <h2 id="man-h" class="sect-title">The Sweatshop Manifesto</h2>
+    <div class="manifesto__body" id="manifesto-body"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <a class="foot__big" href="poteto.html">Read the case against poteto →</a>
+    <p>A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.</p>
+    <p><a href="https://github.com/HighnessAtharva/make-no-mistakes">Source on GitHub</a> · Built by <a href="https://atharvashah.com">Atharva Shah</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

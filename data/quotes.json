@@ -1,0 +1,282 @@
+[
+  {
+    "text": "Chat, this is how I become a billionaire.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 0,
+    "tag": "delusion",
+    "context": "Day one, opening Roblox Studio with Claude for the first time"
+  },
+  {
+    "text": "Stop thinking and start doing, man.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 15,
+    "tag": "rage",
+    "context": "Claude takes too long planning the city streets"
+  },
+  {
+    "text": "I want you to make a Roblox game and make no mistakes.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 0,
+    "tag": "genius",
+    "context": "The first prompt. The phrase becomes the meme of the week"
+  },
+  {
+    "text": "Start working and make no mistakes.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 59,
+    "tag": "genius",
+    "context": "Sign-off on a hand-drawn map with a big orange casino square"
+  },
+  {
+    "text": "But I said a casino, not a #$%& mosque.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 26,
+    "tag": "rage",
+    "context": "The agents misread his drawn casino square"
+  },
+  {
+    "text": "I say please because he's gonna be nicer to me.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 112,
+    "tag": "wholesome",
+    "context": "Polite prompting, briefly"
+  },
+  {
+    "text": "I'm a good human. I tip my AI though, buddy.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 116,
+    "tag": "wholesome",
+    "context": "Defending his manners toward Claude"
+  },
+  {
+    "text": "do my work before I snap him",
+    "video_id": "cDvkGrQkSs4",
+    "t": 121,
+    "tag": "threat",
+    "context": "Seconds after saying he tips his AI"
+  },
+  {
+    "text": "We're draining the local pond. I understand that.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 159,
+    "tag": "cope",
+    "context": "Asking for a map 10 times bigger anyway"
+  },
+  {
+    "text": "Chat, I am the master of this orchestra.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 172,
+    "tag": "delusion",
+    "context": "Chat doubts the swarm, he compares himself to a conductor"
+  },
+  {
+    "text": "Never interrupt Mozart when he's #$%& waving his stick around leading the orchestra.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 460,
+    "tag": "delusion",
+    "context": "Watching Claude build while chat backseats"
+  },
+  {
+    "text": "It's game of the year, buddy.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 326,
+    "tag": "delusion",
+    "context": "Declaring an MMO-sized Roblox game on day one"
+  },
+  {
+    "text": "How to escape my owner. What?",
+    "video_id": "cDvkGrQkSs4",
+    "t": 336,
+    "tag": "cope",
+    "context": "He reads a Claude chat tab with that title out loud"
+  },
+  {
+    "text": "when I say swarm I mean open up a bunch of sub agents",
+    "video_id": "cDvkGrQkSs4",
+    "t": 375,
+    "tag": "genius",
+    "context": "Defining 'swarm' for Claude, the word of the week"
+  },
+  {
+    "text": "I'm not #$%& pinching for pennies on my tokens.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 109,
+    "tag": "rage",
+    "context": "Finds agents running without fast mode"
+  },
+  {
+    "text": "my computer let out an actual scream and that hurt my feelings.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 239,
+    "tag": "cope",
+    "context": "After 53 agents crash his PC"
+  },
+  {
+    "text": "Do the Git thing. I don't know what it is, but just do that.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 227,
+    "tag": "cope",
+    "context": "Told Git would ease the load on his PC"
+  },
+  {
+    "text": "We need a local data center.",
+    "video_id": "6PB11HC_pzA",
+    "t": 204,
+    "tag": "delusion",
+    "context": "Second PC crash in one day"
+  },
+  {
+    "text": "Remove sonnet out of my vocabulary.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 169,
+    "tag": "rage",
+    "context": "The model keeps hearing 'sonnet' when he says 'swarm it'"
+  },
+  {
+    "text": "So this guy's fired. This is garbage.",
+    "video_id": "6PB11HC_pzA",
+    "t": 845,
+    "tag": "rage",
+    "context": "Reviewing crate models he calls slop"
+  },
+  {
+    "text": "Astra has now been promoted and hired into the main squad.",
+    "video_id": "6PB11HC_pzA",
+    "t": 875,
+    "tag": "genius",
+    "context": "ChatGPT Astra 6.3 replaces Claude as lead"
+  },
+  {
+    "text": "I said I liked it. I lied just to see and test you.",
+    "video_id": "6PB11HC_pzA",
+    "t": 887,
+    "tag": "threat",
+    "context": "Firing a crate design he praised a minute earlier"
+  },
+  {
+    "text": "We're tired of the bunnies. We want Super Cyborg World Dominator",
+    "video_id": "cDvkGrQkSs4",
+    "t": 1043,
+    "tag": "delusion",
+    "context": "Asking for scarier Titan monsters"
+  },
+  {
+    "text": "That's your job. My job is to write slop prompts. Do your job.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 407,
+    "tag": "genius",
+    "context": "Astra asks him to change code himself"
+  },
+  {
+    "text": "I'm not a dev. I'm not a #$%& I'm not a whiz.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 1172,
+    "tag": "cope",
+    "context": "Refusing to read technical output"
+  },
+  {
+    "text": "Swarm, swarm, swarm until we're out of tokens, which is never",
+    "video_id": "cDvkGrQkSs4",
+    "t": 988,
+    "tag": "delusion",
+    "context": "Updates feel slow, so he raises the load"
+  },
+  {
+    "text": "I'm loading this #$%& up with $100,000.",
+    "video_id": "cDvkGrQkSs4",
+    "t": 993,
+    "tag": "delusion",
+    "context": "Same speech, the budget claim"
+  },
+  {
+    "text": "I have boundaries, and one of them is no longer hearing you say",
+    "video_id": "sOTJA_XfWUA",
+    "t": 387,
+    "tag": "rage",
+    "context": "Astra voice mode answers every question with 'I'll check that'"
+  },
+  {
+    "text": "I will step away from the computer. I'm going to go blow my nose.",
+    "video_id": "sOTJA_XfWUA",
+    "t": 429,
+    "tag": "cope",
+    "context": "Notification sound still not fixed"
+  },
+  {
+    "text": "I will be slop, but I will be human slop.",
+    "video_id": "uaCyO5FRyyo",
+    "t": 412,
+    "tag": "genius",
+    "context": "Plans to sketch his own town first, then let AI extend it"
+  },
+  {
+    "text": "The root is human. The extension is robotic.",
+    "video_id": "uaCyO5FRyyo",
+    "t": 426,
+    "tag": "genius",
+    "context": "Same moment, his vibe coding philosophy"
+  },
+  {
+    "text": "when I say zerg it, you 10x the efforts",
+    "video_id": "sK_0avt6bOQ",
+    "t": 837,
+    "tag": "genius",
+    "context": "Swarm is old news, he invents 'zerg'"
+  },
+  {
+    "text": "Your name is Dev. You have no games. You have no track record.",
+    "video_id": "sK_0avt6bOQ",
+    "t": 333,
+    "tag": "rage",
+    "context": "A chatter named Dev backseats his code"
+  },
+  {
+    "text": "We're having a massive layoff. Everybody's out.",
+    "video_id": "sK_0avt6bOQ",
+    "t": 2916,
+    "tag": "threat",
+    "context": "Closing GOTY Studios after the first UE5 game"
+  },
+  {
+    "text": "46 employees have now lost their jobs on the street. It's all good.",
+    "video_id": "sK_0avt6bOQ",
+    "t": 3085,
+    "tag": "threat",
+    "context": "Same layoff, counting closed agent chats"
+  },
+  {
+    "text": "Vic, I drained your account and also drained the local pond.",
+    "video_id": "0uW7fX9J38Y",
+    "t": 881,
+    "tag": "delusion",
+    "context": "Fast mode turned on, credits falling"
+  },
+  {
+    "text": "Nope. Nope. Nope. You're fired.",
+    "video_id": "0uW7fX9J38Y",
+    "t": 3259,
+    "tag": "rage",
+    "context": "An agent builds the house at the wrong scale"
+  },
+  {
+    "text": "I'm the spellcaster and you're the book.",
+    "video_id": "BReOaL7Fdh8",
+    "t": 59,
+    "tag": "genius",
+    "context": "Explaining how Claude should react to 'swarm this'"
+  },
+  {
+    "text": "Finding the new spells before everybody uses the spells.",
+    "video_id": "C3nuKQN_JUE",
+    "t": 3397,
+    "tag": "genius",
+    "context": "After the call with Lauren Tan (poteto) and Thariq, he declares 'prompt godhood'"
+  },
+  {
+    "text": "once I'm done with this game, everybody's fired. So, impress me.",
+    "video_id": "C3nuKQN_JUE",
+    "t": 3429,
+    "tag": "threat",
+    "context": "Launching Ridge Rush"
+  }
+]

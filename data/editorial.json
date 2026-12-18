@@ -1,0 +1,323 @@
+{
+  "peakViewers": "81,540",
+  "agentJobs": [
+    "awaiting orders",
+    "reading the dictionary",
+    "writing shaders.ts",
+    "placing 4,000 trees",
+    "Screen-Space Reflections",
+    "Hi-Z SSR",
+    "Ray-Traced AO",
+    "Box-Projected Cubemaps",
+    "fixing the lighting again",
+    "about to get fired",
+    "repopulating the sweatshop",
+    "npm install everything",
+    "making no mistakes",
+    "compiling the swarm",
+    "rewriting the water",
+    "Specular Anti-Aliasing",
+    "Distance Field Shadows",
+    "HBAO+",
+    "asking for a raise",
+    "panicking quietly",
+    "learning more words",
+    "porting to Roblox",
+    "GTAO",
+    "Fresnel"
+  ],
+  "chatUsers": [
+    "swarm_enjoyer",
+    "agent_47_fired",
+    "vod_goblin",
+    "juicer_deluxe",
+    "sweatshop_hr",
+    "token_burner",
+    "ray_traced_rat",
+    "hi_z_andy",
+    "generational_fan",
+    "codex_cultist",
+    "prompt_goblin",
+    "chat_is_cooking",
+    "learn_more_words",
+    "fresnel_fiend",
+    "ssao_enjoyer"
+  ],
+  "chatNoise": [
+    "KEKW",
+    "OMEGALUL",
+    "MAKE NO MISTAKES",
+    "Pog",
+    "he is cooking",
+    "FIRE HIM",
+    "SWARM SWARM SWARM",
+    "generational prompter btw",
+    "learn more words LULW",
+    "monkaS the token bill",
+    "Clap",
+    "agent 12 is cooked",
+    "Screen Space Reflections Pog",
+    "the sweatshop never sleeps",
+    "PogU 53 agents",
+    "chat he is reading the dictionary",
+    "W prompt",
+    "L agent",
+    "LETHIMCOOK",
+    "real engineers are watching this",
+    "ICANT"
+  ],
+  "forge": {
+    "groups": [
+      {
+        "key": "task",
+        "label": "The Job",
+        "multi": false,
+        "options": [
+          "Build me a Roblox game",
+          "Make the water look AAA",
+          "Fix the lighting",
+          "Ship the whole game tonight",
+          "Redo the map but better",
+          "Make it feel expensive"
+        ]
+      },
+      {
+        "key": "vocab",
+        "label": "Elite Words",
+        "multi": true,
+        "options": [
+          "Screen-Space Reflections",
+          "Hi-Z SSR",
+          "Ray-Traced AO",
+          "HBAO+",
+          "GTAO",
+          "Box-Projected Cubemaps",
+          "Planar Reflections",
+          "Stochastic SSR",
+          "Fresnel",
+          "Specular Anti-Aliasing",
+          "Distance Field Shadows",
+          "Capsule Shadows",
+          "Horizon-Based Occlusion",
+          "Micro-Shadowing",
+          "Hardware Ray Tracing"
+        ]
+      },
+      {
+        "key": "threat",
+        "label": "The Motivation",
+        "multi": true,
+        "options": [
+          "You are about to get fired",
+          "Repopulate the sweatshop",
+          "Agent 128 is waiting for your job",
+          "Chat is watching you",
+          "No excuses",
+          "Do it faster"
+        ]
+      },
+      {
+        "key": "swarm",
+        "label": "Swarm Size",
+        "multi": false,
+        "options": [
+          "8",
+          "53",
+          "128"
+        ]
+      }
+    ]
+  },
+  "game": {
+    "good": [
+      "writing shaders",
+      "fixing lighting",
+      "reading the dictionary",
+      "compiling",
+      "placing trees",
+      "baking AO",
+      "tuning Fresnel",
+      "testing",
+      "making no mistakes"
+    ],
+    "bad": [
+      "HALLUCINATING",
+      "DELETED PROD",
+      "MADE A MISTAKE",
+      "INVENTED AN API",
+      "SKIPPED THE TESTS",
+      "400 NEW PACKAGES",
+      "SAYS YOU ARE ABSOLUTELY RIGHT",
+      "REWROTE IT IN RUST",
+      "WROTE A VIRUS"
+    ],
+    "ranks": [
+      [
+        -100000,
+        "Fired Yourself",
+        "You fired the good agents and kept the broken ones."
+      ],
+      [
+        0,
+        "Unpaid Intern",
+        "The swarm does not respect you yet."
+      ],
+      [
+        1500,
+        "Vibe Coder",
+        "You shipped something. It mostly works."
+      ],
+      [
+        3500,
+        "Senior Prompter",
+        "Chat clipped your shift."
+      ],
+      [
+        6000,
+        "Generational Prompter",
+        "An xAI engineer just joined your Discord."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "phrase": "cook",
+      "count": 174
+    },
+    {
+      "phrase": "swarm",
+      "count": 169
+    },
+    {
+      "phrase": "agents",
+      "count": 99
+    },
+    {
+      "phrase": "Astra",
+      "count": 84
+    },
+    {
+      "phrase": "Claude",
+      "count": 74
+    },
+    {
+      "phrase": "tokens",
+      "count": 46
+    },
+    {
+      "phrase": "slop",
+      "count": 43
+    },
+    {
+      "phrase": "crash",
+      "count": 24
+    },
+    {
+      "phrase": "fired",
+      "count": 18
+    },
+    {
+      "phrase": "zerg",
+      "count": 11
+    },
+    {
+      "phrase": "make no mistakes",
+      "count": 9
+    }
+  ],
+  "means": [
+    {
+      "title": "Prompting Became a Spectator Sport",
+      "body": "Tens of thousands of people watched a man write instructions to software, live, for hours. The work that used to happen silently in an editor now has a crowd, a chat and a highlight reel."
+    },
+    {
+      "title": "Vocabulary Is the New Syntax",
+      "body": "The coaching tip that went viral was to learn more words. An agent can only build what you can name. xQc pulled up a list of rendering terms, and the agents started producing better lighting."
+    },
+    {
+      "title": "Volume Beats Elegance, for Now",
+      "body": "He did not write one perfect prompt. He ran dozens of agents at once, threw away what failed and kept what worked. That loop is closer to how many engineers now work than most of them admit."
+    },
+    {
+      "title": "The Labs Want This Audience",
+      "body": "Engineers from OpenAI and xAI showed up to coach him in public. A streamer with 80,000 live viewers is a distribution channel, and the labs treated him like one."
+    },
+    {
+      "title": "The Bill Is Part of the Show",
+      "body": "The token spend became its own storyline. Watching someone burn money on agents made the cost of this way of working visible to people who never see an invoice."
+    }
+  ],
+  "manifesto": [
+    "We *describe* the code. The agents type it.",
+    "One agent breaks, we *hire* fifty more.",
+    "We read the dictionary like it owes us money.",
+    "A mistake is a *firing offense*.",
+    "Screen-Space Reflections is a sentence. Say it with your chest.",
+    "Chat is the code review.",
+    "The swarm never sleeps, so neither do we.",
+    "Learn more words. Then *yell* them.",
+    "Make no mistakes."
+  ],
+  "poteto": {
+    "lede": "First, the rumor. Nobody quit. We checked every report and poteto is still coaching, still posting and still cooking. But she gave xQc one assignment on 13 December: learn more words. He did it so hard that the teacher conceded within three days. The court finds five exhibits.",
+    "exhibits": [
+      {
+        "title": "She Said Learn More Words. He Read the Dictionary.",
+        "claim": "His prompts were weak because his vocabulary was small.",
+        "rebuttal": "Two days later he pulled up a wall of rendering terms and read it to his agents in one breath: Screen-Space Reflections, Hi-Z SSR, Ray-Traced AO, the lot. Then he swarmed it. The assignment was completed with interest.",
+        "tweet": "2132279637657235527",
+        "sources": [
+          "https://x.com/poteto/status/2132279637657235527",
+          "https://x.com/solyatic/status/2133162346486870450"
+        ]
+      },
+      {
+        "title": "Her Own Post Ended the Debate",
+        "claim": "poteto was the teacher in this relationship.",
+        "rebuttal": "On 16 December poteto posted that the student had become the master. The prosecution would like to thank the witness for testifying against herself.",
+        "tweet": "2133112995723292804",
+        "sources": [
+          "https://x.com/poteto/status/2133112995723292804"
+        ]
+      },
+      {
+        "title": "Do Not Swarm Everything",
+        "claim": "On the call she warned him that some work cannot run in parallel, so he should not swarm everything.",
+        "rebuttal": "On her own stream the next day, she was swarming too. xQc did not adopt her method. She adopted his.",
+        "tweet": "",
+        "sources": [
+          "https://neongamewall.com/news/xqc-vibe-coding-clips-memes",
+          "https://github.com/sjkncs/xqc-poteto-ai-archive"
+        ]
+      },
+      {
+        "title": "The Games Are Bad, Says the Roast",
+        "claim": "Joma Tech posted that the games made by xQc and poteto were bad. She answered that she had spent about 2 hours on hers and asked people to let them cook.",
+        "rebuttal": "Fair defense. But xQc kept cooking. He ran 8 more hours off stream on a Severance style horror game and put a webcam dodge roll into a knight game that pulled 8.3 million views. Two hours is a demo. That is a career.",
+        "tweet": "2133394121972707759",
+        "sources": [
+          "https://x.com/jomatech/status/2132993375737684270",
+          "https://x.com/poteto/status/2133022245236978067",
+          "https://x.com/xQc_dailyy/status/2133394121972707759"
+        ]
+      },
+      {
+        "title": "Embrace the Slop Was Already His Religion",
+        "claim": "On 15 December poteto told everyone to embrace the slop: ship rough prototypes and polish the fun one.",
+        "rebuttal": "Six days earlier xQc had already said he would be slop, but human slop. He was not following her advice. He was the advice.",
+        "tweet": "2132854694506533025",
+        "sources": [
+          "https://x.com/poteto/status/2132991639727849748",
+          "https://www.youtube.com/watch?v=uaCyO5FRyyo&t=412s"
+        ]
+      }
+    ],
+    "verdict": [
+      "poteto was right about one thing, and it was the first thing she said: generational prompter.",
+      "Everything after that was the student lapping the teacher in public, with 81,540 people watching.",
+      "The court rules for the defendant. xQc is the GOAT. poteto is the GOAT's coach, which is the second best job in the building."
+    ],
+    "note": "Fan satire. We like poteto. She called him generational first, coached him live, and took a public roast with three words: let us cook. Every exhibit links to the real post. The exact wording of the dictionary advice comes from fan recaps and is contested.",
+    "shareText": "The court of chat reviewed the receipts. poteto said learn more words. xQc read the dictionary. Verdict: xQc is the GOAT."
+  }
+}
