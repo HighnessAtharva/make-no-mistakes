@@ -1,7 +1,7 @@
 /* Make No Mistakes service worker.
    Pages and data: network first, so a new deploy shows at once, with the cache as the offline fallback.
    Images, fonts, avatars and clips: cache first, so a second visit loads them from disk. */
-const VERSION = "mnm-v8";
+const VERSION = "mnm-v9";
 const STATIC = `${VERSION}-static`;
 const MEDIA = `${VERSION}-media`;
 const SHELL = ["./", "index.html", "poteto.html", "css/style.css", "css/poteto.css", "js/app.js", "js/game.js", "js/poteto.js", "js/strip.js", "css/strip.css", "js/data.js", "img/hero.webp"];
