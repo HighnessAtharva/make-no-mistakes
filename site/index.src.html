@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" as="image" href="img/hero-room.webp">
+<link rel="preload" as="image" href="img/hero-wall.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,7 +42,7 @@
 <header class="stage" id="top">
   <div class="stage__main">
     <div class="player">
-      <img class="player__bg" src="img/hero-room.webp" alt="A gamer in a red headset faces a wall of forty monitors full of code at 3am" fetchpriority="high">
+      <img class="player__bg" src="img/hero-wall.webp" alt="A wall of nine xQc stream thumbnails from the vibe coding saga" fetchpriority="high">
       <div class="player__cam" id="cam" aria-label="xQc on stream">
         <img id="cam-img" alt="xQc" src="">
         <span class="player__camname">xQc <svg class="ic ic--check"><use href="#i-check"/></svg></span>
@@ -109,7 +109,7 @@
 
 <main id="panels">
   <section class="panel" id="vod" data-panel="vod" aria-labelledby="vod-h">
-    <div class="banner"><img src="img/sweatshop.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Press play on any clip to watch it here, with sound.</p></div></div>
+    <div class="banner" data-word="VOD"><img src="img/banner-vod.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">11 days. 0 breaks.</span><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Press play on any clip to watch it here, with sound.</p></div></div>
     <nav class="scrub" aria-label="Jump to a day"><span class="scrub__hint"><svg class="ic"><use href="#i-cal"/></svg> Pick a day</span><div class="scrub__days" id="scrub"></div></nav>
     <div class="vod__grid wrap">
       <div class="feed" id="feed"></div>
@@ -126,7 +126,7 @@
   </section>
 
   <section class="panel" id="dictionary" data-panel="dictionary" aria-labelledby="dict-h" hidden>
-    <div class="banner"><img src="img/dictionary.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="dict-h" class="h2">The Dictionary of a Generational Prompter</h2><p class="lede">poteto told him to learn more words. He learned them. Counted from 15 stream transcripts.</p></div></div>
+    <div class="banner" data-word="WORDS"><img src="img/banner-dictionary.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">Certified vocabulary</span><h2 id="dict-h" class="h2">The Dictionary of a Generational Prompter</h2><p class="lede">poteto told him to learn more words. He learned them. Counted from 15 stream transcripts.</p></div></div>
     <div class="wrap dict__layout">
       <div><h3 class="h3"><svg class="ic"><use href="#i-flame"/></svg> Most Said Words</h3><ol class="board" id="board"></ol></div>
       <div><h3 class="h3"><svg class="ic"><use href="#i-play"/></svg> Lines Chat Would Not Stop Clipping</h3><div class="quotes" id="quotes"></div></div>
@@ -135,7 +135,7 @@
   </section>
 
   <section class="panel" id="shift" data-panel="shift" aria-labelledby="shift-h" hidden>
-    <div class="banner"><img src="img/fired.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="shift-h" class="h2">Run a 30 Second Sweatshop Shift</h2><p class="lede">Fire the broken agents. Keep the working ones. Get ranked.</p></div></div>
+    <div class="banner" data-word="FIRED"><img src="img/banner-shift.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">HR is watching</span><h2 id="shift-h" class="h2">Run a 30 Second Sweatshop Shift</h2><p class="lede">Fire the broken agents. Keep the working ones. Get ranked.</p></div></div>
     <div class="wrap">
       <div class="game">
         <div class="game__hud">
@@ -159,7 +159,7 @@
   </section>
 
   <section class="panel" id="forge" data-panel="forge" aria-labelledby="forge-h" hidden>
-    <div class="banner"><img src="img/boardroom.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="forge-h" class="h2">Write a Prompt Like xQc</h2><p class="lede">Pick the job, the elite words and the motivation. Ship it. No mistakes.</p></div></div>
+    <div class="banner" data-word="PROMPT"><img src="img/banner-forge.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">Make no mistakes</span><h2 id="forge-h" class="h2">Write a Prompt Like xQc</h2><p class="lede">Pick the job, the elite words and the motivation. Ship it. No mistakes.</p></div></div>
     <div class="wrap forge__layout">
       <div class="forge__picks" id="forge-picks"></div>
       <div class="forge__out">
@@ -178,7 +178,7 @@
   </section>
 
   <section class="panel" id="council" data-panel="council" aria-labelledby="council-h" hidden>
-    <div class="banner"><img src="img/orchestra.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="council-h" class="h2">What the Internet Said</h2><p class="lede">Writers, devs and outlets split into two camps.</p></div></div>
+    <div class="banner" data-word="CHAT"><img src="img/banner-council.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">The internet has spoken</span><h2 id="council-h" class="h2">What the Internet Said</h2><p class="lede">Writers, devs and outlets split into two camps.</p></div></div>
     <div class="wrap">
       <div class="council__split">
         <div class="camp camp--hype"><h3 class="h3"><svg class="ic"><use href="#i-flame"/></svg> Believers</h3><ul id="camp-hype"></ul></div>
@@ -191,7 +191,7 @@
   </section>
 
   <section class="panel" id="manifesto" data-panel="manifesto" aria-labelledby="man-h" hidden>
-    <div class="banner"><img src="img/swarm.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="man-h" class="h2">What This Saga Tells Us</h2><p class="lede">Five takeaways, then the creed.</p></div></div>
+    <div class="banner" data-word="CREED"><img src="img/banner-manifesto.webp" alt="" loading="lazy"><div class="banner__copy wrap"><span class="sticker">Signed by the sweatshop</span><h2 id="man-h" class="h2">What This Saga Tells Us</h2><p class="lede">Five takeaways, then the creed.</p></div></div>
     <div class="wrap">
       <ol class="means" id="means-list"></ol>
       <h3 class="h2 h2--sub">The Sweatshop Manifesto</h3>

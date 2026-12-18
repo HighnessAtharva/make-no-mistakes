@@ -144,10 +144,10 @@
 
   /* one generated still per matching event, each still used once */
   const ART = [
-    [/fire|fired|demot|replac/i, "fired"], [/swarm|subagent|zerg|53 |128/i, "swarm"], [/crash|virus|system ?32|delet/i, "virus"],
-    [/escap/i, "escape"], [/mocap|motion capture|ping ?pong|animat/i, "mocap"], [/token|spend|\$|cost|bill|ultra/i, "tokens"],
-    [/word|dictionary|vocab|learn more/i, "dictionary"], [/poteto|potato/i, "potato"], [/conference|meeting|boardroom|call/i, "boardroom"],
-    [/orchestra|conduct|coach/i, "orchestra"], [/sweatshop|workers|staff/i, "sweatshop"],
+    [/fire|fired|demot|replac/i, "dsKDi7XLJ6E"], [/swarm|subagent|zerg|53 |128/i, "sfAN5zGrC2w"], [/crash|virus|system ?32|delet/i, "BReOaL7Fdh8"],
+    [/escap/i, "KE5rMR-Gsdk"], [/mocap|motion capture|ping ?pong|animat/i, "xn62VNS-IsM"], [/token|spend|\$|cost|bill|ultra/i, "MtjJWpuJW4M"],
+    [/word|dictionary|vocab|learn more/i, "3IQHJRR7Fhw"], [/poteto|potato/i, "eHJsHiJgPNM"], [/conference|meeting|boardroom|call/i, "9Ua34HrWjXc"],
+    [/orchestra|conduct|coach/i, "7_qAsnNL1ig"], [/sweatshop|workers|staff/i, "hchAxhGURCY"],
   ];
   const artUsed = new Set();
   const artFor = (e) => {
@@ -220,7 +220,7 @@
       ${e.heat >= 5 ? `<span class="hot-tag">${ic("flame")} PEAK HEAT</span>` : ""}
       <h4 class="event__title">${esc(e.title)}</h4><p class="event__what">${esc(e.what)}</p>
       <div class="event__foot">${e.time ? `<span class="chip">${ic("clock")} ${esc(e.time)}</span>` : ""}${nums}${srcs}${e.contested ? `<span class="contested">${ic("skull")} contested</span>` : ""}</div></div>`;
-    return art ? `<article class="event has-art"><img class="event__art" src="img/${art}.webp" alt="" loading="lazy" decoding="async">${body}</article>` : `<article class="event">${body}</article>`;
+    return art ? `<article class="event has-art"><img class="event__art" src="img/real/${art}.webp" alt="" loading="lazy" decoding="async">${body}</article>` : `<article class="event">${body}</article>`;
   }
 
   if (feed) {
@@ -329,6 +329,7 @@
     g("threat").forEach((t) => lines.push(t.toUpperCase()));
     lines.push("MAKE NO MISTAKES.");
     outEl.innerHTML = `<span class="prompt">${esc(lines[0])}</span>\n` + esc(lines.slice(1).join("\n")) + '<span class="cursor"></span>';
+    $(".forge__out .term")?.classList.toggle("is-rage", g("threat").length > 0);
     react(g("threat").length ? ["rage", "threat"] : g("vocab").length > 2 ? ["genius", "delusion"] : null);
   }
   const reactLine = $("#react-line"), reactImg = $("#react-img"), reactSrc = $("#react-src");
@@ -363,7 +364,7 @@
       });
       renderForge();
     });
-    $("#forge-copy").addEventListener("click", async () => { await navigator.clipboard?.writeText(outEl.textContent); toast("Copied. Make no mistakes."); });
+    $("#forge-copy").addEventListener("click", async () => { await navigator.clipboard?.writeText(outEl.textContent); toast("Copied. Make no mistakes."); const fo = $(".forge__out"); fo.classList.remove("is-stamped"); void fo.offsetWidth; fo.classList.add("is-stamped"); });
     $("#forge-roll").click();
   }
 
@@ -386,11 +387,11 @@
 
   /* ---------- means + manifesto ---------- */
   const ml = $("#means-list");
-  const MEAN_ART = ["tokens", "orchestra", "mocap", "escape", "virus", "boardroom"];
-  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m, i) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div><img class="means__img" src="img/${MEAN_ART[i % MEAN_ART.length]}.webp" alt="" loading="lazy"></li>`).join("");
+  const MEAN_ART = ["MtjJWpuJW4M", "9Ua34HrWjXc", "xn62VNS-IsM", "KE5rMR-Gsdk", "BReOaL7Fdh8", "C3nuKQN_JUE"];
+  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m, i) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div><img class="means__img" src="img/real/${MEAN_ART[i % MEAN_ART.length]}.webp" alt="" loading="lazy"></li>`).join("");
   const mb = $("#manifesto-body");
   if (mb) {
-    mb.innerHTML = (S.editorial?.manifesto || []).map((l) => `<p>${esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("");
+    mb.innerHTML = (S.editorial?.manifesto || []).map((l) => `<p>${esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("") + `<p class="manifesto__sign">Signed, the sweatshop. All 128 of us.</p>`;
     const lit = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && e.target.classList.add("is-lit")), { rootMargin: "0px 0px -30% 0px" });
     $$("p", mb).forEach((p) => (reduced ? p.classList.add("is-lit") : lit.observe(p)));
   }
