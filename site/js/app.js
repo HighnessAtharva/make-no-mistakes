@@ -309,25 +309,58 @@
     const draw = () => {
       const list = SOUNDS.filter((s) => cat === "all" || s.cat === cat);
       sbGrid.innerHTML = list.map((s, i) => `<div class="pad pad--${esc(s.cat)}" style="--dur:${s.dur}s">
-          <button class="pad__hit" type="button" data-sound="${esc(s.id)}" title="${esc(s.text)}">
-            ${i < 9 ? `<kbd>${i + 1}</kbd>` : ""}<span class="pad__label">${esc(s.label)}</span><span class="pad__bar"></span>
+          <button class="pad__hit" type="button" data-sound="${esc(s.id)}" aria-label="${esc(s.label)}">
+            <span class="pad__top">${i < 9 ? `<kbd>${i + 1}</kbd>` : ""}<span class="pad__cat">${esc(CATS[s.cat] || "Misc")}</span></span>
+            <span class="pad__label">${esc(s.label)}</span>
+            <span class="pad__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pad__bar"></span>
           </button>
           <a class="pad__src" href="https://www.youtube.com/watch?v=${esc(s.video)}&t=${s.t}s" target="_blank" rel="noopener" aria-label="Watch where this line comes from">${ic("yt")}</a>
         </div>`).join("");
     };
-    const stopAll = () => { playing.forEach((a) => { a.pause(); a.currentTime = 0; a.onended?.(); }); playing.clear(); };
+    const stopAll = () => { playing.forEach((a) => { a.pause(); a.currentTime = 0; a.onended?.(); }); playing.clear(); $("#sb-air")?.classList.remove("is-live"); };
     const play = (id) => {
       const s = SOUNDS.find((x) => x.id === id); if (!s) return;
       if (!stack.checked) stopAll();
       const pad = sbGrid.querySelector(`[data-sound="${CSS.escape(id)}"]`)?.closest(".pad");
       const a = new Audio(`sounds/${id}.mp3`);
+      a.dataset.cat = s.cat;
+      hookViz(a);
       playing.add(a);
       a.dataset.id = id;
-      a.onended = () => { playing.delete(a); if (pad && ![...playing].some((x) => x.dataset.id === id)) pad.classList.remove("is-on"); };
+      a.onended = () => { playing.delete(a); if (!playing.size) air.classList.remove("is-live"); if (pad && ![...playing].some((x) => x.dataset.id === id)) pad.classList.remove("is-on"); };
       if (pad) { pad.classList.remove("is-on"); void pad.offsetWidth; pad.classList.add("is-on"); }
       nowEl.innerHTML = `${ic("vol")} <b>${esc(s.label)}</b> <span>${esc(s.text)}</span>`;
+      air.classList.add("is-live");
       a.play().catch(() => (nowEl.textContent = "Your browser blocked sound. Press again."));
       window.mnmTrack?.("sound_play", { id });
+    };
+    /* live visualizer: every clip feeds one analyser, drawn as bars on the deck */
+    const viz = $("#sb-viz"), air = $("#sb-air");
+    let actx, analyser, raf = 0;
+    const hookViz = (a) => {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        if (!analyser) { analyser = actx.createAnalyser(); analyser.fftSize = 128; analyser.smoothingTimeConstant = .72; analyser.connect(actx.destination); }
+        actx.createMediaElementSource(a).connect(analyser);
+      } catch { /* the sound still plays without the visualizer */ }
+      if (!raf && !reduced) raf = requestAnimationFrame(paint);
+    };
+    const catColor = (c) => getComputedStyle(document.documentElement).getPropertyValue(`--sb-${c}`).trim() || "#ff3b2f";
+    const paint = () => {
+      const on = playing.size > 0;
+      air.classList.toggle("is-live", on);
+      const w = (viz.width = viz.clientWidth * devicePixelRatio), hgt = (viz.height = viz.clientHeight * devicePixelRatio);
+      const g = viz.getContext("2d");
+      g.clearRect(0, 0, w, hgt);
+      if (analyser) {
+        const d = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(d);
+        const n = 40, bw = w / n, last = [...playing].pop();
+        g.fillStyle = catColor(last?.dataset.cat || "rage");
+        for (let i = 0; i < n; i++) { const v = d[Math.floor(i * d.length / n / 1.4)] / 255; const bh = Math.max(2 * devicePixelRatio, v * hgt); g.fillRect(i * bw + 1, hgt - bh, bw - 3, bh); }
+      }
+      raf = on ? requestAnimationFrame(paint) : 0;
+      if (!on) setTimeout(() => { if (!raf) { const g2 = viz.getContext("2d"); g2.clearRect(0, 0, viz.width, viz.height); } }, 0);
     };
     draw();
     catsEl.addEventListener("click", (ev) => {

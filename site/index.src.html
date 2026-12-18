@@ -122,13 +122,13 @@
       <div class="sb__bar">
         <div class="sb__cats" id="sb-cats" role="toolbar" aria-label="Filter sounds"></div>
         <div class="sb__tools">
-          <label class="sb__stack"><input type="checkbox" id="sb-stack"> Stack sounds</label>
+          <label class="sb__stack"><input type="checkbox" id="sb-stack" checked> Stack sounds</label>
           <button class="btn btn--ghost" id="sb-random" type="button"><svg class="ic"><use href="#i-shuffle"/></svg> Random</button>
           <button class="btn btn--hot" id="sb-chaos" type="button"><svg class="ic"><use href="#i-zap"/></svg> Chaos</button>
           <button class="btn btn--ghost" id="sb-stop" type="button"><svg class="ic"><use href="#i-mute"/></svg> Stop</button>
         </div>
       </div>
-      <p class="sb__now" id="sb-now" aria-live="polite"><svg class="ic"><use href="#i-vol"/></svg> Press any pad. Sound is on.</p>
+      <div class="sb__deck"><span class="sb__air" id="sb-air"><i></i> ON AIR</span><canvas class="sb__viz" id="sb-viz" aria-hidden="true"></canvas><p class="sb__now" id="sb-now" aria-live="polite"><svg class="ic"><use href="#i-vol"/></svg> Press any pad. Sound is on.</p></div>
       <div class="sb__grid" id="sb-grid"></div>
       <p class="sb__note">Every clip is cut from the public stream VOD it links to. Clips belong to xQc.</p>
     </div>

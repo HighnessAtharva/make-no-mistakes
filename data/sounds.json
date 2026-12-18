@@ -6,7 +6,7 @@
   "cat": "misc",
   "video": "sK_0avt6bOQ",
   "t": 0,
-  "dur": 5.6
+  "dur": 6.05
  },
  {
   "id": "pause-it",
@@ -15,7 +15,7 @@
   "cat": "panic",
   "video": "sOTJA_XfWUA",
   "t": 199,
-  "dur": 7.0
+  "dur": 8.15
  },
  {
   "id": "how-i-become-a-billionaire",
@@ -24,7 +24,7 @@
   "cat": "delusion",
   "video": "cDvkGrQkSs4",
   "t": 0,
-  "dur": 5.5
+  "dur": 7.57
  },
  {
   "id": "swarm-until-out-of-tokens",
@@ -33,7 +33,7 @@
   "cat": "swarm",
   "video": "sK_0avt6bOQ",
   "t": 6,
-  "dur": 5.6
+  "dur": 5.9
  },
  {
   "id": "open-the-credit-card",
@@ -41,8 +41,8 @@
   "text": "Open the credit card. Open the credit card. We're going fast mode, Vic. We're going spending mode. Check the bank",
   "cat": "money",
   "video": "0uW7fX9J38Y",
-  "t": 709,
-  "dur": 6.0
+  "t": 710,
+  "dur": 6.04
  },
  {
   "id": "you-are-nobody",
@@ -50,8 +50,8 @@
   "text": "code. I don't give a [bleep] Your name is Dev. You have no games. You have no track record. You are nobody. [bleep] ass.",
   "cat": "rage",
   "video": "sK_0avt6bOQ",
-  "t": 333,
-  "dur": 6.5
+  "t": 335,
+  "dur": 4.6
  },
  {
   "id": "what-are-we-broke",
@@ -60,7 +60,7 @@
   "cat": "money",
   "video": "sOTJA_XfWUA",
   "t": 107,
-  "dur": 7.0
+  "dur": 8.5
  },
  {
   "id": "i-lied-all-fired",
@@ -69,7 +69,7 @@
   "cat": "fired",
   "video": "6PB11HC_pzA",
   "t": 887,
-  "dur": 7.0
+  "dur": 6.76
  },
  {
   "id": "guy-in-star-wars",
@@ -77,17 +77,17 @@
   "text": "bunch of clones. I'm the guy in Star Wars that opens up the [bleep] bus thing and all the [bleep] clones come out and",
   "cat": "swarm",
   "video": "cDvkGrQkSs4",
-  "t": 389,
-  "dur": 7.0
+  "t": 391,
+  "dur": 6.4
  },
  {
   "id": "bad-bad-bad",
   "label": "BAD. BAD. BAD. BAD.",
-  "text": "Bad. Bad. Bad. Bad. Bad. Okay. Um. Not good. Terrible. Bad. Lame. Terrible.",
+  "text": "Bad. Bad. Bad. Bad. Bad. Bad.",
   "cat": "rage",
   "video": "8H6lWUq6MPY",
-  "t": 329,
-  "dur": 7.0
+  "t": 328,
+  "dur": 5.25
  },
  {
   "id": "pc-let-out-a-scream",
@@ -96,7 +96,7 @@
   "cat": "panic",
   "video": "sOTJA_XfWUA",
   "t": 238,
-  "dur": 5.3
+  "dur": 6.24
  },
  {
   "id": "46-employees-lost-their-jobs",
@@ -105,7 +105,7 @@
   "cat": "fired",
   "video": "sK_0avt6bOQ",
   "t": 3084,
-  "dur": 5.8
+  "dur": 6.75
  },
  {
   "id": "im-in-debt",
@@ -114,7 +114,7 @@
   "cat": "money",
   "video": "sOTJA_XfWUA",
   "t": 346,
-  "dur": 5.7
+  "dur": 6.21
  },
  {
   "id": "tired-of-the-bunnies",
@@ -122,8 +122,8 @@
   "text": "tired of the bunnies. We want Super Cyborg World Dominator",
   "cat": "delusion",
   "video": "cDvkGrQkSs4",
-  "t": 1046,
-  "dur": 5.3
+  "t": 1047,
+  "dur": 5.79
  },
  {
   "id": "remove-sonnet",
@@ -132,7 +132,7 @@
   "cat": "words",
   "video": "sOTJA_XfWUA",
   "t": 165,
-  "dur": 6.5
+  "dur": 6.6
  },
  {
   "id": "computer-blew-up",
@@ -140,8 +140,8 @@
   "text": "work. It's all good. My computer actually blew up. It like actually blew",
   "cat": "panic",
   "video": "6PB11HC_pzA",
-  "t": 74,
-  "dur": 4.9
+  "t": 75,
+  "dur": 2.87
  },
  {
   "id": "sixty-thousand-agents",
@@ -149,8 +149,8 @@
   "text": "the car. Okay. Chat, why is he not using 60,000 agents? Like",
   "cat": "swarm",
   "video": "uaCyO5FRyyo",
-  "t": 3382,
-  "dur": 6.4
+  "t": 3381,
+  "dur": 8.27
  },
  {
   "id": "you-are-a-trebuchet",
@@ -159,7 +159,7 @@
   "cat": "delusion",
   "video": "cDvkGrQkSs4",
   "t": 910,
-  "dur": 5.9
+  "dur": 7.81
  },
  {
   "id": "work-with-zerging",
@@ -168,7 +168,7 @@
   "cat": "words",
   "video": "sK_0avt6bOQ",
   "t": 822,
-  "dur": 6.2
+  "dur": 5.25
  },
  {
   "id": "like-im-bill-gates",
@@ -177,7 +177,7 @@
   "cat": "rage",
   "video": "cDvkGrQkSs4",
   "t": 1200,
-  "dur": 5.4
+  "dur": 5.64
  },
  {
   "id": "youre-fired-fired",
@@ -186,7 +186,7 @@
   "cat": "fired",
   "video": "0uW7fX9J38Y",
   "t": 3259,
-  "dur": 7.0
+  "dur": 3.27
  },
  {
   "id": "are-you-brain-dead",
@@ -194,8 +194,8 @@
   "text": "Are you [bleep] brain dead?",
   "cat": "rage",
   "video": "hchAxhGURCY",
-  "t": 212,
-  "dur": 3.1
+  "t": 211,
+  "dur": 3.57
  },
  {
   "id": "sub-agents-out-the-wazoo",
@@ -203,8 +203,8 @@
   "text": "swarm it, it means sub agents out the wazoo. Bang, bang, bang. Everybody's in",
   "cat": "swarm",
   "video": "8H6lWUq6MPY",
-  "t": 679,
-  "dur": 5.5
+  "t": 680,
+  "dur": 6.0
  },
  {
   "id": "draining-the-pools",
@@ -213,7 +213,7 @@
   "cat": "money",
   "video": "xn62VNS-IsM",
   "t": 745,
-  "dur": 6.6
+  "dur": 6.96
  },
  {
   "id": "my-job-is-slop-prompts",
@@ -222,7 +222,7 @@
   "cat": "words",
   "video": "cDvkGrQkSs4",
   "t": 1190,
-  "dur": 6.2
+  "dur": 7.53
  },
  {
   "id": "token-alert",
@@ -231,16 +231,7 @@
   "cat": "money",
   "video": "70QWf607Aig",
   "t": 0,
-  "dur": 6.3
- },
- {
-  "id": "you-may-speak",
-  "label": "YOU MAY SPEAK.",
-  "text": "You may speak.",
-  "cat": "misc",
-  "video": "8H6lWUq6MPY",
-  "t": 746,
-  "dur": 3.1
+  "dur": 5.95
  },
  {
   "id": "getting-mogged",
@@ -249,7 +240,7 @@
   "cat": "panic",
   "video": "6PB11HC_pzA",
   "t": 1276,
-  "dur": 5.2
+  "dur": 3.91
  },
  {
   "id": "nobody-cares-slop-coin",
@@ -258,7 +249,7 @@
   "cat": "rage",
   "video": "sK_0avt6bOQ",
   "t": 363,
-  "dur": 4.8
+  "dur": 3.67
  },
  {
   "id": "one-of-one-change-the-world",
@@ -267,7 +258,7 @@
   "cat": "delusion",
   "video": "cDvkGrQkSs4",
   "t": 816,
-  "dur": 6.0
+  "dur": 6.32
  },
  {
   "id": "then-f-you-then",
@@ -275,8 +266,8 @@
   "text": "No? Okay. Then [bleep] you then.",
   "cat": "rage",
   "video": "hchAxhGURCY",
-  "t": 1395,
-  "dur": 3.6
+  "t": 1394,
+  "dur": 3.57
  },
  {
   "id": "crashes-my-pc-so-be-it",
@@ -285,7 +276,7 @@
   "cat": "panic",
   "video": "8H6lWUq6MPY",
   "t": 1525,
-  "dur": 6.5
+  "dur": 6.89
  },
  {
   "id": "hallucinate-all-you-can",
@@ -293,8 +284,8 @@
   "text": "128 agents. I want you to hallucinate as much as you can. Usage is at 5% left.",
   "cat": "swarm",
   "video": "70QWf607Aig",
-  "t": 32,
-  "dur": 7.0
+  "t": 31,
+  "dur": 6.87
  },
  {
   "id": "not-blaming-you-but",
@@ -302,8 +293,8 @@
   "text": "Like I'm not blaming you, but you [bleep] my [bleep] up. Like my computer let out an",
   "cat": "rage",
   "video": "6PB11HC_pzA",
-  "t": 154,
-  "dur": 5.5
+  "t": 155,
+  "dur": 6.4
  },
  {
   "id": "i-am-a-dev-now",
@@ -312,7 +303,7 @@
   "cat": "delusion",
   "video": "0uW7fX9J38Y",
   "t": 848,
-  "dur": 5.3
+  "dur": 6.05
  },
  {
   "id": "crank-the-knob",
@@ -321,7 +312,7 @@
   "cat": "swarm",
   "video": "sK_0avt6bOQ",
   "t": 994,
-  "dur": 6.0
+  "dur": 5.05
  },
  {
   "id": "asked-for-three-did-fifty",
@@ -329,8 +320,8 @@
   "text": "I asked you to do three. How many did you do? 50.",
   "cat": "rage",
   "video": "hchAxhGURCY",
-  "t": 1358,
-  "dur": 4.0
+  "t": 1356,
+  "dur": 6.34
  },
  {
   "id": "human-slop",
@@ -338,8 +329,8 @@
   "text": "No, no, no, no. I will be slop, but I will be human slop. Now, hold on. I'm",
   "cat": "words",
   "video": "uaCyO5FRyyo",
-  "t": 412,
-  "dur": 5.8
+  "t": 411,
+  "dur": 7.25
  },
  {
   "id": "no-water-in-the-pond",
@@ -347,8 +338,8 @@
   "text": "Swarm it until there's no more water in a local pond. God damn.",
   "cat": "money",
   "video": "8H6lWUq6MPY",
-  "t": 1531,
-  "dur": 5.4
+  "t": 1532,
+  "dur": 4.4
  },
  {
   "id": "dont-have-the-degree",
@@ -357,7 +348,7 @@
   "cat": "rage",
   "video": "xn62VNS-IsM",
   "t": 436,
-  "dur": 5.5
+  "dur": 5.39
  },
  {
   "id": "goddamn-angry",
@@ -366,7 +357,7 @@
   "cat": "rage",
   "video": "sOTJA_XfWUA",
   "t": 392,
-  "dur": 6.5
+  "dur": 5.77
  },
  {
   "id": "everyone-will-be-fired",
@@ -375,7 +366,7 @@
   "cat": "fired",
   "video": "70QWf607Aig",
   "t": 1084,
-  "dur": 6.7
+  "dur": 7.0
  },
  {
   "id": "billion-dollars-on-the-table",
@@ -384,7 +375,7 @@
   "cat": "delusion",
   "video": "uaCyO5FRyyo",
   "t": 153,
-  "dur": 5.4
+  "dur": 5.68
  },
  {
   "id": "christopher-nolan-boom",
@@ -393,7 +384,7 @@
   "cat": "delusion",
   "video": "6PB11HC_pzA",
   "t": 1020,
-  "dur": 7.0
+  "dur": 2.97
  },
  {
   "id": "this-game-is-a-hit",
@@ -402,7 +393,7 @@
   "cat": "delusion",
   "video": "hchAxhGURCY",
   "t": 394,
-  "dur": 7.0
+  "dur": 7.37
  },
  {
   "id": "drained-your-account-vic",
@@ -410,8 +401,8 @@
   "text": "Vic, I drained your account and also drained the local pond. I I joined everything. I I had to. I had to.",
   "cat": "money",
   "video": "0uW7fX9J38Y",
-  "t": 881,
-  "dur": 6.6
+  "t": 880,
+  "dur": 8.2
  },
  {
   "id": "asked-for-a-rat",
@@ -420,7 +411,7 @@
   "cat": "rage",
   "video": "sK_0avt6bOQ",
   "t": 1397,
-  "dur": 7.0
+  "dur": 8.01
  },
  {
   "id": "prompt-godhood",
@@ -429,7 +420,7 @@
   "cat": "delusion",
   "video": "C3nuKQN_JUE",
   "t": 3385,
-  "dur": 7.0
+  "dur": 8.26
  },
  {
   "id": "dont-speak-while-i-speak",
@@ -437,8 +428,8 @@
   "text": "when I'm speaking. I am asking you to listen. Um, so when I say swarm, we're",
   "cat": "rage",
   "video": "8H6lWUq6MPY",
-  "t": 687,
-  "dur": 5.9
+  "t": 686,
+  "dur": 5.89
  },
  {
   "id": "ping-pong-master",
@@ -446,8 +437,8 @@
   "text": "my own edits if I have to. Buddy, I am the [bleep] ping pong master. I will",
   "cat": "delusion",
   "video": "xn62VNS-IsM",
-  "t": 1627,
-  "dur": 6.2
+  "t": 1629,
+  "dur": 4.1
  },
  {
   "id": "i-smoke-this-pc",
@@ -456,16 +447,16 @@
   "cat": "delusion",
   "video": "6PB11HC_pzA",
   "t": 275,
-  "dur": 7.0
+  "dur": 8.14
  },
  {
   "id": "overcooking",
   "label": "OVERCOOKED. OVERCOOKING.",
-  "text": "too much. Ch. Overcooked. Over cooking. Overcooking. Over cooking. Oh my god.",
+  "text": "Over cook. Over cooking. Over doing. Overcooking. Oh my god. Overcooking.",
   "cat": "panic",
   "video": "uaCyO5FRyyo",
-  "t": 3656,
-  "dur": 5.8
+  "t": 3657,
+  "dur": 5.35
  },
  {
   "id": "im-a-prompt-engineer",
@@ -474,7 +465,7 @@
   "cat": "delusion",
   "video": "hchAxhGURCY",
   "t": 865,
-  "dur": 6.9
+  "dur": 6.7
  },
  {
   "id": "its-a-write-off",
@@ -483,7 +474,7 @@
   "cat": "money",
   "video": "0uW7fX9J38Y",
   "t": 1239,
-  "dur": 6.2
+  "dur": 8.2
  },
  {
   "id": "sell-a-product-four-times",
@@ -492,7 +483,7 @@
   "cat": "delusion",
   "video": "70QWf607Aig",
   "t": 1656,
-  "dur": 5.2
+  "dur": 4.97
  },
  {
   "id": "severely-angry",
@@ -501,7 +492,7 @@
   "cat": "rage",
   "video": "8H6lWUq6MPY",
   "t": 192,
-  "dur": 6.1
+  "dur": 7.28
  },
  {
   "id": "734-endings",
@@ -509,8 +500,8 @@
   "text": "spoilers? Guys, guys, there's 734 endings. I'm just kidding. I just made that up.",
   "cat": "delusion",
   "video": "xn62VNS-IsM",
-  "t": 351,
-  "dur": 6.0
+  "t": 352,
+  "dur": 5.84
  },
  {
   "id": "pull-the-plug",
@@ -519,7 +510,7 @@
   "cat": "panic",
   "video": "C3nuKQN_JUE",
   "t": 18,
-  "dur": 6.8
+  "dur": 4.59
  },
  {
   "id": "start-working-no-mistakes",
@@ -527,8 +518,8 @@
   "text": "Start working and make no mistakes.",
   "cat": "misc",
   "video": "uaCyO5FRyyo",
-  "t": 2015,
-  "dur": 5.9
+  "t": 2016,
+  "dur": 6.09
  },
  {
   "id": "embezzle-my-funds",
@@ -536,8 +527,8 @@
   "text": "to embezzle my funds into [bleep] like offshore accounts. Like brother. Buddy,",
   "cat": "panic",
   "video": "hchAxhGURCY",
-  "t": 2047,
-  "dur": 5.6
+  "t": 2048,
+  "dur": 4.53
  },
  {
   "id": "its-art",
@@ -545,8 +536,8 @@
   "text": "It's beautiful. It chat. It's [bleep] It's art. It's art.",
   "cat": "delusion",
   "video": "0uW7fX9J38Y",
-  "t": 2233,
-  "dur": 7.0
+  "t": 2232,
+  "dur": 6.2
  },
  {
   "id": "not-paying-you-are",
@@ -555,7 +546,7 @@
   "cat": "money",
   "video": "xn62VNS-IsM",
   "t": 441,
-  "dur": 4.3
+  "dur": 5.09
  },
  {
   "id": "giving-up-is-for-noobs",
@@ -564,7 +555,7 @@
   "cat": "delusion",
   "video": "70QWf607Aig",
   "t": 2402,
-  "dur": 4.6
+  "dur": 3.87
  },
  {
   "id": "stop-thinking-start-doing",
@@ -573,7 +564,7 @@
   "cat": "rage",
   "video": "uaCyO5FRyyo",
   "t": 590,
-  "dur": 5.6
+  "dur": 3.0
  },
  {
   "id": "bazillion-new-ideas",
@@ -582,7 +573,7 @@
   "cat": "delusion",
   "video": "hchAxhGURCY",
   "t": 0,
-  "dur": 3.5
+  "dur": 4.11
  },
  {
   "id": "didnt-token-enough",
@@ -590,7 +581,7 @@
   "text": "is that we didn't token enough. I want to see this [bleep] go in the [bleep] hundreds of thousands per second. Bro,",
   "cat": "money",
   "video": "uaCyO5FRyyo",
-  "t": 2125,
-  "dur": 6.9
+  "t": 2124,
+  "dur": 8.09
  }
 ]
