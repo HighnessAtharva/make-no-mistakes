@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make No Mistakes · The xQc Prompting Saga</title>
+<meta name="description" content="xQc yelled at hundreds of AI agents for 11 days and the internet lost its mind. Every moment, every clip, every reaction, on one timeline.">
+<link rel="canonical" href="https://makenomistakes.atharvashah.com/">
+<meta property="og:title" content="MAKE NO MISTAKES · The xQc Prompting Saga">
+<meta property="og:description" content="11 days. Hundreds of AI agents. One generational prompter. Every clip and reaction on one timeline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makenomistakes.atharvashah.com/">
+<meta property="og:image" content="https://makenomistakes.atharvashah.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://makenomistakes.atharvashah.com/og.png">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff3b2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-room.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--ICONS-->
+<a class="skip" href="#tabs">Skip to the saga</a>
+
+<div class="tally" aria-label="Live status">
+  <div class="tally__track">
+    <span><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
+    <span><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
+    <span><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
+    <span><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
+    <span aria-hidden="true"><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
+  </div>
+</div>
+
+<header class="stage" id="top">
+  <div class="stage__main">
+    <div class="player">
+      <img class="player__bg" src="img/hero-room.webp" alt="A gamer in a red headset faces a wall of forty monitors full of code at 3am" fetchpriority="high">
+      <div class="player__cam" id="cam" aria-label="xQc on stream">
+        <img id="cam-img" alt="xQc" src="">
+        <span class="player__camname">xQc <svg class="ic ic--check"><use href="#i-check"/></svg></span>
+      </div>
+      <div class="player__live"><span class="badge-live"><i class="dot"></i> LIVE</span><span class="badge-view"><svg class="ic"><use href="#i-eye"/></svg> 81,540</span></div>
+      <h1 class="player__title"><span class="lt">MAKE NO</span><span class="lt lt--hot">MISTAKES.</span></h1>
+      <p class="player__cc" id="cc" aria-live="off"></p>
+    </div>
+    <div class="streaminfo">
+      <img class="streaminfo__avatar" id="si-avatar" alt="" src="">
+      <div class="streaminfo__text">
+        <p class="streaminfo__title">ASTRA MEGACOOKING TODAY <span>· 8 to 18 Dec 2026</span></p>
+        <p class="streaminfo__lede">xQc opened a terminal, hired a swarm of AI agents and started yelling. Engineers from OpenAI and xAI joined his calls to coach him. Chat called him a generational prompter. This is the full VOD.</p>
+        <ul class="tags" aria-label="Tools on stream">
+          <li><svg class="ic"><use href="#i-term"/></svg> Claude Code</li>
+          <li><svg class="ic"><use href="#i-term"/></svg> Codex</li>
+          <li><svg class="ic"><use href="#i-bot"/></svg> Astra 6.3</li>
+          <li><svg class="ic"><use href="#i-pad"/></svg> Roblox · UE5</li>
+          <li><svg class="ic"><use href="#i-coins"/></svg> $8,215 reported spend</li>
+        </ul>
+      </div>
+      <div class="streaminfo__cta">
+        <a class="btn btn--hot" href="#vod" data-tab-link="vod"><svg class="ic"><use href="#i-play"/></svg> Watch the saga</a>
+        <a class="btn btn--ghost" href="#shift" data-tab-link="shift"><svg class="ic"><use href="#i-pad"/></svg> Play the game</a>
+      </div>
+    </div>
+  </div>
+  <aside class="chat chat--hero" aria-label="Top reactions">
+    <div class="chat__head"><span><svg class="ic"><use href="#i-msg"/></svg> STREAM CHAT</span><span class="chat__sub"><svg class="ic"><use href="#i-users"/></svg> top reactions</span></div>
+    <ol class="chat__log" id="herochat"></ol>
+  </aside>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <div class="tabs__inner" role="tablist">
+    <a role="tab" href="#vod" data-tab="vod"><svg class="ic"><use href="#i-film"/></svg> The VOD</a>
+    <a role="tab" href="#dictionary" data-tab="dictionary"><svg class="ic"><use href="#i-book"/></svg> Dictionary</a>
+    <a role="tab" href="#shift" data-tab="shift"><svg class="ic"><use href="#i-pad"/></svg> Sweatshop</a>
+    <a role="tab" href="#forge" data-tab="forge"><svg class="ic"><use href="#i-term"/></svg> Prompt Forge</a>
+    <a role="tab" href="#council" data-tab="council"><svg class="ic"><use href="#i-users"/></svg> The Council</a>
+    <a role="tab" href="#manifesto" data-tab="manifesto"><svg class="ic"><use href="#i-flame"/></svg> Manifesto</a>
+    <a class="tabs__out" href="poteto.html"><svg class="ic"><use href="#i-gavel"/></svg> poteto on trial</a>
+  </div>
+</nav>
+
+<main id="panels">
+  <section class="panel" id="vod" data-panel="vod" aria-labelledby="vod-h">
+    <div class="banner"><img src="img/sweatshop.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Every post and clip plays right here.</p></div></div>
+    <nav class="scrub" id="scrub" aria-label="Jump to a day"></nav>
+    <div class="vod__grid wrap">
+      <div class="feed" id="feed"></div>
+      <aside class="chat chat--vod" aria-label="Chat replay">
+        <div class="chat__head"><span><i class="dot"></i> CHAT REPLAY</span><span class="chat__sub"><svg class="ic"><use href="#i-eye"/></svg> peak 81,540</span><button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="true" aria-label="Show or hide chat"><svg class="ic"><use href="#i-down"/></svg></button></div>
+        <ol class="chat__log" id="chatlog"></ol>
+        <p class="chat__note">Emote spam is simulated. Quoted posts are real and link out.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="dictionary" data-panel="dictionary" aria-labelledby="dict-h" hidden>
+    <div class="banner"><img src="img/dictionary.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="dict-h" class="h2">The Dictionary of a Generational Prompter</h2><p class="lede">poteto told him to learn more words. He learned them. Counted from 15 stream transcripts.</p></div></div>
+    <div class="wrap dict__layout">
+      <div><h3 class="h3"><svg class="ic"><use href="#i-flame"/></svg> Most Said Words</h3><ol class="board" id="board"></ol></div>
+      <div><h3 class="h3"><svg class="ic"><use href="#i-play"/></svg> Lines Chat Would Not Stop Clipping</h3><div class="quotes" id="quotes"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="shift" data-panel="shift" aria-labelledby="shift-h" hidden>
+    <div class="banner"><img src="img/fired.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="shift-h" class="h2">Run a 30 Second Sweatshop Shift</h2><p class="lede">Fire the broken agents. Keep the working ones. Get ranked.</p></div></div>
+    <div class="wrap">
+      <div class="game">
+        <div class="game__hud">
+          <span><svg class="ic"><use href="#i-clock"/></svg> TIME <b id="g-time">30</b></span>
+          <span><svg class="ic"><use href="#i-zap"/></svg> SCORE <b id="g-score">0</b></span>
+          <span><svg class="ic"><use href="#i-flame"/></svg> STREAK <b id="g-streak">0</b></span>
+        </div>
+        <div class="game__grid" id="g-grid" aria-live="polite"></div>
+        <div class="game__over" id="g-over" hidden>
+          <p class="game__rank" id="g-rank"></p>
+          <p class="game__line" id="g-line"></p>
+          <div class="row">
+            <button class="btn btn--hot" id="g-again" type="button"><svg class="ic"><use href="#i-shuffle"/></svg> Run another shift</button>
+            <a class="btn btn--ghost" id="g-share" target="_blank" rel="noopener"><svg class="ic"><use href="#i-x"/></svg> Post your rank</a>
+          </div>
+        </div>
+        <button class="btn btn--hot game__start" id="g-start" type="button"><svg class="ic"><use href="#i-play"/></svg> Start the shift</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="forge" data-panel="forge" aria-labelledby="forge-h" hidden>
+    <div class="banner"><img src="img/boardroom.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="forge-h" class="h2">Write a Prompt Like xQc</h2><p class="lede">Pick the job, the elite words and the motivation. Ship it. No mistakes.</p></div></div>
+    <div class="wrap forge__layout">
+      <div class="forge__picks" id="forge-picks"></div>
+      <div class="forge__out">
+        <div class="term"><div class="term__bar"><i></i><i></i><i></i><span>agent-001 · codex</span></div><pre id="forge-out" aria-live="polite"></pre></div>
+        <div class="row">
+          <button class="btn btn--hot" id="forge-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg> Copy the prompt</button>
+          <button class="btn btn--ghost" id="forge-roll" type="button"><svg class="ic"><use href="#i-shuffle"/></svg> Roll a random one</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="council" data-panel="council" aria-labelledby="council-h" hidden>
+    <div class="banner"><img src="img/orchestra.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="council-h" class="h2">What the Internet Said</h2><p class="lede">Writers, devs and outlets split into two camps.</p></div></div>
+    <div class="wrap">
+      <div class="council__split">
+        <div class="camp camp--hype"><h3 class="h3"><svg class="ic"><use href="#i-flame"/></svg> Believers</h3><ul id="camp-hype"></ul></div>
+        <div class="camp camp--skeptic"><h3 class="h3"><svg class="ic"><use href="#i-skull"/></svg> Doubters</h3><ul id="camp-skeptic"></ul></div>
+      </div>
+      <h3 class="h3 h3--gap"><svg class="ic"><use href="#i-yt"/></svg> The Most Watched Clips</h3>
+      <div class="reel" id="reel"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="manifesto" data-panel="manifesto" aria-labelledby="man-h" hidden>
+    <div class="banner"><img src="img/swarm.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="man-h" class="h2">What This Saga Tells Us</h2><p class="lede">Five takeaways, then the creed.</p></div></div>
+    <div class="wrap">
+      <ol class="means" id="means-list"></ol>
+      <h3 class="h2 h2--sub">The Sweatshop Manifesto</h3>
+      <div class="manifesto" id="manifesto-body"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <a class="foot__big" href="poteto.html"><svg class="ic"><use href="#i-gavel"/></svg> Read the case against poteto <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <p>A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.</p>
+    <p class="foot__links"><a href="https://github.com/HighnessAtharva/make-no-mistakes"><svg class="ic"><use href="#i-github"/></svg> Source</a><a href="https://atharvashah.com"><svg class="ic"><use href="#i-link"/></svg> Built by Atharva Shah</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
