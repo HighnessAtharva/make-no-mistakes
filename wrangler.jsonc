@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static site. The build writes dist/, wrangler uploads it.
+  "name": "make-no-mistakes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash"
+  }
+}
