@@ -79,7 +79,11 @@
     $$("[data-tab]").forEach((a) => a.setAttribute("aria-selected", a.dataset.tab === name));
     $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== name));
     if (name !== "vod") vodChat?.classList.remove("is-on");
-    if (scroll === true) $("#tabs").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    if (scroll === true) {
+      const panel = $(`[data-panel="${name}"]`);
+      const y = panel.getBoundingClientRect().top + scrollY - $("#tabs").offsetHeight;
+      scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+    }
     document.dispatchEvent(new CustomEvent("mnm:tab", { detail: name }));
   }
   document.addEventListener("click", (ev) => {
@@ -104,6 +108,7 @@
   timeline.forEach((e) => add(dayKey(e.date), "events", e));
   tweets.forEach((t) => add(dayKey(t.date), "drops", { kind: "tweet", ...t }));
   videos.forEach((v) => add(dayKey(v.date), "drops", { kind: "video", ...v }));
+  (S.instagram || []).forEach((g) => add(dayKey(g.date), "drops", { kind: "instagram", ...g }));
   const days = [...byDay.keys()].filter((k) => k >= "2026-12-01").sort();
   const feed = $("#feed"), scrub = $("#scrub");
   const heatOf = (k) => { const d = byDay.get(k); return d.events.reduce((s, e) => s + (e.heat || 2), 0) + d.drops.length * 0.8; };
@@ -159,14 +164,20 @@
   function videoCard(v) {
     const start = Number(v.t) || 0;
     return `<article class="yt drop">
-      <div class="yt__frame lazyyt" data-yt="${esc(v.id)}" data-t="${start}" data-title="${esc(v.title)}">
+      <div class="yt__frame">
         <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="">
         <span class="yt__badge">${ic("yt")} ${v.duration_s ? Math.round(v.duration_s / 60) + " min" : "clip"}</span>
+        <button class="yt__play" type="button" data-yt="${esc(v.id)}" data-t="${start}" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)}"><span class="tw__playbtn">${ic("play")}</span></button>
+        <span class="yt__sound">${ic("vol")} sound on</span>
       </div>
       <div class="yt__info"><p class="yt__title">${esc(v.title)}</p>
         <div class="yt__meta"><span>${ic("tv")} ${esc(v.channel)}</span>${v.views ? `<span>${ic("eye")} ${fmtNum(v.views)}</span>` : ""}<a class="src yt__open" href="https://www.youtube.com/watch?v=${esc(v.id)}&t=${start}s" target="_blank" rel="noopener" aria-label="Open on YouTube">${ic("ext")}</a></div>
       </div>
     </article>`;
+  }
+  function igCard(g) {
+    const code = (g.url.match(/instagram\.com\/(?:p|reel|reels)\/([\w-]+)/) || [])[1];
+    return code ? `<article class="ig drop"><iframe src="https://www.instagram.com/p/${esc(code)}/embed/captioned/" loading="lazy" title="Instagram post by ${esc(g.author || "")}" allowtransparency="true"></iframe></article>` : "";
   }
   const NUM_ICON = (k) => /view|viewer|watch/i.test(k) ? "eye" : /agent|sub|swarm/i.test(k) ? "bot" : /cost|spend|usd|\$|price|bill|token/i.test(k) ? "coins" : /like/i.test(k) ? "heart" : /hour|min|time/i.test(k) ? "clock" : /fired|demot/i.test(k) ? "zap" : "flame";
   const srcIcon = (u) => (/youtu/.test(u) ? "yt" : /x\.com|twitter/.test(u) ? "x" : /reddit|github/.test(u) ? "link" : "news");
@@ -189,13 +200,13 @@
     else feed.innerHTML = days.map((k, i) => {
       const d = byDay.get(k);
       const drops = d.drops.sort((a, b) => (b.likes || b.views || 0) - (a.likes || a.views || 0));
-      const card = (x) => (x.kind === "tweet" ? tweetCard(x) : videoCard(x));
+      const card = (x) => (x.kind === "tweet" ? tweetCard(x) : x.kind === "instagram" ? igCard(x) : videoCard(x));
       const rest = [...drops]; let html = "";
       const per = Math.max(1, Math.ceil(rest.length / Math.max(1, d.events.length)));
       d.events.forEach((e) => { html += eventCard(e); const chunk = rest.splice(0, per); if (chunk.length) html += `<div class="drops">${chunk.map(card).join("")}</div>`; });
       if (rest.length) html += `<div class="drops">${rest.map(card).join("")}</div>`;
       return `<section class="day" id="d-${k}" data-day="${k}" aria-label="${prettyDay(k)}">
-        <div class="day__head"><h3 class="day__date">${prettyDay(k)}</h3><span class="day__num">${ic("cal")} DAY ${i + 1}</span></div>${html}</section>`;
+        <div class="day__head"><h3 class="day__date">${prettyDay(k)}</h3><span class="day__num">${ic("cal")} DAY ${i + 1} OF ${days.length}</span></div>${html}</section>`;
     }).join("");
     scrub.innerHTML = days.map((k, i) => `<button class="scrub__day" type="button" data-go="${k}" style="--h:${(heatOf(k) / maxHeat).toFixed(2)}" aria-label="Jump to day ${i + 1}, ${prettyDay(k)}"><span class="scrub__bar"></span><span>D${i + 1}<br>${prettyDay(k).toUpperCase()}</span></button>`).join("");
     $$("[data-day-count]").forEach((e) => (e.textContent = days.length));
@@ -220,16 +231,15 @@
     if (el) card.hidden = true;
     else { box.hidden = true; card.classList.remove("is-loading"); window.open(card.querySelector(".tw__x").href, "_blank", "noopener"); }
   });
-  const ytIO = new IntersectionObserver((ents, o) => ents.forEach((en) => {
-    if (!en.isIntersecting) return;
-    const box = en.target; o.unobserve(box);
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-yt]"); if (!btn) return;
+    const box = btn.closest(".yt__frame");
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?start=${Number(box.dataset.t) || 0}&rel=0`;
-    f.title = box.dataset.title || "Video";
-    f.allow = "encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-    box.append(f);
-  }), { rootMargin: "300px 0px" });
-  $$(".lazyyt").forEach((b) => ytIO.observe(b));
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&start=${Number(btn.dataset.t) || 0}&rel=0`;
+    f.title = btn.dataset.title || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    box.replaceChildren(f);
+  });
 
   /* ---------- chat replay follows the day you are reading ---------- */
   const chatlog = $("#chatlog");
@@ -316,7 +326,7 @@
     .map((c) => `<li><span class="who"><a href="${esc(c.url)}" target="_blank" rel="noopener">${ic(srcIcon(c.url || ""))} ${esc(c.name)}</a>${c.outlet ? `<span class="out">${esc(c.outlet)}</span>` : ""}</span><p>${esc(c.take)}</p></li>`).join("");
   if ($("#camp-hype")) { $("#camp-hype").innerHTML = camp("hype"); $("#camp-skeptic").innerHTML = camp("skeptic"); }
   const reel = $("#reel");
-  if (reel) { reel.innerHTML = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 12).map(videoCard).join(""); $$(".lazyyt", reel).forEach((b) => ytIO.observe(b)); }
+  if (reel) { reel.innerHTML = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 12).map(videoCard).join(""); }
 
   /* ---------- means + manifesto ---------- */
   const ml = $("#means-list");
@@ -326,6 +336,13 @@
     mb.innerHTML = (S.editorial?.manifesto || []).map((l) => `<p>${esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("");
     const lit = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && e.target.classList.add("is-lit")), { rootMargin: "0px 0px -30% 0px" });
     $$("p", mb).forEach((p) => (reduced ? p.classList.add("is-lit") : lit.observe(p)));
+  }
+
+  const totop = $("#totop");
+  if (totop) {
+    const stage = $(".stage");
+    addEventListener("scroll", () => { totop.hidden = scrollY < stage.offsetHeight + 600; }, { passive: true });
+    totop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
   }
 
   fromHash();

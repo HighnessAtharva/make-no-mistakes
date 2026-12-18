@@ -47,6 +47,10 @@ if (existsSync(cachePath)) {
   if (hit < saga.tweets.length) problems.push(`${saga.tweets.length - hit} posts have no cache, run node scripts/cache_tweets.mjs`);
 }
 
+// optional Instagram posts: [{ "url": "https://www.instagram.com/reel/CODE/", "date": "2026-12-10", "author": "handle" }]
+const igPath = join(root, "data", "instagram.json");
+saga.instagram = existsSync(igPath) ? JSON.parse(readFileSync(igPath, "utf8")) : [];
+
 saga.builtAt = new Date().toISOString();
 writeFileSync(join(root, "site", "js", "data.js"), `window.SAGA = ${JSON.stringify(saga)};\n`);
 console.log(`data.js: ${saga.timeline.length} events, ${saga.tweets.length} posts, ${saga.videos.length} videos, ${saga.quotes.length} quotes, ${saga.creators.length + saga.takes.length} takes`);

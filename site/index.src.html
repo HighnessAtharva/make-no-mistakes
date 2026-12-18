@@ -25,20 +25,6 @@
 <!--ICONS-->
 <a class="skip" href="#tabs">Skip to the saga</a>
 
-<div class="tally" aria-label="Live status">
-  <div class="tally__track">
-    <span><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
-    <span><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
-    <span><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
-    <span><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
-    <span><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
-    <span aria-hidden="true"><i class="dot"></i> LIVE · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
-    <span aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
-    <span aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
-    <span aria-hidden="true"><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
-    <span aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
-  </div>
-</div>
 
 <header class="stage" id="top">
   <div class="stage__main">
@@ -48,7 +34,7 @@
         <img id="cam-img" alt="xQc" src="">
         <span class="player__camname">xQc <svg class="ic ic--check"><use href="#i-check"/></svg></span>
       </div>
-      <div class="player__live"><span class="badge-live"><i class="dot"></i> LIVE</span><span class="badge-view"><svg class="ic"><use href="#i-eye"/></svg> 81,540</span></div>
+      <div class="player__live"><span class="badge-live"><i class="dot"></i> REPLAY</span><span class="badge-view"><svg class="ic"><use href="#i-eye"/></svg> 81,540</span></div>
       <h1 class="player__title"><span class="lt">MAKE NO</span><span class="lt lt--hot">MISTAKES.</span></h1>
       <p class="player__cc" id="cc" aria-live="off"></p>
     </div>
@@ -64,6 +50,7 @@
           <li><svg class="ic"><use href="#i-pad"/></svg> Roblox · UE5</li>
           <li><svg class="ic"><use href="#i-coins"/></svg> $8,215 reported spend</li>
         </ul>
+        <p class="credit"><svg class="ic"><use href="#i-link"/></svg> A fan archive made by <a href="https://atharvashah.com" target="_blank" rel="noopener">Atharva Shah</a></p>
       </div>
       <div class="streaminfo__cta">
         <a class="btn btn--hot" href="#vod" data-tab-link="vod"><svg class="ic"><use href="#i-play"/></svg> Watch the saga</a>
@@ -72,10 +59,22 @@
     </div>
   </div>
   <aside class="chat chat--hero" aria-label="Top reactions">
-    <div class="chat__head"><span><svg class="ic"><use href="#i-msg"/></svg> STREAM CHAT</span><span class="chat__sub"><svg class="ic"><use href="#i-users"/></svg> top reactions</span></div>
+    <div class="chat__head"><span><svg class="ic"><use href="#i-msg"/></svg> CHAT REPLAY</span><span class="chat__sub"><svg class="ic"><use href="#i-users"/></svg> real posts + fan chat</span></div>
     <ol class="chat__log" id="herochat"></ol>
   </aside>
 </header>
+
+<section class="guide wrap" aria-labelledby="guide-h">
+  <h2 id="guide-h" class="guide__h">Six Ways Into the Saga</h2>
+  <div class="guide__grid">
+    <a class="tile" href="#vod" data-tab-link="vod"><span class="tile__ic"><svg class="ic"><use href="#i-film"/></svg></span><span class="tile__name">The VOD</span><span class="tile__line">11 days in order. 46 moments, 52 posts and 40 clips.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#dictionary" data-tab-link="dictionary"><span class="tile__ic"><svg class="ic"><use href="#i-book"/></svg></span><span class="tile__name">Dictionary</span><span class="tile__line">The words he said most, and the lines chat clipped.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#shift" data-tab-link="shift"><span class="tile__ic"><svg class="ic"><use href="#i-pad"/></svg></span><span class="tile__name">Sweatshop</span><span class="tile__line">A 30 second game. Fire the broken agents.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#forge" data-tab-link="forge"><span class="tile__ic"><svg class="ic"><use href="#i-term"/></svg></span><span class="tile__name">Prompt Forge</span><span class="tile__line">Build your own xQc prompt and copy it.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#council" data-tab-link="council"><span class="tile__ic"><svg class="ic"><use href="#i-users"/></svg></span><span class="tile__name">The Council</span><span class="tile__line">What writers and devs said, for and against.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="tile" href="#manifesto" data-tab-link="manifesto"><span class="tile__ic"><svg class="ic"><use href="#i-flame"/></svg></span><span class="tile__name">Manifesto</span><span class="tile__line">Five takeaways, then the creed.</span><span class="tile__go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
   <div class="tabs__inner" role="tablist">
@@ -91,8 +90,8 @@
 
 <main id="panels">
   <section class="panel" id="vod" data-panel="vod" aria-labelledby="vod-h">
-    <div class="banner"><img src="img/sweatshop.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Every post and clip plays right here.</p></div></div>
-    <nav class="scrub" id="scrub" aria-label="Jump to a day"></nav>
+    <div class="banner"><img src="img/sweatshop.webp" alt="" loading="lazy"><div class="banner__copy wrap"><h2 id="vod-h" class="h2">The VOD, Day by Day</h2><p class="lede">Every event has receipts. Press play on any clip to watch it here, with sound.</p></div></div>
+    <nav class="scrub" aria-label="Jump to a day"><span class="scrub__hint"><svg class="ic"><use href="#i-cal"/></svg> Pick a day</span><div class="scrub__days" id="scrub"></div></nav>
     <div class="vod__grid wrap">
       <div class="feed" id="feed"></div>
       <aside class="chat chat--vod" aria-label="Chat replay">
@@ -101,6 +100,7 @@
         <p class="chat__note">Emote spam is simulated. Quoted posts are real and link out.</p>
       </aside>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="#dictionary" data-tab-link="dictionary"><span>Next up</span><b>Dictionary</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <section class="panel" id="dictionary" data-panel="dictionary" aria-labelledby="dict-h" hidden>
@@ -109,6 +109,7 @@
       <div><h3 class="h3"><svg class="ic"><use href="#i-flame"/></svg> Most Said Words</h3><ol class="board" id="board"></ol></div>
       <div><h3 class="h3"><svg class="ic"><use href="#i-play"/></svg> Lines Chat Would Not Stop Clipping</h3><div class="quotes" id="quotes"></div></div>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="#shift" data-tab-link="shift"><span>Next up</span><b>Sweatshop</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <section class="panel" id="shift" data-panel="shift" aria-labelledby="shift-h" hidden>
@@ -132,6 +133,7 @@
         <button class="btn btn--hot game__start" id="g-start" type="button"><svg class="ic"><use href="#i-play"/></svg> Start the shift</button>
       </div>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="#forge" data-tab-link="forge"><span>Next up</span><b>Prompt Forge</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <section class="panel" id="forge" data-panel="forge" aria-labelledby="forge-h" hidden>
@@ -146,6 +148,7 @@
         </div>
       </div>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="#council" data-tab-link="council"><span>Next up</span><b>The Council</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <section class="panel" id="council" data-panel="council" aria-labelledby="council-h" hidden>
@@ -158,6 +161,7 @@
       <h3 class="h3 h3--gap"><svg class="ic"><use href="#i-yt"/></svg> The Most Watched Clips</h3>
       <div class="reel" id="reel"></div>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="#manifesto" data-tab-link="manifesto"><span>Next up</span><b>Manifesto</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <section class="panel" id="manifesto" data-panel="manifesto" aria-labelledby="man-h" hidden>
@@ -167,16 +171,34 @@
       <h3 class="h2 h2--sub">The Sweatshop Manifesto</h3>
       <div class="manifesto" id="manifesto-body"></div>
     </div>
+      <div class="wrap nextup"><a class="nextup__link" href="poteto.html"><span>Last stop</span><b>poteto on trial</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </section>
 </main>
 
+<div class="tally" aria-label="Saga stats">
+  <div class="tally__track">
+    <span><i class="dot"></i> REPLAY · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
+    <span><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
+    <span><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
+    <span><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
+    <span aria-hidden="true"><i class="dot"></i> REPLAY · DAY <b data-day-count>11</b> OF THE SWEATSHOP</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg> UP TO <b>128</b> SUBAGENTS</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg> PEAK <b>81,540</b> VIEWERS</span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-skull"/></svg> MISTAKES PERMITTED <b>0</b></span>
+    <span aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg> AGENTS YOU FIRED <b data-fired>0</b></span>
+  </div>
+</div>
 <footer class="foot">
   <div class="wrap foot__inner">
     <a class="foot__big" href="poteto.html"><svg class="ic"><use href="#i-gavel"/></svg> Read the case against poteto <svg class="ic"><use href="#i-arrow"/></svg></a>
     <p>A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.</p>
-    <p class="foot__links"><a href="https://github.com/HighnessAtharva/make-no-mistakes"><svg class="ic"><use href="#i-github"/></svg> Source</a><a href="https://atharvashah.com"><svg class="ic"><use href="#i-link"/></svg> Built by Atharva Shah</a></p>
+    <p class="foot__made">Made by <a href="https://atharvashah.com" target="_blank" rel="noopener">Atharva Shah</a></p>
+    <p class="foot__links"><a href="https://atharvashah.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> atharvashah.com</a><a href="https://github.com/HighnessAtharva/make-no-mistakes" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Source code</a></p>
   </div>
 </footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to the top" hidden><svg class="ic"><use href="#i-down"/></svg></button>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
