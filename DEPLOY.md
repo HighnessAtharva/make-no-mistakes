@@ -32,3 +32,16 @@ curl -sI https://makenomistakes.atharvashah.com | head -3
 ```
 
 A `200` line means it is live.
+
+## Turn On Analytics
+
+Both tools load from `site/js/analytics.js`. Each one stays off until its ID is filled in, and neither loads on localhost.
+
+1. Google Analytics 4: create a GA4 property and a Web data stream for `https://makenomistakes.atharvashah.com`. Copy the Measurement ID (`G-XXXXXXXXXX`) into `GA_ID`.
+2. PostHog: create a project and copy the Project API key (`phc_...`) into `POSTHOG_KEY`. Set `POSTHOG_HOST` to the EU host if the project lives in the EU region.
+3. Run `node scripts/build.mjs`, commit and push. Deploy takes about 1 minute.
+4. Open the live site, click a tab and play a clip. GA4 Realtime and the PostHog Activity view show the visit within a minute.
+
+Custom events sent to both tools: `tab_open`, `clip_play`, `jump_to_day`, `pick_day`, `share`, `copy_link`, `copy_prompt`, `game_start`, `bot_open`, `bot_message`, `outbound_click`, `konami`.
+
+PostHog runs with in-memory persistence, so it sets no cookie. GA4 sets cookies, so add a consent banner before you promote the site to EU readers.

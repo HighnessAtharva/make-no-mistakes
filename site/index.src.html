@@ -35,6 +35,7 @@
 </head>
 <body>
 <!--ICONS-->
+<div class="tv" aria-hidden="true"><div class="tv__wall" id="tv-wall"></div><div class="tv__grain"></div><div class="tv__lines"></div><div class="tv__band"></div></div>
 <a class="skip" href="#tabs">Skip to the saga</a>
 
 
@@ -113,9 +114,12 @@
     <div class="vod__grid wrap">
       <div class="feed" id="feed"></div>
       <aside class="chat chat--vod" aria-label="Chat replay">
-        <div class="chat__head"><span><i class="dot"></i> CHAT REPLAY</span><span class="chat__sub"><svg class="ic"><use href="#i-eye"/></svg> peak 81,540</span><button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="true" aria-label="Show or hide chat"><svg class="ic"><use href="#i-down"/></svg></button></div>
+        <div class="chat__head"><span><i class="dot"></i> CHAT REPLAY</span><span class="chat__sub" id="chat-day"><svg class="ic"><use href="#i-eye"/></svg> peak 81,540</span><button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="true" aria-label="Show or hide chat"><svg class="ic"><use href="#i-down"/></svg></button></div>
         <ol class="chat__log" id="chatlog"></ol>
-        <p class="chat__note">Emote spam is simulated. Quoted posts are real and link out.</p>
+        <div class="chat__bar">
+          <span class="chat__input"><svg class="ic"><use href="#i-msg"/></svg> Chat is in replay mode</span>
+          <a class="btn btn--hot chat__send" href="#forge" data-tab-link="forge"><svg class="ic"><use href="#i-term"/></svg> Prompt</a>
+        </div>
       </aside>
     </div>
       <div class="wrap nextup"><a class="nextup__link" href="#dictionary" data-tab-link="dictionary"><span>Next up</span><b>Dictionary</b><svg class="ic"><use href="#i-arrow"/></svg></a></div>
@@ -262,6 +266,7 @@
 
 <button class="totop" id="totop" type="button" aria-label="Back to the top" hidden><svg class="ic"><use href="#i-down"/></svg></button>
 
+<script src="js/analytics.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/game.js"></script>

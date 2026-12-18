@@ -275,21 +275,21 @@
   function dayQueue(k) {
     const d = byDay.get(k); if (!d) return [];
     const out = [];
-    d.drops.filter((x) => x.kind === "tweet").forEach((t) => out.push(noiseLine(), noiseLine(), postLine(t)));
-    return out.length ? out : [noiseLine(), noiseLine()];
+    d.drops.filter((x) => x.kind === "tweet").forEach((t) => out.push(noiseLine(), postLine(t)));
+    return out.length ? out : [noiseLine(), postLine(rand(tweets)), noiseLine()];
   }
   if (chatlog && days.length) {
     const io = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;
       const k = en.target.dataset.day; if (k === activeDay) return;
       activeDay = k; queue = dayQueue(k);
-      pushTo(chatlog, `<span class="sep">${esc(prettyDay(k).toUpperCase())}</span>`, 40);
+      const cd = $("#chat-day"); if (cd) cd.innerHTML = `${ic("cal")} Day ${days.indexOf(k) + 1} · ${esc(prettyDay(k))}`;
       $$(".scrub__day").forEach((b) => b.classList.toggle("is-active", b.dataset.go === k));
       $(`.scrub__day[data-go="${k}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }), { rootMargin: "-45% 0px -50% 0px" });
     $$(".day").forEach((d) => io.observe(d));
     for (let i = 0; i < 8; i++) pushTo(chatlog, noiseLine(), 40);
-    setInterval(() => { if (!$("#vod").hidden) pushTo(chatlog, queue.length ? queue.shift() : noiseLine(), 40); }, reduced ? 2400 : 900);
+    let vt = 0; setInterval(() => { if ($("#vod").hidden) return; vt++; pushTo(chatlog, queue.length ? queue.shift() : vt % 3 === 0 ? postLine(rand(tweets)) : noiseLine(), 40); }, reduced ? 2400 : 1100);
     const tog = $("#chat-toggle");
     if (matchMedia("(max-width: 980px)").matches) vodChat.classList.add("is-min");
     tog?.addEventListener("click", () => { vodChat.classList.toggle("is-min"); tog.setAttribute("aria-expanded", !vodChat.classList.contains("is-min")); });
@@ -453,6 +453,26 @@
       document.body.classList.toggle("vodchat-min", vodChat.classList.contains("is-min"));
     }).observe(vodChat, { attributes: true, attributeFilter: ["class"] });
   }
+
+  /* ---------- broadcast layer ---------- */
+  const wall = $("#tv-wall");
+  if (wall) {
+    const words = ["MAKE NO MISTAKES", "SWARM IT", "LEARN MORE WORDS", "YOU'RE FIRED", "GENERATIONAL PROMPTER", "AGENT 12 IS COOKED"];
+    wall.innerHTML = Array.from({ length: 22 }, (_, r) => `<p>${Array.from({ length: 6 }, (_, c) => words[(r + c) % words.length]).join(" · ")}</p>`).join("");
+  }
+  const homeTitle = document.title;
+  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "COME BACK. MAKE NO MISTAKES." : homeTitle; });
+  const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let kp = 0;
+  document.addEventListener("keydown", (ev) => {
+    kp = ev.key === KONAMI[kp] ? kp + 1 : ev.key === KONAMI[0] ? 1 : 0;
+    if (kp < KONAMI.length) return;
+    kp = 0; document.body.classList.add("is-swarm"); toast("SWARM MODE. 128 agents deployed.");
+    window.mnmTrack?.("konami");
+    setTimeout(() => document.body.classList.remove("is-swarm"), 2600);
+  });
+  console.log("%cMAKE NO MISTAKES.", "font:900 28px sans-serif;color:#ff3b2f;background:#000;padding:6px 10px");
+  console.log("You opened the console. agent-128 respects that. Source: https://github.com/HighnessAtharva/make-no-mistakes");
 
   fromHash();
 
