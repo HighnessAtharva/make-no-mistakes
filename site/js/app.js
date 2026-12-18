@@ -296,6 +296,15 @@
     new IntersectionObserver((en) => vodChat.classList.toggle("is-on", en[0].isIntersecting && !$("#vod").hidden), { rootMargin: "0px 0px -30% 0px" }).observe($("#feed"));
   }
 
+  /* ---------- nav grows once it sticks ---------- */
+  const tabsEl = $("#tabs");
+  if (tabsEl) {
+    let tick = 0;
+    const check = () => { tick = 0; const top = parseFloat(getComputedStyle(tabsEl).top) || 0; tabsEl.classList.toggle("is-stuck", scrollY > 40 && tabsEl.getBoundingClientRect().top <= top + 1); };
+    addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+    check();
+  }
+
   /* ---------- soundboard ---------- */
   const sbGrid = $("#sb-grid");
   const SOUNDS = S.sounds || [];
