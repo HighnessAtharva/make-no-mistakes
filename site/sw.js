@@ -1,10 +1,10 @@
 /* Make No Mistakes service worker.
    Pages and data: network first, so a new deploy shows at once, with the cache as the offline fallback.
    Images, fonts, avatars and clips: cache first, so a second visit loads them from disk. */
-const VERSION = "mnm-v6";
+const VERSION = "mnm-v7";
 const STATIC = `${VERSION}-static`;
 const MEDIA = `${VERSION}-media`;
-const SHELL = ["./", "index.html", "poteto.html", "css/style.css", "css/poteto.css", "js/app.js", "js/game.js", "js/poteto.js", "js/data.js", "img/hero.webp"];
+const SHELL = ["./", "index.html", "poteto.html", "css/style.css", "css/poteto.css", "js/app.js", "js/game.js", "js/poteto.js", "js/strip.js", "css/strip.css", "js/data.js", "img/hero.webp"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(STATIC).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
