@@ -1,6 +1,5 @@
 /* The sticky xQc strip: seven short cartoon scenes that loop at the bottom of every page. */
 (() => {
-  if (sessionStorage.getItem("mnm-strip") === "off") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const bot = '<svg class="ic"><use href="#i-bot"/></svg>';
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -64,7 +63,6 @@
   el.querySelector(".strip__inner").addEventListener("click", (ev) => {
     if (ev.target.closest(".strip__x")) {
       el.remove(); document.documentElement.classList.remove("has-strip");
-      sessionStorage.setItem("mnm-strip", "off");
       window.mnmTrack?.("strip_hide");
       return;
     }
