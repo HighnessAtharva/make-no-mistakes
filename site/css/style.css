@@ -676,3 +676,12 @@ h1 { animation: none; }
 .sb__note { margin-top: 18px; color: var(--ink-3); font-size: .82rem; }
 @media (max-width: 600px) { .sb__grid { grid-template-columns: 1fr 1fr; } .pad__hit { min-height: 92px; } .pad__label { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .pad.is-on .pad__hit { animation: none; } }
+
+/* ---------- guide: all seven tiles in one row on wide screens ---------- */
+@media (min-width: 1100px) {
+  .guide__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .tile { padding: 14px 12px 16px; }
+  .tile__name { font-size: clamp(1rem, 1.25vw, 1.3rem); text-wrap: balance; }
+  .tile__line { font-size: .82rem; }
+  .tile__go { right: 10px; top: 14px; }
+}
