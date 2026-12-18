@@ -2,7 +2,7 @@
    Paste your two IDs below. Leave one empty to turn that tool off.
    Nothing loads on localhost, so testing never pollutes the numbers. */
 (() => {
-  const GA_ID = "";            // Google Analytics 4 Measurement ID, looks like G-XXXXXXXXXX
+  const GA_ID = "GTM-TC3SMHSL"; // Google tag: a GA4 ID (G-...) or a Tag Manager container (GTM-...)
   const POSTHOG_KEY = "";      // PostHog project API key, starts with phc_
   const POSTHOG_HOST = "https://us.i.posthog.com"; // use https://eu.i.posthog.com for an EU project
 
@@ -11,18 +11,20 @@
   window.mnmTrack = (name, props = {}) => {
     if (local) return;
     if (window.gtag) window.gtag("event", name, props);
+    if (GA_ID.startsWith("GTM-") && window.dataLayer) window.dataLayer.push({ event: name, ...props });
     if (window.posthog?.capture) window.posthog.capture(name, props); else queue.push([name, props]);
   };
   if (local) return;
 
   if (GA_ID) {
     const s = document.createElement("script");
-    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    const gtm = GA_ID.startsWith("GTM-");
+    s.async = true; s.src = gtm ? `https://www.googletagmanager.com/gtm.js?id=${GA_ID}` : `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.append(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", GA_ID);
+    if (!gtm) window.gtag("config", GA_ID);
   }
 
   if (POSTHOG_KEY) {
