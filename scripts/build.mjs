@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, existsSync, rmSync, cpSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeDiscovery } from "./agent-discovery.mjs";
 import { writeAgentFiles } from "./agent-files.mjs";
 import { datePages } from "./sitemap-dates.mjs";
 
@@ -146,6 +147,7 @@ const shares = [
 for (const g of shares) writeFileSync(join(dist, `${g.name}.html`), share.replace(/\{\{(\w+)\}\}/g, (_, k) => escH(k === "site" ? SITE : g[k])));
 
 writeAgentFiles(dist, saga, SITE);
+writeDiscovery(dist); // the skill, the API catalog and the AI catalog under /.well-known/
 
 // true dates: a page's date moves only when its words move. The Markdown copy holds every word, and the HTML shell does not.
 const store = join(root, "page-dates.json"), copy = { "/": "index", "/poteto": "poteto" };
