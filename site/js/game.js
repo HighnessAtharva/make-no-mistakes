@@ -1,4 +1,6 @@
 /* Sweatshop Shift · 30 second whack-a-bad-agent */
+import { wirePass } from "./pass.js";
+
 (() => {
   const $ = (s) => document.querySelector(s);
   const grid = $("#g-grid"); if (!grid) return;
@@ -41,7 +43,7 @@
 
   function start() {
     build(); t = 30; score = 0; streak = 0; running = true; hud();
-    $("#g-start").hidden = true; $("#g-over").hidden = true;
+    $("#g-start").hidden = true; $("#g-over").hidden = true; $("#g-dare").hidden = true;
     const tick = () => {
       if (!running) return;
       const free = cells.filter((c) => !c.dataset.bad);
@@ -58,11 +60,17 @@
     RANKS.forEach((x) => { if (score >= x[0]) r = x; });
     $("#g-rank").textContent = r[1];
     $("#g-line").textContent = `${score} points. ${r[2]}`;
-    const text = `I scored ${score} in the 30 second sweatshop shift and got ranked "${r[1]}". Make no mistakes.`;
-    $("#g-share").href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(location.href.split("#")[0] + "#shift")}`;
-    $("#g-over").hidden = false;
+    const text = `I scored ${score} in the 30 second sweatshop shift and got ranked "${r[1]}". Your turn. Make no mistakes.`;
+    wirePass($("#g-over"), { text, path: `shift#${score}`, where: "game" });
+    $("#g-over").hidden = false; $("#g-news").hidden = false;
   }
   $("#g-start").addEventListener("click", start);
   $("#g-again").addEventListener("click", start);
   build();
+  /* a shared link ends in the score to beat: /shift#3500 */
+  document.addEventListener("mnm:open", (ev) => {
+    const { name, arg } = ev.detail, target = Number(arg);
+    if (name !== "shift" || !arg || !Number.isInteger(target) || Math.abs(target) > 99999 || running) return;
+    $("#g-dare").textContent = `The score to beat is ${target}.`; $("#g-dare").hidden = false;
+  });
 })();

@@ -45,8 +45,8 @@
     if (el.dataset.goday) return t("jump_to_day", { day: el.dataset.goday });
     if (el.dataset.go) return t("pick_day", { day: el.dataset.go });
     const id = el.id;
-    if (id === "share-x" || id === "g-share") return t("share", { where: id });
-    if (id === "share-copy") return t("copy_link");
+    if (el.dataset.passX !== undefined) return t("share", { where: id || el.closest("[id]")?.id });
+    if (el.dataset.newsOpen !== undefined) return t("newsletter_open", { where: el.closest("[id]")?.id || "footer" });
     if (id === "forge-copy") return t("copy_prompt");
     if (id === "g-start" || id === "g-again") return t("game_start");
     if (id === "bot-launch") return t("bot_open");

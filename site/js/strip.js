@@ -29,15 +29,13 @@
       <img class="strip__xqc" alt="" width="120" height="120">
       <p class="strip__shout" aria-live="off"></p>
       <div class="strip__stage" aria-hidden="true"></div>
-      <span class="strip__n"></span>
       <button class="strip__x" type="button" aria-label="Hide the strip">&times;</button>
     </div>`;
   document.body.append(el);
   document.documentElement.classList.add("has-strip");
 
   const img = el.querySelector(".strip__xqc"), shout = el.querySelector(".strip__shout"),
-    stage = el.querySelector(".strip__stage"), num = el.querySelector(".strip__n");
-  SCENES.forEach((s) => { const p = new Image(); p.src = `img/strip/${s.key}.webp`; });
+    stage = el.querySelector(".strip__stage");
 
   let i = Math.floor(Math.random() * SCENES.length), timer = 0, paused = false;
   const show = () => {
@@ -45,9 +43,9 @@
     el.dataset.scene = s.key;
     el.style.setProperty("--sc", s.c);
     img.src = `img/strip/${s.key}.webp`;
+    setTimeout(() => { new Image().src = `img/strip/${SCENES[(i + 1) % SCENES.length].key}.webp`; }, 4000); // the next face only
     shout.textContent = s.shout;
     stage.innerHTML = s.stage();
-    num.textContent = `${i + 1}/${SCENES.length}`;
     el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in");
     const bill = stage.querySelector("[data-count]");
     if (bill) {

@@ -1,4 +1,9 @@
-/* Make No Mistakes · main page logic. Data arrives as window.SAGA from js/data.js (built from /data by scripts/build.mjs). */
+/* Make No Mistakes · main page logic. scripts/build.mjs writes two data files from /data.
+   js/data.js (window.SAGA) holds what the first screen needs. js/vod.json holds the timeline, posts and clips, and loads when a visitor gets near them. */
+import { wirePass, toast } from "./pass.js";
+import { copyLink } from "./share.js";
+import "./game.js";
+
 (() => {
   const S = window.SAGA || {};
   const $ = (s, el = document) => el.querySelector(s);
@@ -16,38 +21,34 @@
   let fired = Number(localStorage.getItem("mnm-fired") || 0);
   const setFired = (n) => { fired = n; localStorage.setItem("mnm-fired", n); $$("[data-fired]").forEach((e) => (e.textContent = n)); };
   setFired(fired);
-  function toast(msg) {
-    const t = document.createElement("div");
-    t.className = "toast"; t.role = "status"; t.textContent = msg;
-    document.body.append(t); setTimeout(() => t.remove(), 2200);
-  }
   window.MNM = { bumpFired: () => setFired(fired + 1), toast };
 
-  const timeline = S.timeline || [], tweets = S.tweets || [], videos = S.videos || [], quotes = S.quotes || [];
+  const quotes = S.quotes || [];
+  /* small copies from scripts/shrink-pictures.sh: media/t for faces and chat pictures, media/m for cards */
+  const small = (p, dir = "t") => (p || "").replace(/^media\/x\/(.+)\.\w+$/, `media/${dir}/$1.webp`);
+  const cardPic = (m, alt, sizes) => {
+    const real = m.w ? Math.round(m.w * Math.min(1, 1200 / Math.max(m.w, m.h))) : 0;
+    return `<img src="${esc(small(m.poster, "m"))}"${sizes && real > 800 ? ` srcset="${esc(small(m.poster, "m"))} 800w, ${esc(m.poster)} ${real}w" sizes="${sizes}"` : ""}${m.w ? ` width="${m.w}" height="${m.h}"` : ""} alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  };
+  let sagaLoad;
+  const loadSaga = () => sagaLoad || (sagaLoad = fetch("js/vod.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { Object.assign(S, d); sortSaga(); return S; }).catch((e) => { sagaLoad = null; throw e; }));
+  /* a section draws the first time it opens */
+  const lazy = {}, drawn = new Set();
+  const draw = (name) => { if (lazy[name] && !drawn.has(name)) { drawn.add(name); lazy[name](); } };
+  /* motion in a section stops while the section is off the screen */
+  const off = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)));
+  $$(".stage, .tally, .forge__out").forEach((e) => off.observe(e));
   const NOISE = S.editorial?.chatNoise || ["KEKW"];
   const USERS = S.editorial?.chatUsers || ["chatter"];
   const NAME_COLORS = ["#ff6a60", "#c6ff3d", "#ffb02e", "#ff7ad9", "#f4f4f4", "#5effc2"];
 
   /* ---------- hero: the stream page ---------- */
-  const xqcVids = videos.filter((v) => /^xqc$/i.test(v.channel || "")).map((v) => v.id);
-  const camImg = $("#cam-img");
-  if (camImg && xqcVids.length) {
-    let ci = 0;
-    const show = () => {
-      camImg.style.opacity = 0;
-      setTimeout(() => { camImg.onload = () => (camImg.style.opacity = 1); camImg.src = `https://i.ytimg.com/vi/${xqcVids[ci++ % xqcVids.length]}/hqdefault.jpg`; }, 300);
-    };
-    show(); if (!reduced) setInterval(show, 4200);
-  }
-  const xqcPost = tweets.find((t) => t.x?.handle?.toLowerCase() === "xqc");
-  const si = $("#si-avatar"); if (si) si.src = xqcPost?.x?.avatar || "media/x/av-xQc.jpg";
-
   const cc = $("#cc");
   if (cc && quotes.length) {
     const lines = quotes.filter((q) => q.text.length < 90);
     let qi = 0;
-    const next = () => { const q = lines[qi++ % lines.length]; cc.innerHTML = `<small>xQc · ${esc(q.tag)}</small>${esc(q.text)}`; };
-    next(); if (!reduced) setInterval(next, 3600);
+    const next = () => { const q = lines[qi++ % lines.length]; cc.innerHTML = `<small>xQc on stream</small>${esc(q.text)}`; };
+    next(); if (!reduced) setInterval(() => { if (!document.hidden && !$(".stage").classList.contains("is-off")) next(); }, 3600);
   }
 
   const chatName = (n) => `<span class="u" style="color:${NAME_COLORS[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % NAME_COLORS.length]}">${esc(n)}</span>`;
@@ -63,8 +64,8 @@
     const isVid = m && m.type !== "photo";
     const day = dayKey(t.date);
     return `<div class="rp">
-      <div class="rp__top"><img src="${esc(x.avatar || "")}" alt="" loading="lazy"><span class="rp__who"><span>${esc(x.name || t.author_name || t.author_handle)}</span>${x.verified ? ic("check") : ""}</span><span class="rp__tag">${pinned ? "TOP POST" : "REAL POST"}</span></div>
-      <a class="rp__body" href="${esc(t.url)}" target="_blank" rel="noopener"><p>${esc(text)}</p>${m ? `<span class="rp__thumb"><img src="${esc(m.poster)}" alt="" loading="lazy">${isVid ? ic("play") : ""}</span>` : ""}</a>
+      <div class="rp__top"><img src="${esc(small(x.avatar))}" width="28" height="28" alt="" loading="lazy"><span class="rp__who"><span>${esc(x.name || t.author_name || t.author_handle)}</span>${x.verified ? ic("check") : ""}</span>${pinned ? "" : `<span class="rp__tag">REAL POST</span>`}</div>
+      <a class="rp__body" href="${esc(t.url)}" target="_blank" rel="noopener"><p>${esc(text)}</p>${m ? `<span class="rp__thumb"><img src="${esc(small(m.poster))}" width="64" height="64" alt="" loading="lazy">${isVid ? ic("play") : ""}</span>` : ""}</a>
       <div class="rp__foot"><span class="like">${ic("heart")} ${fmtNum(x.likes ?? t.likes) || 0}</span><button type="button" data-goday="${day}">${ic("cal")} ${prettyDay(day)} in the VOD</button><a class="rp__x" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open on X">${ic("x")}</a></div>
     </div>`;
   };
@@ -75,14 +76,14 @@
   }
   const herochat = $("#herochat");
   if (herochat) {
-    const ranked = [...tweets].sort((a, b) => (b.x?.likes ?? b.likes ?? 0) - (a.x?.likes ?? a.likes ?? 0));
+    const ranked = S.tweets || []; // the build sorts these by likes
     const pin = $("#herochat-pin");
     if (pin && ranked[0]) pin.innerHTML = `<span class="pin__label">${ic("flame")} Pinned · most liked post</span>${postLine(ranked[0], true)}`;
-    const top = ranked.slice(1, 60);
+    const top = ranked.slice(1);
     let hi = 0, paused = false, visible = true;
     const tick = () => { pushTo(herochat, hi % 2 === 1 && top.length ? postLine(top[Math.floor(hi / 2) % top.length]) : noiseLine(), 18); hi++; };
     for (let i = 0; i < 9; i++) tick();
-    setInterval(() => { if (!paused && visible) tick(); }, reduced ? 2800 : 1400);
+    setInterval(() => { if (!paused && visible && !document.hidden) tick(); }, reduced ? 2800 : 1400);
     const chatBox = $(".chat--hero"), pausedTag = $("#herochat-paused");
     const setPause = (v) => { paused = v; pausedTag.hidden = !v; };
     herochat.addEventListener("mouseenter", () => setPause(true));
@@ -91,12 +92,17 @@
     herochat.addEventListener("focusout", () => setPause(false));
     new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(chatBox);
   }
+  /* jump at once: a smooth scroll this long gets cancelled when the day picker scrolls itself. The second jump corrects for images that loaded. */
+  const goDay = async (k) => {
+    const go = () => $("#d-" + k)?.scrollIntoView({ behavior: "instant" });
+    await loadSaga().then(() => fillDay(k), () => {});
+    go(); setTimeout(go, 700);
+  };
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-goday]"); if (!b) return;
     history.replaceState(null, "", "#vod");
     openTab("vod");
-    const go = () => $("#d-" + b.dataset.goday)?.scrollIntoView({ behavior: "auto" });
-    setTimeout(go, 30); setTimeout(go, 700); setTimeout(go, 1600);
+    setTimeout(() => goDay(b.dataset.goday), 30);
   });
 
   /* ---------- tabs ---------- */
@@ -106,6 +112,7 @@
     if (!TABS.includes(name)) name = "vod";
     $$("[data-tab]").forEach((a) => a.setAttribute("aria-selected", a.dataset.tab === name));
     $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== name));
+    draw(name);
     if (name !== "vod") vodChat?.classList.remove("is-on");
     if (scroll === true) {
       const panel = $(`[data-panel="${name}"]`);
@@ -122,25 +129,28 @@
     history.replaceState(null, "", "#" + name);
     openTab(name, true);
   });
+  /* #sounds opens a section. #sounds/pause-it, #forge/0-1.4-2-1, #shift/3500 and #d-2026-12-13 open one thing inside it. */
   const fromHash = () => {
-    const h = location.hash.slice(1);
-    const day = h.startsWith("d-");
-    openTab(day ? "vod" : h, h ? true : "init");
-    if (day) setTimeout(() => $("#" + h)?.scrollIntoView(), 60);
+    const h = location.hash.slice(1), [name, arg] = h.split("/");
+    const day = h.startsWith("d-") ? h.slice(2) : name === "vod" ? arg : null;
+    openTab(day ? "vod" : name, h ? true : "init");
+    if (day && /^[\d-]+$/.test(day)) setTimeout(() => goDay(day), 60);
+    else if (arg) document.dispatchEvent(new CustomEvent("mnm:open", { detail: { name, arg } }));
   };
   addEventListener("hashchange", fromHash);
 
   /* ---------- VOD timeline ---------- */
   const byDay = new Map();
-  const add = (k, type, item) => { if (!k) return; if (!byDay.has(k)) byDay.set(k, { events: [], drops: [] }); byDay.get(k)[type].push(item); };
-  timeline.forEach((e) => add(dayKey(e.date), "events", e));
-  tweets.forEach((t) => add(dayKey(t.date), "drops", { kind: "tweet", ...t }));
-  videos.forEach((v) => add(dayKey(v.date), "drops", { kind: "video", ...v }));
-  (S.instagram || []).forEach((g) => add(dayKey(g.date), "drops", { kind: "instagram", ...g }));
-  const days = [...byDay.keys()].filter((k) => k >= "2026-12-01").sort();
+  const days = (S.days || []).map((d) => d.day);
+  function sortSaga() {
+    const add = (k, type, item) => { if (!k) return; if (!byDay.has(k)) byDay.set(k, { events: [], drops: [] }); byDay.get(k)[type].push(item); };
+    S.timeline.forEach((e) => add(dayKey(e.date), "events", e));
+    S.tweets.forEach((t) => add(dayKey(t.date), "drops", { kind: "tweet", ...t }));
+    S.videos.forEach((v) => add(dayKey(v.date), "drops", { kind: "video", ...v }));
+    (S.instagram || []).forEach((g) => add(dayKey(g.date), "drops", { kind: "instagram", ...g }));
+    days.forEach((k) => byDay.get(k)?.events.forEach((e) => (e.art = artFor(e))));
+  }
   const feed = $("#feed"), scrub = $("#scrub");
-  const heatOf = (k) => { const d = byDay.get(k); return d.events.reduce((s, e) => s + (e.heat || 2), 0) + d.drops.length * 0.8; };
-  const maxHeat = Math.max(1, ...days.map(heatOf));
 
   /* one generated still per matching event, each still used once */
   const ART = [
@@ -166,17 +176,17 @@
     let mediaHtml = "";
     const vid = media.find((m) => (m.type === "video" || m.type === "animated_gif") && m.mp4);
     if (vid) {
-      mediaHtml = `<div class="tw__media"><button class="tw__play" type="button" data-embed="${esc(t.id)}" aria-label="Play the clip from ${esc(name)}"><img src="${esc(vid.poster || "")}" alt="" loading="lazy" decoding="async"><span class="tw__playbtn">${ic("play")}</span></button></div>`;
+      mediaHtml = `<div class="tw__media"><button class="tw__play" type="button" data-embed="${esc(t.id)}" aria-label="Play the clip from ${esc(name)}">${cardPic(vid, "", "(max-width: 640px) 86vw, 400px")}<span class="tw__playbtn">${ic("play")}</span></button></div>`;
     } else {
       const photos = media.filter((m) => m.poster);
-      if (photos.length === 1) mediaHtml = `<div class="tw__media"><img src="${esc(photos[0].poster)}" alt="Image from the post by ${esc(name)}" loading="lazy" decoding="async"></div>`;
-      else if (photos.length > 1) mediaHtml = `<div class="tw__media tw__media--grid">${photos.slice(0, 4).map((p) => `<img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async">`).join("")}</div>`;
+      if (photos.length === 1) mediaHtml = `<div class="tw__media">${cardPic(photos[0], `Image from the post by ${name}`, "(max-width: 640px) 86vw, 400px")}</div>`;
+      else if (photos.length > 1) mediaHtml = `<div class="tw__media tw__media--grid">${photos.slice(0, 4).map((p) => cardPic(p, "")).join("")}</div>`;
     }
     const q = x?.quote;
     const quoteHtml = q ? `<div class="tw__quote"><b>${esc(q.name || q.handle || "")}</b> @${esc(q.handle || "")}<br>${esc((q.text || "").slice(0, 220))}</div>` : "";
     return `<article class="tw drop">
       <header class="tw__head">
-        ${x?.avatar ? `<img class="tw__av" src="${esc(x.avatar)}" alt="" loading="lazy">` : `<span class="tw__av"></span>`}
+        ${x?.avatar ? `<img class="tw__av" src="${esc(small(x.avatar))}" width="40" height="40" alt="" loading="lazy">` : `<span class="tw__av"></span>`}
         <div><span class="tw__name"><span>${esc(name)}</span>${x?.verified ? ic("check") : ""}</span><span class="tw__handle">@${esc(handle)} · ${esc(prettyDay(dayKey(t.date)))}</span></div>
         <a class="tw__x" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open this post on X">${ic("x")}</a>
       </header>
@@ -184,7 +194,7 @@
       <footer class="tw__foot">
         <span class="like" title="Likes">${ic("heart")} ${fmtNum(x?.likes ?? t.likes) || 0}</span>
         <span title="Replies">${ic("msg")} ${fmtNum(x?.replies) || 0}</span>
-        <span class="tw__tag ${hot ? "tw__tag--hot" : ""}">${esc(tagLabel)}</span>
+        ${hot ? `<span class="tw__tag tw__tag--hot">${esc(tagLabel)}</span>` : ""}
         <a href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open on X">${ic("ext")}</a>
       </footer>
     </article>`;
@@ -193,7 +203,7 @@
     const start = Number(v.t) || 0;
     return `<article class="yt drop">
       <div class="yt__frame">
-        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" width="480" height="360" alt="">
         <span class="yt__badge">${ic("yt")} ${v.duration_s ? Math.round(v.duration_s / 60) + " min" : "clip"}</span>
         <button class="yt__play" type="button" data-yt="${esc(v.id)}" data-t="${start}" data-title="${esc(v.title)}" aria-label="Play ${esc(v.title)}"><span class="tw__playbtn">${ic("play")}</span></button>
         <span class="yt__sound">${ic("vol")} sound on</span>
@@ -215,31 +225,46 @@
       let host = ""; try { host = new URL(u).hostname.replace("www.", ""); } catch {}
       return `<a class="src" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(host)}" aria-label="Source: ${esc(host)}">${ic(srcIcon(u))}</a>`;
     }).join("");
-    const art = artFor(e);
+    const art = e.art;
     const body = `<div class="event__body">
       ${e.heat >= 5 ? `<span class="hot-tag">${ic("flame")} PEAK HEAT</span>` : ""}
       <h4 class="event__title">${esc(e.title)}</h4><p class="event__what">${esc(e.what)}</p>
       <div class="event__foot">${e.time ? `<span class="chip">${ic("clock")} ${esc(e.time)}</span>` : ""}${nums}${srcs}${e.contested ? `<span class="contested">${ic("skull")} contested</span>` : ""}</div></div>`;
-    return art ? `<article class="event has-art"><img class="event__art" src="img/real/${art}.webp" alt="" loading="lazy" decoding="async">${body}</article>` : `<article class="event">${body}</article>`;
+    return art ? `<article class="event has-art"><img class="event__art" src="img/real/${art}-800.webp" srcset="img/real/${art}-800.webp 800w, img/real/${art}.webp 1280w" sizes="(max-width: 640px) 92vw, 400px" width="1280" height="720" alt="" loading="lazy" decoding="async">${body}</article>` : `<article class="event">${body}</article>`;
   }
 
-  if (feed) {
-    if (!days.length) feed.innerHTML = `<p>The VOD is still being cut. Check back soon.</p>`;
-    else feed.innerHTML = days.map((k, i) => {
-      const d = byDay.get(k);
-      const drops = d.drops.sort((a, b) => (b.likes || b.views || 0) - (a.likes || a.views || 0));
-      const card = (x) => (x.kind === "tweet" ? tweetCard(x) : x.kind === "instagram" ? igCard(x) : videoCard(x));
-      const rest = [...drops]; let html = "";
-      const per = Math.max(1, Math.ceil(rest.length / Math.max(1, d.events.length)));
-      d.events.forEach((e) => { html += eventCard(e); const chunk = rest.splice(0, per); if (chunk.length) html += `<div class="drops">${chunk.map(card).join("")}</div>`; });
-      if (rest.length) html += `<div class="drops">${rest.map(card).join("")}</div>`;
-      return `<section class="day" id="d-${k}" data-day="${k}" aria-label="${prettyDay(k)}">
-        <div class="day__head"><h3 class="day__date">${prettyDay(k)}</h3><span class="day__num">${ic("cal")} DAY ${i + 1} OF ${days.length}</span></div>${html}</section>`;
-    }).join("");
-    scrub.innerHTML = days.map((k, i) => `<button class="scrub__day" type="button" data-go="${k}" style="--h:${(heatOf(k) / maxHeat).toFixed(2)}" aria-label="Jump to day ${i + 1}, ${prettyDay(k)}"><span class="scrub__bar"></span><span>D${i + 1}<br>${prettyDay(k).toUpperCase()}</span></button>`).join("");
-    $$("[data-day-count]").forEach((e) => (e.textContent = days.length));
+  /* each day keeps its place on the page and draws when the reader is about 1.5 screens away */
+  const guess = (d) => (feed.clientWidth > 655 ? d.events * 215 + d.drops * 190 : d.events * 330 + d.drops * 440);
+  const anchors = CSS.supports("overflow-anchor", "auto");
+  function fillDay(k) {
+    const sec = $("#d-" + k), d = byDay.get(k); if (!sec || !d || sec.dataset.on) return;
+    sec.dataset.on = 1;
+    const drops = d.drops.sort((a, b) => (b.likes || b.views || 0) - (a.likes || a.views || 0));
+    const card = (x) => (x.kind === "tweet" ? tweetCard(x) : x.kind === "instagram" ? igCard(x) : videoCard(x));
+    const rest = [...drops]; let html = "";
+    const per = Math.max(1, Math.ceil(rest.length / Math.max(1, d.events.length)));
+    d.events.forEach((e) => { html += eventCard(e); const chunk = rest.splice(0, per); if (chunk.length) html += `<div class="drops">${chunk.map(card).join("")}</div>`; });
+    if (rest.length) html += `<div class="drops">${rest.map(card).join("")}</div>`;
+    const was = sec.getBoundingClientRect();
+    sec.insertAdjacentHTML("beforeend", html); sec.style.minHeight = "";
+    if (!anchors && was.top < 0) scrollBy(0, sec.offsetHeight - was.height); // Safari does not hold the reader's place by itself
   }
-  scrub?.addEventListener("click", (ev) => { const b = ev.target.closest("[data-go]"); if (!b) return; const go = (m) => $("#d-" + b.dataset.go)?.scrollIntoView({ behavior: m }); go(reduced ? "auto" : "smooth"); setTimeout(() => go("auto"), 1200); });
+  if (feed && days.length) {
+    feed.innerHTML = S.days.map((d, i) => {
+      const k = d.day;
+      return `<section class="day" id="d-${k}" data-day="${k}" aria-label="${prettyDay(k)}" style="min-height:${guess(d)}px">
+        <div class="day__head"><h3 class="day__date">${prettyDay(k)}</h3><span class="day__num">${ic("cal")} DAY ${i + 1} OF ${days.length}</span><a class="day__share" data-pass-x target="_blank" rel="noopener">${ic("x")} Post this day</a></div></section>`;
+    }).join("");
+    S.days.forEach((d, i) => wirePass($("#d-" + d.day), { text: `Day ${i + 1} of ${days.length} of xQc against the AI agents: "${d.top}". The whole day, clip by clip.`, path: `receipts#${d.day}`, where: "day" }));
+    scrub.innerHTML = S.days.map((d, i) => `<button class="scrub__day" type="button" data-go="${d.day}" style="--h:${d.heat}" aria-label="Jump to day ${i + 1}, ${prettyDay(d.day)}"><span class="scrub__bar"></span><span>D${i + 1}<br>${prettyDay(d.day).toUpperCase()}</span></button>`).join("");
+    $$("[data-day-count]").forEach((e) => (e.textContent = days.length));
+    const near = new IntersectionObserver((en) => en.forEach((e) => {
+      if (!e.isIntersecting) return;
+      loadSaga().then(() => { near.unobserve(e.target); fillDay(e.target.dataset.day); }, () => toast("The VOD did not load. Check your connection."));
+    }), { rootMargin: "1300px 0px" });
+    $$(".day").forEach((d) => near.observe(d));
+  }
+  scrub?.addEventListener("click", (ev) => { const b = ev.target.closest("[data-go]"); if (b) goDay(b.dataset.go); });
 
   /* ---------- media loads on its own: clips play muted in view, YouTube mounts near view ---------- */
   /* X blocks its clips from playing on other sites, so a click swaps the card for X's own player */
@@ -276,20 +301,20 @@
     const d = byDay.get(k); if (!d) return [];
     const out = [];
     d.drops.filter((x) => x.kind === "tweet").forEach((t) => out.push(noiseLine(), postLine(t)));
-    return out.length ? out : [noiseLine(), postLine(rand(tweets)), noiseLine()];
+    return out.length ? out : [noiseLine(), postLine(rand(S.tweets)), noiseLine()];
   }
   if (chatlog && days.length) {
     const io = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;
       const k = en.target.dataset.day; if (k === activeDay) return;
-      activeDay = k; queue = dayQueue(k);
+      activeDay = k; queue = []; loadSaga().then(() => { if (activeDay === k) queue = dayQueue(k); }, () => {});
       const cd = $("#chat-day"); if (cd) cd.innerHTML = `${ic("cal")} Day ${days.indexOf(k) + 1} · ${esc(prettyDay(k))}`;
       $$(".scrub__day").forEach((b) => b.classList.toggle("is-active", b.dataset.go === k));
       $(`.scrub__day[data-go="${k}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }), { rootMargin: "-45% 0px -50% 0px" });
     $$(".day").forEach((d) => io.observe(d));
     for (let i = 0; i < 8; i++) pushTo(chatlog, noiseLine(), 40);
-    let vt = 0; setInterval(() => { if ($("#vod").hidden) return; vt++; pushTo(chatlog, queue.length ? queue.shift() : vt % 3 === 0 ? postLine(rand(tweets)) : noiseLine(), 40); }, reduced ? 2400 : 1100);
+    let vt = 0; setInterval(() => { if (document.hidden || $("#vod").hidden || !vodChat.classList.contains("is-on")) return; vt++; pushTo(chatlog, queue.length ? queue.shift() : vt % 3 === 0 ? postLine(rand(S.tweets)) : noiseLine(), 40); }, reduced ? 2400 : 1100);
     const tog = $("#chat-toggle");
     if (matchMedia("(max-width: 980px)").matches) vodChat.classList.add("is-min");
     tog?.addEventListener("click", () => { vodChat.classList.toggle("is-min"); tog.setAttribute("aria-expanded", !vodChat.classList.contains("is-min")); });
@@ -308,14 +333,14 @@
   /* ---------- soundboard ---------- */
   const sbGrid = $("#sb-grid");
   const SOUNDS = S.sounds || [];
-  if (sbGrid && SOUNDS.length) {
+  if (sbGrid && SOUNDS.length) lazy.sounds = () => {
     const CATS = { all: "All", rage: "Rage", swarm: "Swarm it", fired: "Fired", delusion: "Delusion", money: "Money", panic: "Panic", words: "Big words", misc: "Misc" };
     const present = ["all", ...Object.keys(CATS).filter((c) => c !== "all" && SOUNDS.some((s) => s.cat === c))];
     const catsEl = $("#sb-cats"), nowEl = $("#sb-now"), stack = $("#sb-stack");
     let cat = "all";
     const playing = new Set();
     catsEl.innerHTML = present.map((c) => `<button type="button" class="sb__cat" data-cat="${c}" aria-pressed="${c === "all"}">${CATS[c]}</button>`).join("");
-    const draw = () => {
+    const drawPads = () => {
       const list = SOUNDS.filter((s) => cat === "all" || s.cat === cat);
       sbGrid.innerHTML = list.map((s, i) => `<div class="pad pad--${esc(s.cat)}" style="--dur:${s.dur}s">
           <button class="pad__hit" type="button" data-sound="${esc(s.id)}" aria-label="${esc(s.label)}">
@@ -339,6 +364,8 @@
       a.onended = () => { playing.delete(a); if (!playing.size) air.classList.remove("is-live"); if (pad && ![...playing].some((x) => x.dataset.id === id)) pad.classList.remove("is-on"); };
       if (pad) { pad.classList.remove("is-on"); void pad.offsetWidth; pad.classList.add("is-on"); }
       nowEl.innerHTML = `${ic("vol")} <b>${esc(s.label)}</b> <span>${esc(s.text)}</span>`;
+      const passRow = $("#sb-pass"); passRow.hidden = false;
+      wirePass(passRow, { text: `The "${s.label}" pad on this xQc soundboard lives in my head now. Press it.`, path: `sounds#${id}`, where: "sound" });
       air.classList.add("is-live");
       a.play().catch(() => (nowEl.textContent = "Your browser blocked sound. Press again."));
       window.mnmTrack?.("sound_play", { id });
@@ -371,10 +398,10 @@
       raf = on ? requestAnimationFrame(paint) : 0;
       if (!on) setTimeout(() => { if (!raf) { const g2 = viz.getContext("2d"); g2.clearRect(0, 0, viz.width, viz.height); } }, 0);
     };
-    draw();
+    drawPads();
     catsEl.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-cat]"); if (!b) return;
-      cat = b.dataset.cat; $$(".sb__cat").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw();
+      cat = b.dataset.cat; $$(".sb__cat").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawPads();
     });
     sbGrid.addEventListener("click", (ev) => { const b = ev.target.closest("[data-sound]"); if (b) play(b.dataset.sound); });
     $("#sb-stop").addEventListener("click", () => { stopAll(); $$(".pad.is-on").forEach((p) => p.classList.remove("is-on")); nowEl.innerHTML = `${ic("mute")} Silence. For now.`; });
@@ -392,22 +419,32 @@
       const b = $$("[data-sound]", sbGrid)[n - 1]; if (b) { ev.preventDefault(); play(b.dataset.sound); }
     });
     document.addEventListener("mnm:tab", (ev) => { if (ev.detail !== "sounds") stopAll(); });
-  }
+  };
+  /* a shared pad opens lit, and waits for a press because browsers block sound before one */
+  document.addEventListener("mnm:open", (ev) => {
+    const { name, arg } = ev.detail, s = name === "sounds" && SOUNDS.find((x) => x.id === arg); if (!s) return;
+    const pad = sbGrid.querySelector(`[data-sound="${CSS.escape(arg)}"]`).closest(".pad");
+    pad.classList.add("is-picked");
+    pad.addEventListener("click", () => pad.classList.remove("is-picked"), { once: true });
+    $("#sb-now").innerHTML = `${ic("vol")} <b>${esc(s.label)}</b> <span>This pad is lit for you. Press it.</span>`;
+    setTimeout(() => pad.scrollIntoView({ block: "center", behavior: "instant" }), 500);
+  });
 
   /* ---------- dictionary ---------- */
   const board = $("#board");
   const phrases = S.editorial?.phrases || [];
-  if (board && phrases.length) {
+  if (board && phrases.length) lazy.dictionary = () => {
     const max = Math.max(...phrases.map((p) => p.count));
     board.innerHTML = phrases.slice(0, 10).map((p, i) => `<li style="--w:0" data-w="${(p.count / max).toFixed(2)}"><span class="rank">${i + 1}</span><span class="phrase">${esc(p.phrase)}</span><span class="count">${p.count}×</span></li>`).join("");
     const grow = () => $$("li", board).forEach((li, i) => setTimeout(() => li.style.setProperty("--w", li.dataset.w), i * 80));
     document.addEventListener("mnm:tab", (e) => e.detail === "dictionary" && requestAnimationFrame(grow));
-  }
+    drawQuotes();
+  };
   const qbox = $("#quotes");
   const mmss = (t) => `${Math.floor((t || 0) / 60)}:${String((t || 0) % 60).padStart(2, "0")}`;
-  if (qbox) qbox.innerHTML = quotes.slice(0, 18).map((q) => `<article class="quote">
+  const drawQuotes = () => qbox.innerHTML = quotes.slice(0, 18).map((q) => `<article class="quote">
       <div class="yt__frame quote__clip">
-        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(q.video_id)}/mqdefault.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${esc(q.video_id)}/mqdefault.jpg" width="320" height="180" alt="">
         <span class="yt__badge">${ic("yt")} at ${mmss(q.t)}</span>
         <button class="yt__play" type="button" data-yt="${esc(q.video_id)}" data-t="${q.t || 0}" data-title="${esc(q.text)}" aria-label="Play this line: ${esc(q.text)}"><span class="tw__playbtn">${ic("play")}</span></button>
       </div>
@@ -428,6 +465,7 @@
     lines.push("MAKE NO MISTAKES.");
     outEl.innerHTML = `<span class="prompt">${esc(lines[0])}</span>\n` + esc(lines.slice(1).join("\n")) + '<span class="cursor"></span>';
     $(".forge__out .term")?.classList.toggle("is-rage", g("threat").length > 0);
+    wirePass($("#forge-pass"), { text: `My prompt for a swarm of ${g("swarm")[0] || "53"} AI agents: "${[g("task")[0] || "Build me the game", g("threat")[0], "Make no mistakes"].filter(Boolean).join(". ").toUpperCase()}."`, path: `prompt#${code()}`, where: "forge" });
     react(g("threat").length ? ["rage", "threat"] : g("vocab").length > 2 ? ["genius", "delusion"] : null);
   }
   const reactLine = $("#react-line"), reactImg = $("#react-img"), reactSrc = $("#react-src");
@@ -436,14 +474,24 @@
     if (!reactLine || !quotes.length) return;
     const pool = quotes.filter((q) => !tags || tags.includes(q.tag));
     const q = rand(pool.length ? pool : quotes);
-    if (xqcVids.length) reactImg.src = `https://i.ytimg.com/vi/${rand(xqcVids)}/hqdefault.jpg`;
+    if (S.xqcVids?.length) reactImg.src = `https://i.ytimg.com/vi/${rand(S.xqcVids)}/hqdefault.jpg`;
     reactSrc.innerHTML = `${ic("yt")} ${esc((q.context || "on stream").slice(0, 56))}`;
     clearInterval(typing);
     if (reduced) { reactLine.textContent = q.text; return; }
     let i = 0; reactLine.textContent = "";
     typing = setInterval(() => { reactLine.textContent = q.text.slice(0, ++i); if (i >= q.text.length) clearInterval(typing); }, 22);
   }
-  if (F && picksEl) {
+  /* the picks as a short code for a link: job, words, motivation and swarm, each by its place in the list */
+  const code = () => F.groups.map((g) => (state[g.key] || []).map((o) => g.options.indexOf(o)).join(".")).join("-");
+  const press = (sets) => {
+    F.groups.forEach((grp, i) => {
+      const on = (sets[i] || []).filter((n) => grp.options[n]).slice(0, grp.multi ? 99 : 1);
+      $$(`[data-g="${grp.key}"]`, picksEl).forEach((b, n) => b.setAttribute("aria-pressed", on.includes(n)));
+      state[grp.key] = on.map((n) => grp.options[n]);
+    });
+    renderForge();
+  };
+  if (F && picksEl) lazy.forge = () => {
     picksEl.innerHTML = F.groups.map((grp) => `<div class="forge__group"><h3>${esc(grp.label)}</h3><div class="forge__chips">${grp.options.map((o) => `<button class="pick" type="button" aria-pressed="false" data-g="${grp.key}" data-multi="${grp.multi ? 1 : 0}">${esc(o)}</button>`).join("")}</div></div>`).join("");
     picksEl.addEventListener("click", (ev) => {
       const b = ev.target.closest(".pick"); if (!b) return;
@@ -454,27 +502,28 @@
       renderForge();
     });
     $("#forge-roll").addEventListener("click", () => {
-      F.groups.forEach((grp) => {
-        const btns = $$(`[data-g="${grp.key}"]`, picksEl); btns.forEach((x) => x.setAttribute("aria-pressed", "false"));
-        const chosen = btns.sort(() => Math.random() - 0.5).slice(0, grp.multi ? 2 + Math.floor(Math.random() * 2) : 1);
-        chosen.forEach((x) => x.setAttribute("aria-pressed", "true"));
-        state[grp.key] = chosen.map((x) => x.textContent);
-      });
-      renderForge();
+      press(F.groups.map((grp) => grp.options.map((_, n) => n).sort(() => Math.random() - 0.5).slice(0, grp.multi ? 2 + Math.floor(Math.random() * 2) : 1)));
     });
-    $("#forge-copy").addEventListener("click", async () => { await navigator.clipboard?.writeText(outEl.textContent); toast("Copied. Make no mistakes."); const fo = $(".forge__out"); fo.classList.remove("is-stamped"); void fo.offsetWidth; fo.classList.add("is-stamped"); });
+    $("#forge-copy").addEventListener("click", async () => { if (!(await copyLink(outEl.textContent))) return toast("Your browser blocked the copy. Select the text instead."); toast("Copied. Make no mistakes."); const fo = $(".forge__out"); fo.classList.remove("is-stamped"); void fo.offsetWidth; fo.classList.add("is-stamped"); $("#forge-news").hidden = false; });
+    $("#forge-pass").addEventListener("click", () => ($("#forge-news").hidden = false));
     $("#forge-roll").click();
-  }
+  };
+  document.addEventListener("mnm:open", (ev) => {
+    const { name, arg } = ev.detail; if (name !== "forge" || !/^[\d.-]+$/.test(arg)) return;
+    press(arg.split("-").map((part) => (part ? part.split(".").map(Number) : [])));
+  });
 
   /* ---------- council + reel ---------- */
+  lazy.council = () => loadSaga().then(() => {
+  const tweets = S.tweets, videos = S.videos;
   const creators = [...(S.creators || []), ...(S.takes || []).map((t) => ({ name: t.who, url: t.url, take: t.take, stance: t.stance }))];
   const seen = new Set();
   const avatarByHandle = Object.fromEntries(tweets.filter((t) => t.x?.avatar).map((t) => [t.x.handle.toLowerCase(), t.x.avatar]));
   const faceFor = (u = "") => {
     const m = u.match(/x\.com\/([A-Za-z0-9_]+)/);
-    if (m && avatarByHandle[m[1].toLowerCase()]) return `<img class="who__img" src="${esc(avatarByHandle[m[1].toLowerCase()])}" alt="" loading="lazy">`;
+    if (m && avatarByHandle[m[1].toLowerCase()]) return `<img class="who__img" src="${esc(small(avatarByHandle[m[1].toLowerCase()]))}" width="32" height="32" alt="" loading="lazy">`;
     let host = ""; try { host = new URL(u).hostname; } catch {}
-    return host ? `<img class="who__img who__img--site" src="https://www.google.com/s2/favicons?domain=${esc(host)}&sz=64" alt="" loading="lazy">` : "";
+    return host ? `<img class="who__img who__img--site" src="https://www.google.com/s2/favicons?domain=${esc(host)}&sz=64" width="32" height="32" alt="" loading="lazy">` : "";
   };
   const camp = (stance) => creators.filter((c) => (stance === "hype" ? c.stance !== "skeptic" : c.stance === "skeptic"))
     .filter((c) => { const k = c.url + c.take; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 9)
@@ -482,17 +531,20 @@
   if ($("#camp-hype")) { $("#camp-hype").innerHTML = camp("hype"); $("#camp-skeptic").innerHTML = camp("skeptic"); }
   const reel = $("#reel");
   if (reel) { reel.innerHTML = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 12).map(videoCard).join(""); }
+  }).catch(() => { drawn.delete("council"); toast("The Council did not load. Check your connection."); });
 
   /* ---------- means + manifesto ---------- */
+  lazy.manifesto = () => {
   const ml = $("#means-list");
   const MEAN_ART = ["MtjJWpuJW4M", "9Ua34HrWjXc", "xn62VNS-IsM", "KE5rMR-Gsdk", "BReOaL7Fdh8", "C3nuKQN_JUE"];
-  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m, i) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div><img class="means__img" src="img/real/${MEAN_ART[i % MEAN_ART.length]}.webp" alt="" loading="lazy"></li>`).join("");
+  if (ml) ml.innerHTML = (S.editorial?.means || []).map((m, i) => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p></div><img class="means__img" src="img/real/${MEAN_ART[i % MEAN_ART.length]}-800.webp" width="1280" height="720" alt="" loading="lazy"></li>`).join("");
   const mb = $("#manifesto-body");
   if (mb) {
     mb.innerHTML = (S.editorial?.manifesto || []).map((l) => `<p>${esc(l).replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("") + `<p class="manifesto__sign">Signed, the sweatshop. All 128 of us.</p>`;
     const lit = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && e.target.classList.add("is-lit")), { rootMargin: "0px 0px -30% 0px" });
     $$("p", mb).forEach((p) => (reduced ? p.classList.add("is-lit") : lit.observe(p)));
   }
+  };
 
   const totop = $("#totop");
   if (totop) {
@@ -501,13 +553,7 @@
     totop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
   }
 
-  const STATS = { posts: tweets.length, accounts: new Set(tweets.map((t) => (t.x?.handle || t.author_handle || "").toLowerCase())).size,
-    sounds: SOUNDS.length, clips: videos.length, channels: new Set(videos.map((v) => v.channel)).size, moments: timeline.length, quotes: quotes.length };
-  $$("[data-stat]").forEach((el) => (el.textContent = STATS[el.dataset.stat]));
-  const SITE = "https://makenomistakes.atharvashah.com/";
-  const shareX = $("#share-x");
-  if (shareX) shareX.href = `https://x.com/intent/post?text=${encodeURIComponent("xQc yelled at a swarm of AI agents for 11 days. Every clip and reaction, on one timeline. MAKE NO MISTAKES.")}&url=${encodeURIComponent(SITE)}`;
-  $("#share-copy")?.addEventListener("click", async () => { await navigator.clipboard?.writeText(SITE); toast("Link copied."); });
+  wirePass($("#foot-pass"), { text: "xQc yelled at a swarm of AI agents for 11 days. Every clip and reaction, on one timeline. MAKE NO MISTAKES.", where: "footer" });
 
   /* ---------- agent-128: a scripted intern in the corner ---------- */
   const botEl = $("#bot");

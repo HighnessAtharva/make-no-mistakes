@@ -1,0 +1,11 @@
+{
+  "name": "make-no-mistakes",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/pages.test.mjs tests/sitemap-dates.test.mjs",
+    "test:site": "node --test tests/site.test.mjs",
+    "gate": "node scripts/agent-gate.mjs http://localhost:4416 https://makenomistakes.atharvashah.com",
+    "speed": "node scripts/speed-gate.mjs http://localhost:4416"
+  }
+}

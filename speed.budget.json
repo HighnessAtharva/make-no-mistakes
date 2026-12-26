@@ -1,0 +1,5 @@
+{
+ "pages": ["/", "/poteto", { "path": "/#sounds", "limits": { "nodes": 2400 } }],
+ "limits": {},
+ "why": "The kit defaults hold on both pages. The soundboard draws every pad at once, so it gets 2,400 nodes. The first load of / was 341 KB on 26 Dec 2026, down from 1,095 KB."
+}

@@ -1,4 +1,6 @@
-/* The poteto trial page. Data arrives as window.SAGA from js/data.js. */
+/* The poteto trial page. Data arrives as window.SAGA from js/data-poteto.js. */
+import { wirePass } from "./pass.js";
+
 (() => {
   const P = window.SAGA?.editorial?.poteto || {};
   const tweets = window.SAGA?.tweets || [];
@@ -9,13 +11,16 @@
   $("#p-lede").textContent = P.lede || "";
   $("#p-note").textContent = P.note || "";
   $("#p-verdict").innerHTML = (P.verdict || []).map((p) => `<p>${esc(p)}</p>`).join("");
+  const small = (p, dir = "t") => p.replace(/^media\/x\/(.+)\.\w+$/, `media/${dir}/$1.webp`);
+  const card800 = (m) => small(m.poster, "m");
+  const dims = (m) => (m.w ? `width="${m.w}" height="${m.h}"` : "");
   const card = (t) => {
     const x = t.x || {};
     const img = (x.media || []).find((m) => m.poster && m.type === "photo");
     const vid = (x.media || []).find((m) => m.mp4);
-    const media = vid ? `<div class="tw__media"><a class="tw__play" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Play the clip on X"><img src="${esc(vid.poster)}" alt="" loading="lazy"><span class="tw__playbtn">${ic("play")}</span></a></div>`
-      : img ? `<div class="tw__media"><img src="${esc(img.poster)}" alt="" loading="lazy"></div>` : "";
-    return `<article class="tw"><header class="tw__head">${x.avatar ? `<img class="tw__av" src="${esc(x.avatar)}" alt="" loading="lazy">` : `<span class="tw__av"></span>`}
+    const media = vid ? `<div class="tw__media"><a class="tw__play" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Play the clip on X"><img src="${esc(card800(vid))}" ${dims(vid)} alt="" loading="lazy" decoding="async"><span class="tw__playbtn">${ic("play")}</span></a></div>`
+      : img ? `<div class="tw__media"><img src="${esc(card800(img))}" ${dims(img)} alt="" loading="lazy" decoding="async"></div>` : "";
+    return `<article class="tw"><header class="tw__head">${x.avatar ? `<img class="tw__av" src="${esc(small(x.avatar))}" width="40" height="40" alt="" loading="lazy">` : `<span class="tw__av"></span>`}
       <div><span class="tw__name"><span>${esc(x.name || t.author_name)}</span>${x.verified ? `<svg class="ic"><use href="#i-check"/></svg>` : ""}</span><span class="tw__handle">@${esc(x.handle || t.author_handle)} · ${esc((t.date || "").slice(0, 10))}</span></div>
       <a class="tw__x" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="Open on X">${ic("x")}</a></header>
       <p class="tw__text">${esc(x.text ?? t.text)}</p>${media}
@@ -31,6 +36,8 @@
       ${srcs ? `<div class="srcs">${srcs}</div>` : ""}</div><div>${side}</div></li>`;
   }).join("");
   const text = P.shareText || "The court of chat has ruled. xQc is the GOAT.";
-  $("#p-share").href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent("https://makenomistakes.atharvashah.com/poteto.html")}`;
+  wirePass($("#p-pass"), { text, path: "poteto", where: "verdict" });
+  const off = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)));
+  document.querySelectorAll(".court__hero, .tape").forEach((e) => off.observe(e));
   if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 })();

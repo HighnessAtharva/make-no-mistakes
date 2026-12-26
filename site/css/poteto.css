@@ -75,3 +75,4 @@
 @media (max-width: 1000px) { .court__cast { height: 58%; right: 0; opacity: .95; } .court__xqc, .court__vs { display: none; } .court__tag { top: 2%; right: 4%; } .court__copy { justify-content: flex-end; } }
 @media (max-width: 620px) { .court__cast { height: 40%; top: 6%; bottom: auto; } .court__tag { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .court__pot, .court__xqc { animation: none; } }
+@media (max-width: 640px) { .court__title .lt { line-height: 1; } }
