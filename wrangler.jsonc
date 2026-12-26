@@ -6,7 +6,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/poteto", "/*.md", "/.well-known/*"],
+    "run_worker_first": ["/", "/poteto", "/privacy", "/terms", "/*.md", "/.well-known/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }

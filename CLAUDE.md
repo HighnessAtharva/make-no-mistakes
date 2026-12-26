@@ -21,7 +21,7 @@ npm run gate && npm run test:site && npm run speed
 ## Keep the Site Fast and Cheap
 
 1. Keep the first load under the budget. Raise a limit only when the feature is worth it, and write the reason in the `why` field.
-2. Add no third-party script, font or tracker. The Substack widget is the one exception, and it loads after a click.
+2. Add no third-party script, font or tracker. Two exceptions exist. The Substack widget loads after a click. `site/js/analytics.js` loads Google Analytics by default and honors the off switch.
 3. Run `bash scripts/shrink-pictures.sh` after you add a post with a picture, then commit `site/media/t` and `site/media/m`. The build stops when a small copy is missing. It needs `cwebp` and `magick` on this Mac.
 4. Give a changed picture, sound or font a new name. Browsers keep pictures and sounds for 30 days and fonts for a year. `scripts/agent-files.mjs` sets this.
 5. Keep `js/data.js` small, because the first screen waits for it. The timeline, posts and clips live in `js/vod.json`, which loads when a visitor gets near them.
@@ -42,3 +42,10 @@ npm run gate && npm run test:site && npm run speed
 3. A shared link opens the same thing: `/shift#3500`, `/prompt#0-1.4-2-1`, `/sounds#pause-it`, `/receipts#2026-12-13`.
 4. Offer the shoutout only for the visitor's own work, which means the game and the prompt.
 5. Load nothing from X or Substack before a click.
+
+## Tell Visitors About Their Data
+
+1. Keep `/privacy` and `/terms` true. Edit `site/privacy.src.html` and `site/terms.src.html` in the same commit as any code that stores or sends data, and move the date on the page.
+2. Link both pages in the footer of every page. Google Analytics runs by default, with an off switch at `/privacy#choice`. Never add a consent popup.
+3. Cloudflare adds its load speed count outside this repo. The switch does not stop it, and the notice says so.
+4. Add Instagram to the notice when `data/instagram.json` gets its first post. A test fails until you do.

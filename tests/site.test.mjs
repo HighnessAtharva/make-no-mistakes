@@ -90,3 +90,26 @@ test("the footer and the verdict share the right pages", async () => {
   const a = await post((await open("/")).page, "#share-x"), b = await post((await open("/poteto")).page, "#p-share");
   good(a); good(b); assert.equal(a.url, LIVE); assert.equal(b.url, LIVE + "poteto");
 });
+
+// The visit count runs only on the public address, so this visitor sees the preview under that name. Every call to Google gets a stand-in.
+async function visitor(width) {
+  const context = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: "block" }), page = await context.newPage(), asked = [];
+  await context.route("**/*", async (r) => {
+    const u = new URL(r.request().url());
+    if (u.origin + "/" !== LIVE) { asked.push(u.href); return r.fulfill({ status: 200, contentType: "text/javascript", body: "" }); }
+    return r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search }) });
+  });
+  const open = async (path) => { asked.length = 0; await page.goto(LIVE + path); await page.waitForTimeout(500); return asked.filter((u) => /google/.test(u)).length; };
+  return { context, page, open };
+}
+for (const width of [1280, 375]) test(`the visit count runs by default and stops after the off button at ${width} px`, async () => {
+  const { context, page, open } = await visitor(width), press = (v) => page.locator(`[data-visit-choice] button[value=${v}]`).click();
+  assert.ok(await open("privacy") > 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the page scrolls sideways");
+  await context.addCookies(["_ga", "_ga_VEVJCJJSN3"].map((name) => ({ name, value: "GA1.1.1.1", domain: ".atharvashah.com", path: "/" })));
+  await press("off");
+  assert.deepEqual((await context.cookies()).map((c) => c.name), []);
+  assert.equal(await page.evaluate(() => window["ga-disable-G-VEVJCJJSN3"]), true);
+  for (const path of ["", "poteto", "terms", "privacy"]) assert.equal(await open(path), 0, `/${path} still calls Google`);
+  await press("on"); assert.ok(await open("") > 0);
+});

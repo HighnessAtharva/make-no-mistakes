@@ -44,4 +44,4 @@ Both tools load from `site/js/analytics.js`. Each one stays off until its ID is 
 
 Custom events sent to both tools: `tab_open`, `clip_play`, `jump_to_day`, `pick_day`, `share`, `copy_link`, `copy_prompt`, `game_start`, `bot_open`, `bot_message`, `outbound_click`, `konami`.
 
-PostHog runs with in-memory persistence, so it sets no cookie. GA4 sets cookies, so add a consent banner before you promote the site to EU readers.
+PostHog runs with in-memory persistence, so it sets no cookie. GA4 sets cookies. The page `/privacy` names them and holds the off switch.

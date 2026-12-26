@@ -1,20 +1,22 @@
 /* Analytics for makenomistakes.atharvashah.com.
    Paste your two IDs below. Leave one empty to turn that tool off.
-   Nothing loads on localhost, so testing never pollutes the numbers. */
+   Nothing loads on localhost, so testing never pollutes the numbers.
+   It runs by default. A visitor turns it off at /privacy#choice, which writes "off" under visit-count in localStorage. */
 (() => {
   const GA_ID = "GTM-TC3SMHSL"; // Google tag: a GA4 ID (G-...) or a Tag Manager container (GTM-...)
   const POSTHOG_KEY = "";      // PostHog project API key, starts with phc_
   const POSTHOG_HOST = "https://us.i.posthog.com"; // use https://eu.i.posthog.com for an EU project
 
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  const off = () => { try { return localStorage.getItem("visit-count") === "off"; } catch { return false; } };
   const queue = [];
   window.mnmTrack = (name, props = {}) => {
-    if (local) return;
+    if (local || off()) return;
     if (window.gtag) window.gtag("event", name, props);
     if (GA_ID.startsWith("GTM-") && window.dataLayer) window.dataLayer.push({ event: name, ...props });
     if (window.posthog?.capture) window.posthog.capture(name, props); else queue.push([name, props]);
   };
-  if (local) return;
+  if (local || off()) return;
 
   if (GA_ID) {
     const s = document.createElement("script");

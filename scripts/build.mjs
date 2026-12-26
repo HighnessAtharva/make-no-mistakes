@@ -122,9 +122,14 @@ const potetoLd = `<script type="application/ld+json">${JSON.stringify({ "@contex
   isPartOf: { "@type": "WebSite", "@id": SITE + "#site", name: "Make No Mistakes", url: SITE }, headline: "The People v. Learn More Words", description: P.lede, image: SITE + "og-poteto.png",
   datePublished: "2026-12-18", dateModified: "%CHANGED%", inLanguage: "en", author: { "@type": "Person", name: "Atharva Shah", url: "https://atharvashah.com" } }).replace(/</g, "\\u003c")}</script>`;
 const stats = { moments: saga.timeline.length, posts: saga.tweets.length, clips: saga.videos.length, sounds: saga.sounds.length };
+const legal = '<p class="foot__links"><a href="privacy">Privacy</a><a href="terms">Terms</a></p>';
+const legalLd = (name, title) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": SITE + name, url: SITE + name, name: title,
+  isPartOf: { "@type": "WebSite", "@id": SITE + "#site", name: "Make No Mistakes", url: SITE }, dateModified: "%CHANGED%", inLanguage: "en", author: { "@type": "Person", name: "Atharva Shah", url: "https://atharvashah.com" } })}</script>`;
+const pageNames = ["index", "poteto", "privacy", "terms"];
 const fill = { index: { JSONLD: jsonldTag, SAGALOG: sagaLog, MAKER: maker, NEWS: news },
-  poteto: { JSONLD: potetoLd, MAKER: maker, NEWS: news, LEDE: escH(P.lede), NOTE: escH(P.note), VERDICT: paras(P.verdict), EXHIBITS: exhibits } };
-for (const page of ["index", "poteto"]) {
+  privacy: { JSONLD: legalLd("privacy", "Your Privacy"), MAKER: maker, NEWS: news, LEGAL: legal }, terms: { JSONLD: legalLd("terms", "Terms of Use"), MAKER: maker, NEWS: news, LEGAL: legal },
+  poteto: { JSONLD: potetoLd, MAKER: maker, NEWS: news, LEGAL: legal, LEDE: escH(P.lede), NOTE: escH(P.note), VERDICT: paras(P.verdict), EXHIBITS: exhibits } };
+for (const page of pageNames) {
   let src = readFileSync(join(root, "site", `${page}.src.html`), "utf8").replace(/(data-stat="(\w+)">)\d+/g, (_, tag, k) => tag + stats[k]);
   for (const [k, v] of Object.entries(fill[page])) src = src.replace(`<!--${k}-->`, () => v);
   src = src.replace(/<!--NEWSLINE:([\w-]+)-->/g, (_, id) => newsline(id));
@@ -150,9 +155,9 @@ writeAgentFiles(dist, saga, SITE);
 writeDiscovery(dist); // the skill, the API catalog and the AI catalog under /.well-known/
 
 // true dates: a page's date moves only when its words move. The Markdown copy holds every word, and the HTML shell does not.
-const store = join(root, "page-dates.json"), copy = { "/": "index", "/poteto": "poteto" };
+const store = join(root, "page-dates.json"), copy = Object.fromEntries(pageNames.map((p) => [p === "index" ? "/" : `/${p}`, p]));
 const { xml, dates, moved } = datePages({
-  xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}</loc></url>\n<url><loc>${SITE}poteto</loc></url>\n</urlset>\n`,
+  xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(copy).map((p) => `<url><loc>${SITE}${p.slice(1)}</loc></url>\n`).join("")}</urlset>\n`,
   known: existsSync(store) ? JSON.parse(readFileSync(store, "utf8")) : {}, today: new Date().toISOString().slice(0, 10),
   read: (path) => readFileSync(join(dist, `${copy[path]}.md`), "utf8"),
 });

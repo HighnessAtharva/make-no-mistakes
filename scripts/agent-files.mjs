@@ -9,6 +9,19 @@ const NAME = "Make No Mistakes";
 const SUMMARY = "A fan archive of xQc's AI agent vibe coding saga, 8 to 18 December 2026. It holds a sourced day by day timeline, X posts, YouTube clips, a soundboard, a 30 second game and a prompt generator.";
 const FAN = "A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.";
 
+// Turns the plain HTML of /privacy and /terms into Markdown. It knows only the tags those two pages use.
+function markdownOf(html, origin) {
+  const inline = (s) => s.replace(/<code>(.*?)<\/code>/g, "`$1`").replace(/<strong>(.*?)<\/strong>/g, "**$1**")
+    .replace(/<a href="([^"]*)">(.*?)<\/a>/g, (_, href, text) => `[${text}](${/^(https?:|mailto:|#)/.test(href) ? href : origin + href})`).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const row = (s) => `| ${[...s.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => inline(c[1])).join(" | ")} |`;
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1].replace(/<div[^>]*data-agent-skip[\s\S]*?<\/div>\s*<\/div>/g, "");
+  return [...main.matchAll(/<(h[12]|p|ul|table)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(([, tag, body]) => {
+    if (tag === "ul") return [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => `- ${inline(m[1])}`).join("\n");
+    if (tag === "table") { const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => row(m[1])); return [rows[0], rows[0].replace(/[^|]+/g, " --- "), ...rows.slice(1)].join("\n"); }
+    return (tag[0] === "h" ? "#".repeat(tag[1]) + " " : "") + inline(body);
+  }).join("\n\n");
+}
+
 export function writeAgentFiles(dist, saga, origin) {
   const put = (p, s) => writeFileSync(join(dist, p), s);
   const line = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -89,6 +102,7 @@ ${FAN}`;
   const pages = [
     { url: origin, md: "index.md", ...head("index.html"), body: home },
     { url: origin + "poteto", md: "poteto.md", ...head("poteto.html"), body: trial },
+    ...["privacy", "terms"].map((name) => ({ url: origin + name, md: `${name}.md`, ...head(`${name}.html`), body: markdownOf(readFileSync(join(dist, `${name}.html`), "utf8"), origin) })),
   ];
   for (const g of pages) put(g.md, (g.body += credit(g.title, g.url)));
 
@@ -155,7 +169,7 @@ ${cite}${credit(`${NAME} for agents`, origin + "agents.md").slice(1)}`);
   const canon = (url) => `  Link: <${url}>; rel="canonical"`;
 // browsers keep fonts for a year and pictures and clips for 30 days. Give a changed picture a new name.
   const keep = ["img/*", "media/*", "sounds/*"].map((p) => `/${p}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n";
-  put("_headers", `/\n${link("index.md")}\n/poteto\n${link("poteto.md")}\n/index.md\n${canon(origin)}\n/poteto.md\n${canon(origin + "poteto")}\n${keep}`);
+  put("_headers", pages.map((g) => `/${g.url.slice(origin.length)}\n${link(g.md)}\n/${g.md}\n${canon(g.url)}\n`).join("") + keep);
   put("_redirects", "/AGENTS.md /agents.md 301\n");
   console.log(`agent files: ${pages.length} pages as Markdown, agents.md, llms.txt, llms-full.txt, site.json, timeline.json`);
 }
