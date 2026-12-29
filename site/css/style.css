@@ -834,3 +834,9 @@ picture { display: contents; }
 .newsline [data-news-frame] { margin-top: 12px; border: 2px solid var(--red); border-radius: var(--r); }
 @media (max-width: 480px) { .forge__out .row .btn { flex: 1 1 40%; justify-content: center; padding: .85em .6em; font-size: .88rem; } }
 @media (max-width: 760px) { .news { grid-template-columns: minmax(0, 1fr); } }
+
+/* the lucky draw link in the tab bar. On a phone it sits second, so it shows without a swipe */
+.draw-new { display: inline-block; padding: 3px 6px; border-radius: 5px; background: var(--lime); color: #000; font: 800 .74rem/1 var(--f-body); }
+@media (max-width: 640px) { .tabs a.tabs__draw { order: -1; } .tabs a[data-tab="vod"] { order: -2; } }
+/* nine links fit one row from 1280 px up */
+@media (min-width: 641px) { .tabs .tabs__inner a:not(.tabs__out), .tabs.is-stuck .tabs__inner a:not(.tabs__out) { padding-inline: 9px; } .tabs.is-stuck .tabs__inner a { font-size: .94rem; } }

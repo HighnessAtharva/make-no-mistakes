@@ -1,0 +1,17 @@
+/* The lucky draw page. follow-draw/draw.css holds the layout. This file gives it the look of the sweatshop game: 100 agent runs broke, and one made 0 mistakes.
+   The colors sit on body, because .draw sets its own --ink and a name cannot read itself. */
+body {
+  --d-ink: var(--ink); --d-soft: var(--ink-2); --d-ground: var(--bg); --d-card: var(--panel); --d-line: #6e6e6e; --d-bad: var(--red-ink); --d-ring: #6e6e6e;
+  --d-wall: #000; --d-tile: #2a0805; --d-tile-ink: var(--red-ink); --d-lit: var(--lime); --d-lit-ink: #000;
+  --d-btn: var(--red); --d-btn-ink: #000; --d-round: var(--r); --d-display: var(--f-display); --d-track: 0; --d-tile-round: 5px; --d-tilt: -5deg;
+}
+.draw { max-width: 1280px; padding-inline: clamp(16px, 4vw, 40px); }
+.draw h1 { font-weight: 900; font-size: var(--s-4); line-height: .9; text-transform: uppercase; }
+.draw h2 { font-weight: 900; font-size: var(--s-2); line-height: 1.05; text-transform: uppercase; }
+.draw .draw-done h2 { color: var(--lime); }
+.draw-wall { container-type: inline-size; border: 1px solid var(--line); }
+.draw-wall > span { border: 1px solid #7a1b13; }
+.draw-wall > span > b { display: grid; place-items: center; font: 900 3cqw/1 var(--f-display); }
+.draw-wall > span[data-lit] { border-color: var(--lime); outline-width: 1px; }
+.draw-wall > span[data-lit] > b { display: none; }
+.draw-wall > span[data-lit]::after { content: "0\A MISTAKES"; white-space: pre; text-align: center; font: 900 1.95cqw/1 var(--f-display); }

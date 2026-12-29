@@ -8,7 +8,7 @@ export default {
     const res = await kit.fetch(request, env, ctx);
     const link = res.headers.get("link");
     // Pages here have no trailing slash, so an address such as /poteto/ would point at a redirect.
-    const slash = /(\/(?:poteto|privacy|terms))\/>/;
+    const slash = /(\/(?:poteto|lucky-draw|privacy|terms))\/>/;
     if (!slash.test(link ?? "")) return res;
     const out = new Response(res.body, res);
     out.headers.set("link", link.replace(slash, "$1>"));

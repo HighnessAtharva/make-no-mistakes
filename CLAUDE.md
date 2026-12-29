@@ -21,7 +21,7 @@ npm run gate && npm run test:site && npm run speed
 ## Keep the Site Fast and Cheap
 
 1. Keep the first load under the budget. Raise a limit only when the feature is worth it, and write the reason in the `why` field.
-2. Add no third-party script, font or tracker. Two exceptions exist. The Substack widget loads after a click. `site/js/analytics.js` loads Google Analytics by default and honors the off switch.
+2. Add no third-party script, font or tracker. Three exceptions exist. The Substack widget loads after a click. The Tally form on `/lucky-draw` loads after a visitor pastes a link. `site/js/analytics.js` loads Google Analytics by default and honors the off switch.
 3. Run `bash scripts/shrink-pictures.sh` after you add a post with a picture, then commit `site/media/t` and `site/media/m`. The build stops when a small copy is missing. It needs `cwebp` and `magick` on this Mac.
 4. Give a changed picture, sound or font a new name. Browsers keep pictures and sounds for 30 days and fonts for a year. `scripts/agent-files.mjs` sets this.
 5. Keep `js/data.js` small, because the first screen waits for it. The timeline, posts and clips live in `js/vod.json`, which loads when a visitor gets near them.
@@ -42,6 +42,7 @@ npm run gate && npm run test:site && npm run speed
 3. A shared link opens the same thing: `/shift#3500`, `/prompt#0-1.4-2-1`, `/sounds#pause-it`, `/receipts#2026-12-13`.
 4. Offer the shoutout only for the visitor's own work, which means the game and the prompt.
 5. Load nothing from X or Substack before a click.
+6. The build writes `/lucky-draw` from `src/follow-draw/`. Those files are copies of `backup-config/agent-kit/follow-draw`, so edit them there first. The `FOLLOW_CHANNELS` line in `follow-links.js` picks the channels. The tiles are in `scripts/build.mjs`, and the look is in `site/css/lucky-draw.css`.
 
 ## Tell Visitors About Their Data
 

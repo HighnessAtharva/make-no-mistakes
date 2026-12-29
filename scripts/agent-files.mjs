@@ -9,7 +9,7 @@ const NAME = "Make No Mistakes";
 const SUMMARY = "A fan archive of xQc's AI agent vibe coding saga, 8 to 18 December 2026. It holds a sourced day by day timeline, X posts, YouTube clips, a soundboard, a 30 second game and a prompt generator.";
 const FAN = "A fan archive. Not made by, endorsed by or connected to xQc, OpenAI, xAI or Anthropic. Every post and clip belongs to its creator and links to the original.";
 
-// Turns the plain HTML of /privacy and /terms into Markdown. It knows only the tags those two pages use.
+// Turns the plain HTML of /lucky-draw, /privacy and /terms into Markdown. It knows only the tags those pages use.
 function markdownOf(html, origin) {
   const inline = (s) => s.replace(/<code>(.*?)<\/code>/g, "`$1`").replace(/<strong>(.*?)<\/strong>/g, "**$1**")
     .replace(/<a href="([^"]*)">(.*?)<\/a>/g, (_, href, text) => `[${text}](${/^(https?:|mailto:|#)/.test(href) ? href : origin + href})`).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -102,7 +102,7 @@ ${FAN}`;
   const pages = [
     { url: origin, md: "index.md", ...head("index.html"), body: home },
     { url: origin + "poteto", md: "poteto.md", ...head("poteto.html"), body: trial },
-    ...["privacy", "terms"].map((name) => ({ url: origin + name, md: `${name}.md`, ...head(`${name}.html`), body: markdownOf(readFileSync(join(dist, `${name}.html`), "utf8"), origin) })),
+    ...["lucky-draw", "privacy", "terms"].map((name) => ({ url: origin + name, md: `${name}.md`, ...head(`${name}.html`), body: markdownOf(readFileSync(join(dist, `${name}.html`), "utf8"), origin) })),
   ];
   for (const g of pages) put(g.md, (g.body += credit(g.title, g.url)));
 
