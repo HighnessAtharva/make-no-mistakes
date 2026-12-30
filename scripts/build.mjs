@@ -1,5 +1,6 @@
 // Builds site/js/data.js, data-poteto.js and vod.json from data/*.json and copies the site into dist/. Needs no npm package.
 // Usage: node scripts/build.mjs [--check]
+import { askHtml } from "./ask-ai.js";
 import { readFileSync, writeFileSync, existsSync, rmSync, cpSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -130,11 +131,12 @@ const legalLd = (name, title) => `<script type="application/ld+json">${JSON.stri
 // the lucky draw wall: 100 agent runs that broke. The lit tile is the run with 0 mistakes, and css/lucky-draw.css draws its words
 const broke = ["FAIL", "CRASH", "404", "STUCK", "LOOP", "NULL", "OOPS", "500", "FIRED", "NaN", "BUG", "LOST", "HANG"];
 const draw = drawHtml({ site: "makenomistakes", privacy: "privacy", apart: "It has no link to xQc, OpenAI, xAI or Anthropic.", tiles: Array.from({ length: 100 }, (_, i) => `<b>${broke[(i * 5 + Math.floor(i / 10) * 3) % broke.length]}</b>`) });
+const ask = askHtml({ label: "Ask AI about the xQc saga", question: `Read ${SITE} and ${SITE}llms.txt. What happened when xQc tried to build Roblox games with AI agents? Give me the story in 5 short points, the funniest moments, and links to the pages where I can watch the clips.` });
 const pageNames = ["index", "poteto", "lucky-draw", "privacy", "terms"];
-const fill = { index: { JSONLD: jsonldTag, SAGALOG: sagaLog, MAKER: maker, NEWS: news },
-  privacy: { JSONLD: legalLd("privacy", "Your Privacy"), MAKER: maker, NEWS: news, LEGAL: legal }, terms: { JSONLD: legalLd("terms", "Terms of Use"), MAKER: maker, NEWS: news, LEGAL: legal },
-  "lucky-draw": { JSONLD: legalLd("lucky-draw", "Lucky Draw: Win My AI Skill Pack"), DRAW: draw, MAKER: maker, NEWS: news, LEGAL: legal },
-  poteto: { JSONLD: potetoLd, MAKER: maker, NEWS: news, LEGAL: legal, LEDE: escH(P.lede), NOTE: escH(P.note), VERDICT: paras(P.verdict), EXHIBITS: exhibits } };
+const fill = { index: { JSONLD: jsonldTag, SAGALOG: sagaLog, ASK: ask, MAKER: maker, NEWS: news },
+  privacy: { JSONLD: legalLd("privacy", "Your Privacy"), ASK: ask, MAKER: maker, NEWS: news, LEGAL: legal }, terms: { JSONLD: legalLd("terms", "Terms of Use"), ASK: ask, MAKER: maker, NEWS: news, LEGAL: legal },
+  "lucky-draw": { JSONLD: legalLd("lucky-draw", "Lucky Draw: Win My AI Skill Pack"), DRAW: draw, ASK: ask, MAKER: maker, NEWS: news, LEGAL: legal },
+  poteto: { JSONLD: potetoLd, ASK: ask, MAKER: maker, NEWS: news, LEGAL: legal, LEDE: escH(P.lede), NOTE: escH(P.note), VERDICT: paras(P.verdict), EXHIBITS: exhibits } };
 for (const page of pageNames) {
   let src = readFileSync(join(root, "site", `${page}.src.html`), "utf8").replace(/(data-stat="(\w+)">)\d+/g, (_, tag, k) => tag + stats[k]);
   for (const [k, v] of Object.entries(fill[page])) src = src.replace(`<!--${k}-->`, () => v);
